@@ -34,6 +34,69 @@
 })(window);
 </script>
 <!-- /LAND42 head -->
+<!-- LAND41 (every app open lands on the map, _w19/land41) -->
+<script id="land41Js">/* LAND41 (prod hotfix): an app open (cold start, reload, restored tab, PWA start, the returning welcome's "Continue
+   learning", the login form) ALWAYS lands on the map. The W10 router (_w10nvStart) re-opened the stage it found in this tab's
+   history (history.state after a reload / restored tab, or a #/stage/N hash) and the continue card opened the last stage.
+   Rule here: no entry restored from history and no hash routes into a stage; the continue card lands on the map (its
+   "Continue learning" CTA is on the map). Only OUR deep link routes: the whats_new mail CTA (/?r=<mail id>#/stage/<id>),
+   a NEW navigation carrying the ?r= marker, once per tab. A stage hash without the marker on a new navigation lands on the
+   map with a small "continue to stage X" chip. The router then rewrites the URL to #/map (no stage hash survives).
+   Wraps LAND42's _L42Land / _L42Cont (same call sites inside _w10nvStart). Kill: build marker below (apply --kill),
+   ?land41=0, or window._LAND41=0 before load: LAND42 behaviour comes back unchanged. sessionStorage only (one key). */
+(function(W){
+  var ON=/*LAND41ON*/1/*/LAND41ON*/;
+  try{if(/[?&]land41=0(&|$)/.test(location.search))ON=0}catch(e){}
+  try{if(W._LAND41===0||W._LAND41===false)ON=0}catch(e){}
+  function nav(){try{var n=performance.getEntriesByType('navigation')[0];return n&&n.type?String(n.type):'navigate'}catch(e){return 'navigate'}}
+  var NAV=nav(),H0='',R0='',SK='pm_l41_dl',DL=null;
+  try{H0=String(location.hash||'')}catch(e){}
+  try{var m=/[?&]r=(m[0-9a-f]{11})(?:&|$)/.exec(String(location.search||''));if(m)R0=m[1]}catch(e){}/* read before the DQ-4 strip */
+  try{var hm=/^#\/stage\/(\d{1,4})(?:\/(?:case|quiz))?\/?$/.exec(H0);if(hm&&R0&&NAV==='navigate'){var u='';try{u=sessionStorage.getItem(SK)||''}catch(e){}if(u!==R0)DL={id:+hm[1],r:R0}}}catch(e){}
+  var L=W._L41={on:function(){return !!ON},nav:NAV,hash0:H0,dl:DL,hits:[],cont:0,chip:null};
+  function tr(m){try{if(typeof _w10nvTrack==='function')_w10nvTrack('land',m)}catch(e){}}
+  var o42=W._L42Land,o42c=W._L42Cont;
+  /* true = do NOT land on this entry (the router lands on the map and rewrites the URL) */
+  W._L42Land=function(e,src){
+    if(ON){try{
+      if(e&&e.k!=='root'&&!(e.k==='m'&&!e.ov)){
+        if(src==='hash'&&e.k==='s'&&DL&&+e.id===DL.id){try{sessionStorage.setItem(SK,DL.r)}catch(x){}L.hits.push({k:'s',id:+e.id,src:'link',nav:NAV,t:Date.now()});DL=null;L.dl=null;tr('link_stage_'+e.id);return false}
+        L.hits.push({k:e.k,id:e.id!=null?+e.id:null,src:src,nav:NAV,t:Date.now()});
+        tr('map_not_'+e.k+(e.k==='s'?e.id:'')+'_'+src+'_'+NAV.slice(0,4));
+        if(src==='hash'&&e.k==='s'&&NAV==='navigate')chipLater(+e.id);
+        return true;
+      }
+    }catch(x){}}
+    return typeof o42==='function'?o42(e,src):false;
+  };
+  W._L42Cont=function(){if(ON){if(!L.cont){L.cont=Date.now();tr('map_not_cont')}return 'map'}return typeof o42c==='function'?o42c():'stage'};
+  /* the chip: an explicit tap opens the stage; gone after 12 s, on its close button, or once the map is left */
+  function onMap(){try{var v=document.getElementById('mv');return typeof G!=='undefined'&&G&&G.s&&G.v==='m'&&!!v&&!v.classList.contains('hid')}catch(e){return false}}
+  function chipLater(id){L.chip={id:id,shown:0};var n=0;(function w(){n++;if(onMap()){chip(id);return}if(n<40)setTimeout(w,250)})()}
+  function chip(id){try{
+    if(document.getElementById('l41Chip'))return;
+    var s=null;try{s=S.find(function(x){return x.id===id})}catch(e){}
+    if(!s)return;try{if(typeof _stageHidden==='function'&&_stageHidden(s))return}catch(e){}
+    var en=false;try{en=!!(G&&G.lang==='en')}catch(e){}
+    var lb='';try{lb=_stageLbl(id,en)}catch(e){}if(!lb)lb=(en?'Stage ':'שלב ')+id;
+    if(!document.getElementById('l41Css')){var st=document.createElement('style');st.id='l41Css';st.textContent='#l41Chip{position:fixed;left:50%;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:4px;border-radius:999px;background:var(--card,#171A26);color:var(--t1,#EDEEF4);box-shadow:0 8px 26px rgba(0,0,0,.3),inset 0 0 0 1px color-mix(in srgb,var(--p,#8B85FF) 45%,transparent);animation:l41In .25s ease-out both}#l41Chip .l41c-go{min-height:44px;min-width:0;padding:0 18px;border:0;border-radius:999px;background:var(--p,#8B85FF);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#l41Chip .l41c-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}#l41Chip .l41c-x svg{width:18px;height:18px}@keyframes l41In{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}@media (prefers-reduced-motion:reduce){#l41Chip{animation:none}}';document.head.appendChild(st)}
+    var c=document.createElement('div');c.id='l41Chip';c.setAttribute('role','status');c.dir=en?'ltr':'rtl';
+    /* phone: under the header; wide screens: bottom of the map column, centred on it (clear of the hero card) */
+    var wide=innerWidth>=900,top=72,cx=0;try{var hd=document.getElementById('hd');if(hd&&hd.getClientRects().length){var r=hd.getBoundingClientRect();if(r.bottom>0&&r.bottom<200)top=Math.round(r.bottom)+10}}catch(e){}
+    try{var mr=document.getElementById('mv').getBoundingClientRect();if(wide&&mr.width>200)cx=Math.round(mr.left+mr.width/2)}catch(e){}
+    if(wide){c.style.bottom='24px';if(cx)c.style.left=cx+'px'}else c.style.top=top+'px';
+    var g=document.createElement('button');g.type='button';g.className='l41c-go';g.textContent=(en?'Continue to ':'להמשיך ל')+lb;
+    var x=document.createElement('button');x.type='button';x.className='l41c-x';x.setAttribute('aria-label',en?'Close':'סגירה');
+    x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    c.appendChild(g);c.appendChild(x);document.body.appendChild(c);L.chip.shown=Date.now();tr('chip_'+id);
+    var tm=0,iv=0,rm=function(){clearTimeout(tm);clearInterval(iv);try{c.remove()}catch(e){}};
+    g.addEventListener('click',function(){rm();tr('chip_go_'+id);try{ss(id)}catch(e){}});
+    x.addEventListener('click',function(){rm();tr('chip_x')});
+    tm=setTimeout(rm,12000);iv=setInterval(function(){if(!onMap())rm()},500);
+  }catch(e){}}
+})(window);
+</script>
+<!-- /LAND41 head -->
 <link rel="preload" href="https://pm-course-media.vercel.app/av/fonts/heebo-hebrew.v1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://pm-course-media.vercel.app/av/fonts/heebo-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
 <style id="heebo-self">
@@ -20994,7 +21057,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.41.1';
+const APP_VERSION='1.10.41.2';
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
