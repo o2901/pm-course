@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script id="sj41Js">/* SJ41 (_w19/scrolljump41): the map auto-scrolls to "here" only when the map view lands, never after the learner touched or scrolled it; a re-render keeps the learner's place (anchored to a map node). Kill: marker {s:0} (apply --kill), window._SJ41={s:0} before load, or ?sj=0. */(function(W,D){var F=/*SJ41*/{s:1}/*/SJ41*/;try{var o=W._SJ41;if(o&&typeof o==='object'&&Object.prototype.hasOwnProperty.call(o,'s'))F.s=o.s?1:0}catch(e){}try{if(/[?&]sj=0(&|$)/.test(String(location.search||'')))F.s=0}catch(e){}F.mv=0;F.mov=0;F.xp=0;F.n={land:0,user:0,ok:0,skip:0,keep:0,fix:0};W._SJ41=F;function mvOn(){var m=D.getElementById('mv');return !!m&&!m.classList.contains('hid')}function sync(){var v=mvOn();if(v&&!F.mv){F.mv=1;F.mov=0;F.lt=Date.now();F.n.land++}else if(!v&&F.mv)F.mv=0;return v}var KEYS={PageUp:1,PageDown:1,ArrowUp:1,ArrowDown:1,Home:1,End:1,' ':1,Spacebar:1};function user(e){try{if(!F.s||!sync())return;if(e.type==='keydown'){if(!KEYS[e.key])return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')))return}if(!F.mov){F.mov=1;F.n.user++}F.ut=Date.now()}catch(x){}}['touchstart','wheel','pointerdown','keydown'].forEach(function(t){try{W.addEventListener(t,user,{passive:true,capture:true})}catch(x){}});W._sj41Ok=function(k,x){try{if(!F.s||x||F.xp)return true;sync();if(!F.mov){F.n.ok++;return true}F.n.skip++;F.last=k+'@'+Math.round(performance.now());return false}catch(e){return true}};function wrapC(){try{if(!F.s)return;var c=W._pmmCenter;if(typeof c!=='function'||c._sj41)return;var f=function(x){if(!W._sj41Ok('pmm',x))return;if(!x)return c.apply(this,arguments);F.xp=1;try{return c.apply(this,arguments)}finally{F.xp=0}};f._sj41=1;W._pmmCenter=f}catch(e){}}function fr(){var f=D.getElementById('pmmFrame');return (f&&f.getClientRects().length&&f.scrollHeight>f.clientHeight+2)?f:null}function nodes(pm){return pm?D.querySelectorAll('#pmmMap [data-pmm-sid]'):D.querySelectorAll('#sg .j-node[data-sid]')}function cap(){if(!mvOn())return null;var pe=D.getElementById('pmmMap'),pm=D.documentElement.classList.contains('pmm-on')&&!!pe&&pe.getClientRects().length>0;var f=pm?fr():null,tp=0,bt=innerHeight;if(f){var r=f.getBoundingClientRect();tp=Math.max(0,r.top);bt=Math.min(innerHeight,r.bottom)}var mid=(tp+bt)/2,b=null,L=nodes(pm),at=pm?'data-pmm-sid':'data-sid';for(var i=0;i<L.length;i++){var q=L[i].getBoundingClientRect();if(!q.width&&!q.height)continue;var c=q.top+q.height/2;if(c<tp||c>bt)continue;var d=Math.abs(c-mid);if(!b||d<b.d)b={d:d,k:L[i].getAttribute(at),t:q.top}}return b?{pm:pm,f:!!f,k:b.k,t:b.t}:null}function put(a){var L=nodes(a.pm),at=a.pm?'data-pmm-sid':'data-sid',t=null;for(var i=0;i<L.length;i++)if(L[i].getAttribute(at)===a.k){var q=L[i].getBoundingClientRect();if(q.width||q.height){t=q.top;break}}if(t==null)return;var dy=Math.round(t-a.t);if(Math.abs(dy)<2)return;F.n.fix++;if(a.f){var f=fr();if(f)f.scrollTop=f.scrollTop+dy;return}var y=Math.max(0,Math.round((W.scrollY||0)+dy));try{W.scrollTo({top:y,left:W.scrollX||0,behavior:'instant'})}catch(e){W.scrollTo(W.scrollX||0,y)}}var K=W._sj41Keep=function(fn,self,args){if(!F.s||K.d)return fn.apply(self,args);var a=null;try{a=cap()}catch(e){}K.d=1;try{return fn.apply(self,args)}finally{K.d=0;wrapC();if(a){F.n.keep++;try{put(a)}catch(e){}}}};function boot(){try{wrapC();var m=D.getElementById('mv');if(m&&W.MutationObserver)new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});sync()}catch(e){}}if(F.s){if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();W.addEventListener('load',wrapC)}})(window,document);</script>
 <script id="fl41c0Js">/* FL41 C0 (prod hotfix, _w19/flick41): a cold first session switches to the learner's assigned map in-session. Kill: marker below {c:0} (apply --kill), window._FL41={c:0} before load, or ?flick=0. */(function(W){var F=/*FL41C0*/{c:1}/*/FL41C0*/;try{var o=W._FL41;if(o&&typeof o==='object'&&Object.prototype.hasOwnProperty.call(o,'c'))F.c=o.c?1:0}catch(e){}try{if(/[?&]flick=0(&|$)/.test(String(location.search||'')))F.c=0}catch(e){}W._FL41=F})(window);</script><style id="fl41c0Css">/* FL41 C0: map placeholder (themed, no art of its own) + a one-time fade-in */html.fl41-mh.pmm-on #pmmMap>*,html.fl41-mh:not(.pmm-on) #mv #sg>*{visibility:hidden!important}html.fl41-mh.pmm-on #pmmMap,html.fl41-mh:not(.pmm-on) #mv #sg{min-height:62vh;border-radius:22px;background:radial-gradient(90% 55% at 50% 30%,color-mix(in srgb,var(--p,#8B85FF) 34%,transparent),transparent 72%),radial-gradient(70% 40% at 50% 92%,color-mix(in srgb,var(--p,#8B85FF) 18%,transparent),transparent 70%),linear-gradient(180deg,var(--card,#171A26),var(--bg,#101218));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p,#8B85FF) 22%,transparent);animation:fl41Pulse 1.6s ease-in-out infinite alternate}@keyframes fl41Pulse{from{opacity:.75}to{opacity:1}}#pmmMap.fl41-in{animation:fl41In .3s ease-out both}@keyframes fl41In{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fl41-mh.pmm-on #pmmMap,html.fl41-mh:not(.pmm-on) #mv #sg,#pmmMap.fl41-in{animation:none}}</style>
 <!-- LAND42 (entering the app lands on the map, _w19/land42) -->
 <script id="land42Js">/* LAND42: the W10 router (_w10nvStart) re-opened the last screen it found in this tab's history (history.state / #/hash).
@@ -18289,7 +18290,7 @@ if(bonusStages.length){
   g.appendChild(bg);
 }
 // Scroll to current node
-setTimeout(()=>{const cur=document.querySelector('.j-node.current');if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},200);
+setTimeout(()=>{const cur=document.querySelector('.j-node.current');if(cur&&(!window._sj41Ok||_sj41Ok('rg')))cur.scrollIntoView({behavior:'smooth',block:'center'})},200);/*SJ41 S1*/
 // Render continue hero
 renderContinueHero(currentId);
 }
@@ -21057,7 +21058,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.41.2';
+const APP_VERSION='1.10.41.3';
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -54279,7 +54280,8 @@ function _pmmRetCopy(n){try{if(!_pmmS.on||(n.getAttribute('data-kind')||'')!=='r
 function _pmmRetShown(){var n=document.getElementById('w8rnNp');if(!n||!n.isConnected)return false;var mv=document.getElementById('mv');if(!mv||!mv.contains(n))return false;if(['return','duel','adm'].indexOf(n.getAttribute('data-kind')||'')<0)return false;return !n.classList.contains('hid')&&n.style.display!=='none'&&!!String(n.innerHTML).trim()}
 function _pmmSeenGet(){try{var o=JSON.parse(localStorage.getItem(_PMM_SEEN)||'null');if(o&&o.u===_pmmU())return o.c}catch(e){}return null}
 function _pmmSeenSet(c){try{localStorage.setItem(_PMM_SEEN,JSON.stringify({u:_pmmU(),c:c}))}catch(e){}}
-function _pmmRender(force){
+function _pmmRender(force){return window._sj41Keep?_sj41Keep(_pmmRenderSJ41,this,arguments):_pmmRenderSJ41.apply(this,arguments)}/*SJ41 S3*/
+function _pmmRenderSJ41(force){
   var host=document.getElementById('pmmMap');
   if(!_pmmLive()){_pmmSetFlags(false);if(host&&host.innerHTML)host.innerHTML='';_pmmS.sig='';return}
   host=_pmmHost();if(!host)return;
@@ -54332,8 +54334,8 @@ function _pmmAfter(M,style,desk){
   _pmmS.climb=null;
 }
 /* scroll the learner's camp into the middle of what is visible (map open only - never while the learner is scrolling) */
-function _pmmCenter(){
-  try{if(!_pmmS.on||_pmmStyle()!=='trail'||!_pmmS.pos)return;var host=document.getElementById('pmmMap');if(!host||!host.getClientRects().length)return;
+function _pmmCenter(x){
+  try{if(window._sj41Ok&&!_sj41Ok('pmm0',x))return;/*SJ41 S4*/if(!_pmmS.on||_pmmStyle()!=='trail'||!_pmmS.pos)return;var host=document.getElementById('pmmMap');if(!host||!host.getClientRects().length)return;
     var n=_pmmS.pos.cur||_pmmS.pos.nodes[_pmmS.pos.nodes.length-1];if(!n)return;
     if(_pmmS.mob){var V=_pmmVars(),wt=host.getBoundingClientRect().top+pageYOffset,card=_pmmRetShown()?(document.getElementById('w8rnNp').getBoundingClientRect().height+20):((host.querySelector('.pmm-camp')||{}).offsetHeight||190)+20;
       var top=V.hd,bot=innerHeight-V.dock-card,y=wt+n.y-(top+(bot-top)*0.5);window.scrollTo(0,Math.max(0,Math.round(y)))}
