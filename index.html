@@ -21063,7 +21063,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.41.5'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.41.6'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -59514,5 +59514,18 @@ if(typeof W._w6vcCertDoc==='function'){inst();try{if(W.document&&W.document.read
 })();
 /* ===== /S43 W0 ===== */
 </script>
+<!-- MAPTAP (INT43 30/11, owner prod bug "the star moves when I tap"): a pressed map station keeps its centring.
+     .pmm-node (maps A/B/C/D, MAP2 / m2d / MAPAB) and #m3Route .m3-st (MAP3 post-core route) are centred with transform:translate(-50%,-50%).
+     The W10 press layer sets [data-w10mo-pr] and :root [data-w10mo-pr]:active{transform:none!important} (its WAAPI scale is the individual
+     scale property), and the global button:active:not(:disabled){transform:scale(.97)} also replaces the centring: the node jumped by half its
+     size while held (29 px on a 58 px node) and a release could miss it. Classic .j-node has no centring transform: untouched.
+     Kill: ?maptap=0 or the MAPTAPON flag (html.maptap-off). CSS only, nothing else changes. -->
+<style id="maptapCss">
+/*MAPTAP*/
+html:not(.maptap-off) .pmm-node:active,html:not(.maptap-off) #m3Route .m3-st:active{transform:translate(-50%,-50%) scale(.97)!important}
+html:not(.maptap-off) .pmm-node[data-w10mo-pr]:active,html:not(.maptap-off) #m3Route .m3-st[data-w10mo-pr]:active{transform:translate(-50%,-50%)!important}
+</style>
+<script>(function(){try{var on=/*MAPTAPON*/1/*/MAPTAPON*/;if(/[?&]maptap=0(&|#|$)/.test(location.search))on=0;if(!on)document.documentElement.classList.add('maptap-off')}catch(e){}})();</script>
+<!-- /MAPTAP -->
 </body>
 </html>
