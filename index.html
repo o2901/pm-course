@@ -21221,7 +21221,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.44.2'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.44.3'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -66325,6 +66325,31 @@ html.s43r-open .daily-modal,html.s43r-open .modal-overlay,html.s43r-open .bug-mo
     try{[(typeof UI_EN==='object'?UI_EN:null),(typeof _W10AD_EN==='object'?_W10AD_EN:null)].forEach(function(o){if(o)Object.keys(A).forEach(function(k){if(o[A[k][0]]==null)o[A[k][0]]=A[k][1]})})}catch(e){}
     try{if(typeof _W13MU==='object'&&_W13MU&&_W13MU.A)Object.keys(A).forEach(function(k){if(!_W13MU.A[k])_W13MU.A[k]=[A[k][0],A[k][1]]})}catch(e){}
   })();
+  /*PROG44 (_w19/prog44, 1.10.44.3): reel case card = case visit, exact card time, the reel keeps the place; kill ?prog44=0*/(function(){
+    var P=window._PROG44S={v:'p1',on:/*PROG44ON*/1/*/PROG44ON*/,cd:{},n:{cs:0,fl:0,cr:0,pos:0,err:0}};
+    try{if(/[?&]prog44=0(?:&|#|$)/.test(String(location.search||'')))P.on=0;if(window._PROG44===0||window._PROG44===false)P.on=0}catch(e){}
+    if(!P.on)return;
+    function caseSeen(sid){try{var s=stg(sid);if(!s||!s.cs)return true;var tv=G._tabVisits&&G._tabVisits[sid];return !!(tv&&tv.c)}catch(e){return true}}
+    function markCase(sid){try{if(caseSeen(sid))return;if(!(G.v==='s'&&+G.st===+sid))return;if(!G._tabVisits)G._tabVisits={};if(!G._tabVisits[sid])G._tabVisits[sid]={};
+        G._tabVisits[sid].c=true;P.n.cs++;try{sv()}catch(e){}try{tryCompleteStage(+sid,false)}catch(e){}}catch(e){P.n.err++}}
+    function caseDw(dt){try{var sid=ST.sid;P.cd[sid]=(P.cd[sid]||0)+dt;if(P.cd[sid]>=1200)markCase(sid)}catch(e){P.n.err++}}
+    function topicOk(t){return (ST.dw[t]||0)>=6000&&idx(t).every(function(k){return (ST.cm[k]||0)>=1200})}
+    function flush(){try{if(!ST.open||!ST.C||ST.cur<0||!lt||document.hidden)return;var now=Date.now(),dt=Math.min(1500,now-lt),c=ST.C[ST.cur];lt=now;if(!c||dt<=0)return;
+        if(c.k==='case'){caseDw(dt);return}if(c.k==='intro'||c.k==='end')return;
+        ST.cm[ST.cur]=(ST.cm[ST.cur]||0)+dt;ST.dw[c.topic]=(ST.dw[c.topic]||0)+dt;P.n.fl++;
+        if(topicOk(c.topic)&&credit(ST.sid,c.topic-1))P.n.cr++}catch(e){P.n.err++}}
+    var tk0=tick;tick=function(){try{var c=ST.open&&ST.C&&ST.C[ST.cur];if(c&&c.k==='case'&&lt&&!document.hidden)caseDw(Math.min(1500,Date.now()-lt))}catch(e){P.n.err++}return tk0.apply(this,arguments)};
+    var sc0=setCur;setCur=function(i){try{if(ST.open&&ST.C&&i!==ST.cur)flush()}catch(e){}return sc0.apply(this,arguments)};
+    var cl0=close;close=function(){try{flush()}catch(e){}return cl0.apply(this,arguments)};
+    var op0=open;open=function(sid,src,at){
+      try{sid=+sid;if(at==null&&ELIG(sid)&&!(G.done&&G.done.has(sid))){var C0=cards(sid),last=C0.length-1,m=mem(),has=Object.prototype.hasOwnProperty.call(m.p,sid),p=+m.p[sid]||0;
+        if(last>0&&(!has||p>=last)){var n=(D.s[sid].he.topics||[]).length,t=0;for(var i=0;i<n;i++)if(!seen(sid,i)){t=i+1;break}
+          var to=null;if(!t)to=last;else if(t>1||has){to=C0.findIndex(function(x){return x.topic===t&&x.k==='hook'});if(to<0)to=null}
+          if(to!=null){P.n.pos++;at=to}}}}catch(e){P.n.err++}
+      return op0.call(this,sid,src,at)};
+    var oc0=onClick;onClick=function(e){try{var b=e.target.closest&&e.target.closest('[data-r=casevid]');if(b&&root&&root.contains(b)&&ST.open)markCase(ST.sid)}catch(x){P.n.err++}return oc0.apply(this,arguments)};
+    window._prog44Dbg=function(){return {v:P.v,on:P.on,n:P.n,cd:P.cd}};
+  })();/*/PROG44*/
   window._s43rDbg=function(){return {v:F.v,on:F.on,clips:F.clips,st:F.st,n:F.n,open:ST.open,sid:ST.sid,cur:ST.cur,w:ST.w,dw:ST.dw,cm:ST.cm,seen:ST.sid?nSeen(ST.sid):null}};
   window._s43rT={credit:credit,open:open,close:close,tick:tick,ELIG:ELIG,setCur:setCur,world:world,st:ST,cards:cards};
 })();
