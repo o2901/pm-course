@@ -21220,7 +21220,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.44'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.44.1'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -37654,7 +37654,7 @@ function _w10vsFbQ(img){
   try{
     if(!img||img.tagName!=='IMG'||!img.isConnected)return;
     var src=img.getAttribute('src')||'';
-    if(!src||/^(data|blob):/i.test(src)||img._w10vsBad===src)return;
+    if(!src||/^(data|blob):/i.test(src)||img._w10vsBad===src||(/*HF44ON*/1/*/HF44ON*/&&img.hasAttribute('data-m42-fb')))return;
     img._w10vsBad=src;_w10vs.q.push(img);
     if(!_w10vs.raf)_w10vs.raf=requestAnimationFrame(_w10vsFbRun);
   }catch(e){}
@@ -60426,7 +60426,7 @@ var W=window,D=document;
 if(W._M42&&W._M42.loaded)return;
 var M42=W._M42={v:1,loaded:1,ON:/*M42ON*/{pc:1,tier:1,scout:1,art:1}/*/M42ON*/,REV:'r1',GOLD:90,SILVER:75,
   n:{paint:0,tier:0,pcNew:0,toast:0,alb:0,open:0,share:0,scout:0,err:0},err:[],scoutSt:'',last:null};
-var R1='av/m2/r1/p/',AB='av/m2ab/r1/',MC='av/m2c/r1/',MD='av/m2d/r1/',IC='av/icons-r1/',NEW='av/m42/r1/';
+var R1='av/m2/r1/p/',AB=/*HF44ON*/1/*/HF44ON*/?'av/m2ab/r3/':'av/m2ab/r1/',MC='av/m2c/r1/',MD='av/m2d/r1/',IC='av/icons-r1/',NEW='av/m42/r1/';
 var LSK={off:'pm_m42_off',art:'pm_m42_art',ses:'pm_m42_scout'};
 
 /* ---------- small helpers ---------- */
