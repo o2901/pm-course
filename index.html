@@ -18817,6 +18817,7 @@ function _narrNext(){
 }
 function _narrText(sec){
   var cl=sec.cloneNode(true);
+  /*NSYNC (_w19/nsync): non-lesson UI out of the narration text, so slides match the recorded MP3s again; kill ?nsync=0 */try{if(/*NSYNCON*/1/*/NSYNCON*/&&!/[?&]nsync=0(?:&|#|$)/.test(String(location.search||""))){var nsk=cl.querySelectorAll(".s43-peek");for(var nsi=0;nsi<nsk.length;nsi++)if(nsk[nsi].parentNode)nsk[nsi].parentNode.removeChild(nsk[nsi]);var nsm=cl.querySelectorAll(".pf-breather.m44");for(var nsj=0;nsj<nsm.length;nsj++){var nsf=null,nsp=String(nsm[nsj].getAttribute("data-m44")||"").split(".");try{var nsv=_VIS(+nsp[0]);nsf=nsv&&nsv.breather&&nsv.breather[nsp[1]]}catch(e){}var nsr=null;if(nsf&&typeof pfBreather==="function"){var nst=document.createElement("div");nst.innerHTML=pfBreather(nsf);nsr=nst.firstChild}if(nsm[nsj].parentNode){if(nsr)nsm[nsj].parentNode.replaceChild(nsr,nsm[nsj]);else nsm[nsj].parentNode.removeChild(nsm[nsj])}}}}catch(e){}/*/NSYNC*/
   var kill=cl.querySelectorAll('button,.pf-narrate,.pf-acc-toggle,.pf-acc-close,.tp,.ib,script,style,svg,.tbl-scroll-hint,.tbl-wrap>pre');/* figures (SVG labels) and UI hints are not narration text */
   for(var i=0;i<kill.length;i++)if(kill[i].parentNode)kill[i].parentNode.removeChild(kill[i]);
   // textContent glues adjacent table cells / list items together ("שלבאסטרטגיה...") - inject
@@ -21220,7 +21221,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.44.1'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.44.2'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
