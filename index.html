@@ -21221,7 +21221,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.44.3'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.44.4'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -53972,7 +53972,7 @@ function arm(){if(M2B.armed)return;M2B.armed=1;
 try{if(typeof _pmmRender==='function'){var o=_pmmRender;_pmmRender=function(f){var r=o.apply(this,arguments);try{if(!M2B.st&&document.querySelector('#pmmMap .pmm-world'))soon();seen()}catch(e){}return r}}}catch(e){}
 try{if(document.querySelector('#pmmMap .pmm-world'))soon()}catch(e){}}
 function probeX(s,force){if(M2B.probe[s]||xOk(s))return;var o=rd(xk(s));if(!force&&o&&o.r==='x'&&Date.now()-(+o.t||0)<864e5)return;M2B.probe[s]=1;
-var run=function(){var n=0,bad=false,xb=xbase(s),a=ADD[s],fin=function(ok){if(!ok)bad=true;if(++n<2)return;if(bad&&B43M&&window.__b43unl){M2B.probe[s]=0;return}/*B43 PH43*/wr(xk(s),bad?{r:'x',t:Date.now()}:{r:a.rev,t:Date.now()});M2B.probe[s]=bad?2:3;try{trackEvent('map2',s+'_probe',bad?'fail':'ok')}catch(e){}if(C0&&M2B.c0w===s){M2B.c0w='';if(bad)flH(0,'c0-fail');else{var r2=M2B.resolve();if(M2B.late===1&&r2[0]!=='classic'&&r2[1]!=='url'&&r2[1]!=='preview')c0go(r2);else flH(0,'c0-'+r2[0])}}if(document.getElementById('m2Adm'))paint()};
+var run=function(){var n=0,bad=false,xb=xbase(s),a=ADD[s],fin=function(ok){if(!ok)bad=true;if(++n<2)return;if(bad&&B43M&&window.__b43unl){M2B.probe[s]=0;return}/*B43 PH43*/wr(xk(s),bad?{r:'x',t:Date.now()}:{r:a.rev,t:Date.now()});M2B.probe[s]=bad?2:3;try{trackEvent('map2',s+'_probe',bad?'fail':'ok')}catch(e){}if(C0&&M2B.c0w===s){M2B.c0w='';if(bad)flH(0,'c0-fail');else{var r2=M2B.resolve();if(M2B.late===1&&r2[0]!=='classic'&&r2[1]!=='url'&&r2[1]!=='preview')c0go(r2);else flH(0,'c0-'+r2[0])}}/*MAPU*/if(!bad)mapuKick('p'+s);/*/MAPU*/if(document.getElementById('m2Adm'))paint()};
 var im=new Image();im.onload=function(){fin(im.naturalWidth>0)};im.onerror=function(){fin(false)};im.src=xb+a.img;
 if(typeof window[a.fn]==='function')fin(true);else addJs(xb+a.f+'.js',function(){fin(typeof window[a.fn]==='function')},function(){fin(false)})};
 if(force||(C0&&M2B.c0now===1))run();else if(window.requestIdleCallback)requestIdleCallback(run,{timeout:4000});else setTimeout(run,2500)}
@@ -53989,13 +53989,14 @@ function note(){var n=M2B.note;if(!n||mvHidden())return;M2B.note=null;try{if(!do
 var o=document.getElementById('m2Note');if(o)o.remove();var d=document.createElement('div');d.id='m2Note';d.setAttribute('role','status');d.setAttribute('dir',en()?'ltr':'rtl');
 d.innerHTML='<span>'+esc(T('מפה חדשה '+PER[n[1]][2]+': ','New map '+PER[n[1]][3]+': '))+'<b>'+esc(nm(n[0]))+'</b></span><button type="button">'+esc(T('סגירה','Close'))+'</button>';
 var bye=function(){try{d.remove()}catch(e){}};d.querySelector('button').addEventListener('click',bye);document.body.appendChild(d);setTimeout(bye,7000);tr('rot_note',n[0]+'/'+n[1])}catch(e){}}
+/*MAPU (_w19/mapu): a classic-by-default page switches to its assigned map when a later load reply / map check makes it ready; kill ?mapu=0*/var MAPU=window._mapu={on:/*MAPUON*/1/*/MAPUON*/,n:0,log:[]};try{if(/[?&]mapu=0(?:&|#|$)/.test(String(location.search||''))||window._MAPU===0||window._MAPU===false)MAPU.on=0}catch(e){}function mapuKick(w){try{if(!MAPU.on||!C0||M2B.cur!=='classic'||M2B.late===2||M2B.c0p||M2B.c0w||M2B.c0done||M2B.mapuDone)return;if(M2B.src==='url'||M2B.src==='preview')return;var r=M2B.resolve();if(!r||r[0]==='classic'||r[1]==='url'||r[1]==='preview'||!can(r[0]))return;M2B.mapuDone=1;M2B.late=1;MAPU.n++;MAPU.log.push(r[0]+'/'+r[1]+'/'+w);try{trackEvent('map2','mapu',r[0]+'/'+r[1]+'/'+w)}catch(e){}c0go(r)}catch(e){}}/*/MAPU*/
 function onReply(d){try{if(!d||typeof d!=='object')return;seen();var x=d.data&&typeof d.data==='object'?d.data:null;
 if(d.success===true&&x){var mr=x.mapRule;if(mr&&typeof mr==='object')wr(KR,{g:val(mr.g)||'classic',n:String(mr.n)==='all'?'all':(val(mr.n)||'c'),u:val(mr.u),navy:mr.navy===true||String(mr.navy)==='true',un:uname(),t:Date.now()});else if(rd(KR))wr(KR,null)}
 var v=d.mapStyle;if((v==null||v==='')&&x)v=x.mapStyle;v=norm(v);
 if(v){M2B.srv=v;var o=rd(KG);if(!o||o.s!==v)wr(KG,{s:v,t:Date.now()});var p=rd(KP);if(p&&norm(p.s)===v)wr(KP,null)}
 var c0=C0&&M2B.cur==='classic'&&M2B.src==='default'&&!M2B.late;if(c0)M2B.c0now=1;probe();M2B.c0now=0;
 var nr=M2B.resolve();if(c0){M2B.late=1;if(nr[0]!=='classic'&&nr[1]!=='url'&&nr[1]!=='preview')c0go(nr);else{M2B.c0any=1;var w0=M2B.resolve();M2B.c0any=0;if(w0[0]!=='classic'&&ADD[w0[0]]&&w0[1]!=='url'&&w0[1]!=='preview'&&M2B.probe[w0[0]]===1){M2B.c0w=w0[0];if(mvHidden())flH(1,'c0')}else flH(0,'cold-'+nr[0])}}if(B43M&&!c0&&!M2B.late&&!M2B.b43seen&&M2B.cur==='classic'&&M2B.src!=='default'&&M2B.src!=='url'&&M2B.src!=='preview'&&nr[0]!=='classic'&&nr[1]!=='url'&&nr[1]!=='preview'&&can(nr[0])){M2B.late=1;late(nr)}if((M2B.src==='server'||M2B.src==='default'||M2B.src==='navy'||M2B.src==='user')&&nr[0]!==M2B.cur&&nr[0]!=='classic'&&M2B.cur!=='classic'){M2B.pend=nr[0];M2B.src=nr[1];M2B.rot=nr[2]||null;if(B43M){if(M2B.b43seen){M2B.pend=null;try{trackEvent('map2','b43_next',M2B.cur+'>'+nr[0])}catch(e){}}else{M2B.b43p=1;if(mvHidden())flH(1,'b43sw');b43Need(nr[0],function(){M2B.b43p=0;try{if(M2B.pend&&!M2B.b43seen&&liveDir(M2B.pend)){M2B.pend=null;try{trackEvent('map2','b43_sw',M2B.cur)}catch(e){}}else if(M2B.pend&&M2B.b43seen){M2B.pend=null;try{trackEvent('map2','b43_next',M2B.cur+'>'+nr[0])}catch(e){}}}catch(e){}flH(0,M2B.pend?'b43sw-no':'ready')})}}else tryPend()}
-if(document.getElementById('m2Adm'))paint();
+/*MAPU*/mapuKick('r');/*/MAPU*/if(document.getElementById('m2Adm'))paint();
 }catch(e){}}
 try{var f0=window.fetch;if(typeof f0==='function'&&!f0._m2b){var fw=function(u,o){var pr=f0.apply(this,arguments);
 try{var bd=o&&o.body;if(typeof bd==='string'&&bd.indexOf('{"action":"load"')===0&&pr&&typeof pr.then==='function')pr.then(function(r){try{if(r&&r.ok&&typeof r.clone==='function')r.clone().json().then(onReply,function(){})}catch(e){}},function(){})}catch(e){}
@@ -62929,6 +62930,7 @@ function fabGo(vo){try{
   var want=!!(e&&b&&!b.hidden&&!D.getElementById('m3Room')&&!DE.classList.contains('m3-room-on')&&!DE.classList.contains('m3-dlg')&&!RUN&&getComputedStyle(b).visibility!=='hidden');
   if(f&&f.isConnected)f.style.pointerEvents='none';
   if(want&&inView(e))want=false;
+  if(W._LIBJ&&_LIBJ.on())want=_LIBJ.may(want,e,f,frameBox,band,fabGo);/*LIBJH1*/
   if(!want){if(f){f.style.pointerEvents='';if(!f.hidden)f.hidden=true}B.fab=0;return}
   /* while the learner scrolls only its visibility follows (no hopping under the finger); it is placed again once the page rests */
   if(vo&&f&&f.isConnected&&!f.hidden){f.style.pointerEvents='';return}
@@ -62947,6 +62949,7 @@ function fabGo(vo){try{
   /* MAPLM44: the portal rests at the TOP of the free band (the bottom holds the continue card / bottom sheet / toasts / dock, which slide in and out),
      its arrow points to where the library is (up / down); spots further down follow */
   var bd=band(x+S/2,bx),up=ey<(bd.t+bd.b)/2,y0=bd.t+10;
+  if(W._LIBJ&&_LIBJ.on()){var pj=_LIBJ.pin(f,left,S,bx,art,al,up);if(pj){B.fab=1;B.fabAt=pj;return}}/*LIBJH2*/
   /* m2 sweep (360 / WebKit navy late): a toast's see-through margins let elementFromPoint pass through it, so the band ran under it; every
      visible toast / status bar in the lower half ends the free band above it, and counts as a hard obstacle below */
   var TOA=[].filter.call(D.querySelectorAll('.m42-toast.on,[role="status"],[role="alert"],[class*="toast"].on,[class*="toast"].show,[class*="snack"].on'),function(e){return vis(e)&&!e.closest('#mlmPortal,#m3Badge')&&fixedUp(e)}).map(rq).filter(function(o){return o.b-o.t>8&&o.r-o.l>40&&o.b>bx.t&&o.t<bx.b});
@@ -63103,6 +63106,68 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boo
 })();
 </script>
 <!-- /MAPLM -->
+<!-- LIBJ -->
+<script id="libjJs">
+/* ===== LIBJ (P0 02/12) : the floating library portal stays in one place (_LIBJ) : _w19/libj =====
+   Owner 02/12 (learner Ofir, classic map): the floating library button jumped around the screen. MAPLM44 placed it again after every
+   scroll rest, resize and chrome transition (and every second on the classic map) at whatever free spot the rows on screen left.
+   Now: one spot per map style + language + mode + frame width (the top of the free band at the edge MAPLM44 picks, off the altimeter
+   column), never moved by scrolling; it appears only after the painted library is >= 24 px off the band for >= 200 ms and hides at
+   once when the library is back (MAPLM44's own test). Kill: build flag LIBJON 0, ?libj=0, localStorage pm_libj_off=1, remote libj=0.
+   No em / en dash, no emoji in this block. */
+(function(){
+'use strict';
+var W=window,D=document,DE=D.documentElement;
+if(W._LIBJ)return;
+var B=W._LIBJ={v:1,ON:/*LIBJON*/1/*/LIBJON*/,M:24,DB:200,n:{pin:0,repin:0,gate:0,wait:0},P:null,off:0,tq:0};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function isOff(v){return v===0||v==='0'||v===false||v==='off'||v==='false'}
+var CUT=null;
+function cut(){if(CUT!==null)return CUT;var c=false;
+  try{if(/[?&]libj=0(&|$)/.test(String(location.search||'')))c=true}catch(e){}
+  if(!c){var l=String(lsGet('pm_libj_off')||'');if(l==='1'||l==='all')c=true}
+  if(!c){var f=null;try{if(W.R42&&typeof R42.flags==='function')f=R42.flags()}catch(e){}
+    if(!f){try{var o=JSON.parse(lsGet('pm_r42_flags')||'null');f=o&&o.f&&typeof o.f==='object'?o.f:null}catch(e){}}
+    if(f&&Object.prototype.hasOwnProperty.call(f,'libj')&&isOff(f.libj))c=true}
+  CUT=c;setTimeout(function(){CUT=null},5000);return c}
+B.on=function(){return !!B.ON&&!cut()};
+function fixedOnly(e){for(var p=e;p&&p.nodeType===1&&p!==D.body&&p!==DE;p=p.parentElement){if(getComputedStyle(p).position==='fixed')return true}return false}
+function en(){try{return typeof _pmmEn==='function'?!!_pmmEn():!!_enLang()}catch(e){return false}}
+function dsk(){try{return DE.classList.contains('pmm-dsk')||DE.classList.contains('dsk-on')}catch(e){return false}}
+/* the painted library and its plate, as one box */
+function box(e){var q=e.getBoundingClientRect(),l=q.left,t=q.top,r=q.right,b=q.bottom,pl=e.querySelector?e.querySelector('.m3-libl'):null;
+  if(pl&&pl.getClientRects().length&&getComputedStyle(pl).display!=='none'){var p=pl.getBoundingClientRect();l=Math.min(l,p.left);t=Math.min(t,p.top);r=Math.max(r,p.right);b=Math.max(b,p.bottom)}
+  return {l:l,t:t,r:r,b:b}}
+/* H1: may the portal be shown? (want = MAPLM44's answer: entry exists, nothing covers the map, the library not in view) */
+B.may=function(want,e,f,frameBox,band,go){try{
+  if(!want){B.off=0;return false}
+  if(f&&f.isConnected&&!f.hidden)return true; /* shown: stays until MAPLM44 sees the library (hysteresis: no margin to hide) */
+  var q=box(e),bx=frameBox(),M=B.M,far;
+  var l=Math.max(q.l,bx.l),r=Math.min(q.r,bx.r);
+  if(r-l<4)far=q.r<bx.l-M||q.l>bx.r+M;
+  else{var bd=band(Math.round((l+r)/2),bx);far=q.b<bd.t-M||q.t>bd.b+M}
+  if(!far){B.off=0;B.n.gate++;return false}
+  var now=Date.now();if(!B.off)B.off=now;
+  if(now-B.off<B.DB){B.n.wait++;if(!B.tq&&typeof go==='function')B.tq=setTimeout(function(){B.tq=0;try{go()}catch(x){}},B.DB-(now-B.off)+30);return false}
+  return true}catch(x){return want}};
+/* H2: the one spot. left = MAPLM44's edge choice; S = its size; bx = the map's visible box; al = the altimeter column (or null) */
+function top0(x,bx){var t=bx.t,H=bx.b-bx.t,y,h;
+  for(y=Math.max(0,bx.t)+1;y<bx.t+H*0.45;y+=2){h=D.elementFromPoint(x,y);if(h&&!fixedOnly(h)){t=y;break}}
+  return t}
+B.pin=function(f,left,S,bx,art,al,up){try{
+  var key=[art,en()?1:0,dsk()?1:0,Math.round(bx.l),Math.round(bx.r),S,W.innerWidth].join('|'),P=B.P;
+  if(!P||P.key!==key){
+    var x=left?bx.l+12:bx.r-12-S;
+    if(al&&al.getClientRects().length&&getComputedStyle(al).display!=='none'){var aq=al.getBoundingClientRect();if(Math.min(aq.right,x+S)-Math.max(aq.left,x)>-4)x=left?aq.right+8:aq.left-8-S}
+    var pe=f.style.pointerEvents;f.style.pointerEvents='none';var t=top0(Math.round(x+S/2),bx);f.style.pointerEvents=pe;
+    P=B.P={key:key,x:Math.round(x),y:Math.round(Math.max(t,bx.t)+10)};if(B.n.pin++)B.n.repin++}
+  var L1=P.x+'px',T1=P.y+'px';if(f.style.left!==L1)f.style.left=L1;if(f.style.top!==T1)f.style.top=T1;
+  if(f.classList.contains('mlm-up')!==!!up)f.classList.toggle('mlm-up',!!up);
+  if(f.hidden){f.hidden=false;try{W._MLM.n.fab=(W._MLM.n.fab||0)+1}catch(x){}}
+  f.style.pointerEvents='';return [P.x,P.y,up?'up':'down']}catch(x){return null}};
+})();
+</script>
+<!-- /LIBJ -->
 <!-- LIBT -->
 <style id="libtCss">
 /* LIBT43 (1.10.43): titles on the library shelf + Navi lives in the room. Every rule is scoped under html.lt-on (set only while an item
