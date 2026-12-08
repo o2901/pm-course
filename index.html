@@ -2,6 +2,46 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<!-- FR46 (1.10.46 FRAME46, backlog 184: the old progress marks never paint under MARKS45 · _w19/frame46) -->
+<style id="fr46Css">
+/* MAP3 paints its old marks (green half ring .m3-half, green check plate .m2-num.ok, route .m3-ok) at every map render;
+   MARKS45 (the approved direction C HUD arc, backlog 78) hid them only on a host its async pass had already marked
+   (60 to 300 ms later, longer on iPhone where off-screen map parts are laid out on scroll), so the old look flashed.
+   Same for classic (.w8rn-nr ring, .m3-kp pill, the done check ::after) and the library badge ring. Every rule = MARKS45's settled look.
+   While MARKS45 is on they are hidden from the first paint; the C arc is MARKS45's own element and is unchanged. */
+html.fr46 #pmmMap .pmm-node>.m3-half,html.fr46 #pmmMap .pmm-node>.m2-num.ok,
+html.fr46 #m3Route .m3-st>.m3-half,html.fr46 #m3Route .m3-st>.m3-ok,
+html.fr46 #sg .j-node .w8rn-nr,html.fr46 #sg .j-node .m3-kp{display:none!important}
+html.fr46 #sg .j-node.done::after{content:none!important;display:none!important}
+html.fr46 #m3Badge .m3-ring{opacity:0!important}
+</style>
+<script id="fr46Js">
+/* FR46 kill: code flag FR46ON 1 -> 0 (apply_fr46.js --kill), ?fr46=0, window._FR46=0, remote flag fr46=0.
+   Follows MARKS45: ?marks45=0 / window._MARKS45=0 / remote marks45=0 / MARKS45 not composed or switched off at run time
+   -> no fr46 class, the old marks show as before (never nothing). */
+(function(){
+var W=window,D=document,DE=D.documentElement,ON=/*FR46ON*/1/*/FR46ON*/;
+W._FR46L={v:1,ON:ON};if(!ON)return;
+function off(v){return v===0||v==='0'||v===false||v==='off'||v==='false'}
+function flags(){var f=null;try{if(W.R42&&typeof R42.flags==='function')f=R42.flags()}catch(e){}
+  if(!f){try{var o=JSON.parse(localStorage.getItem('pm_r42_flags')||'null');f=o&&o.f&&typeof o.f==='object'?o.f:null}catch(e){}}return f||{}}
+function want(){try{
+  if(off(W._FR46)||off(W._MARKS45))return false;
+  if(/[?&](fr46|marks45)=0(&|$)/.test(String(location.search||'')))return false;
+  var f=flags(),h=function(k){return Object.prototype.hasOwnProperty.call(f,k)&&off(f[k])};if(h('fr46')||h('marks45'))return false;
+  var M=W._MK45;if(M&&M.loaded&&(!M.ON||(typeof M.on==='function'&&!M.on())))return false;
+  if(LATE&&!(M&&M.loaded))return false; /* MARKS45 not in this build: its old marks are the only marks */
+  return true}catch(e){return false}}
+var LATE=0,SEEN=0;
+function sync(){var w=want();if(w!==DE.classList.contains('fr46'))DE.classList.toggle('fr46',w)}
+sync();
+/* MARKS45 switched off at run time removes html.mk45-on: follow it at once (and back on when it returns) */
+try{new MutationObserver(function(){var m=DE.classList.contains('mk45-on');if(m)SEEN=1;if(m||SEEN)sync()}).observe(DE,{attributes:true,attributeFilter:['class']})}catch(e){}
+function late(){LATE=1;sync();setInterval(sync,4000)}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',late);else late();
+})();
+</script>
+<!-- /FR46 -->
 <!-- EMO43 (1.10.43 visible stock emoji sweep 2 · _w19/emo43) -->
 <script id="emo43Flags">
 /* EMO43 (1.10.43, _w19/emo43): owner HARD rule, no stock emoji anywhere visible; functional icons are our own art.
@@ -21249,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.2'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -63325,7 +63365,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',watch);else wa
 <!-- /RM45 -->
 <!-- TOUCH46 -->
 <style id="t46Css">
-html.t46 #mv img,html.t46 #mv svg image,html.t46 #m3Room img,html.t46 #dskRail img,html.t46 #mlmPortal img,html.t46 #s46Entry img,html.t46 .ux46a-bd img,html.t46 #s43r .r-deco img,html.t46 #s43r .r-track img,html.t46 #s43r .r-art img,html.t46 #s43r .d-cele,html.t46 #s43r .c-ic img,html.t46 #s43r .c-nv,html.t46 #m3Room .m3r-sp,html.t46 #mv .m3-lib,html.t46 #mv .m3-st,html.t46 #mv .m2-node,html.t46 #mv .m2-isle,html.t46 #mv .m2-book,html.t46 #mv .mlm-ga,html.t46 #mv .mlm-g,html.t46 #mv .mlm-kp,html.t46 #mv .m42-fl,html.t46 #mv .m42-mbx,html.t46 #mlmPortal,html.t46 #s46Entry,html.t46 .ux46a-bd{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+html.t46 #mv img,html.t46 #mv svg image,html.t46 #m3Room img,html.t46 #dskRail img,html.t46 #mlmPortal img,html.t46 #s46Entry img,html.t46 .ux46a-bd img,html.t46 #s43r .r-deco img,html.t46 #s43r .r-track img,html.t46 #s43r .r-art img,html.t46 #s43r .d-cele,html.t46 #s43r .c-ic img,html.t46 #s43r .c-nv,html.t46 #m3Room .m3r-sp,html.t46 #m3Room .m3r-sp *,html.t46 #mlmPortal *,html.t46 #mv .m3-lib *,html.t46 #mv .m3-lib,html.t46 #mv .m3-st,html.t46 #mv .m2-node,html.t46 #mv .m2-isle,html.t46 #mv .m2-book,html.t46 #mv .mlm-ga,html.t46 #mv .mlm-g,html.t46 #mv .mlm-kp,html.t46 #mv .m42-fl,html.t46 #mv .m42-mbx,html.t46 #mlmPortal,html.t46 #s46Entry,html.t46 .ux46a-bd{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 </style>
 <script id="t46Js">
 /* TOUCH46 (INT46 micro layer, 1.10.46, owner bug backlog row 142, forward-port row in HOTFIX46.md).
@@ -63342,20 +63382,27 @@ html.t46 #mv img,html.t46 #mv svg image,html.t46 #m3Room img,html.t46 #dskRail i
 (function(){'use strict';
 var W=window,D=document,DE=D.documentElement;
 if(W._t46)return;
-var R=W._t46={v:'touch46r2',on:0,pass:0,set:0,cm:0,ds:0,err:''};
+var R=W._t46={v:'touch46r3',on:0,pass:0,set:0,cm:0,ds:0,err:''};
 var ON=/*TOUCH46ON*/1/*/TOUCH46ON*/;
 try{if(/[?&]touch46=0(&|#|$)/.test(String(location.search||''))||W._TOUCH46===0)ON=0}catch(e){}
 if(!ON)return;
 R.on=1;DE.classList.add('t46');
 var IMG='#mv img,#mv svg image,#m3Room img,#dskRail img,#mlmPortal img,#s46Entry img,.ux46a-bd img,#s43r .r-deco img,#s43r .r-track img,#s43r .r-art img,#s43r .d-cele,#s43r .c-ic img,#s43r .c-nv';
 R.sel=IMG;
+/* r3 (owner bug row 176, iPhone staging 1.10.46): a long press on a library ROOM book spot moved its title plate and marker with the finger
+   (an iOS drag lift of the spot content, not only of its imgs). Every element inside the room spots and the library entry / portal gets
+   draggable=false, and dragstart / selectstart inside the room or the portal are prevented. Taps, focus, aria, touch-action untouched. */
+var SPOT='#m3Room .m3r-sp,#m3Room .m3r-sp *,#mlmPortal,#mlmPortal *,#mv .m3-lib,#mv .m3-lib *';
+function inRoom(t){try{if(t&&t.nodeType===3)t=t.parentNode;return !!(t&&t.nodeType===1&&t.closest&&t.closest('#m3Room,#mlmPortal'))}catch(e){return false}}
 function isImg(t){try{return !!(t&&t.nodeType===1&&t.matches&&(t.tagName==='IMG'||t.tagName==='image')&&t.matches(IMG))}catch(e){return false}}
 function pass(){R.pass++;try{var a=D.querySelectorAll('#mv img:not([draggable="false"]),#m3Room img:not([draggable="false"]),#dskRail img:not([draggable="false"]),#mlmPortal img:not([draggable="false"]),#s46Entry img:not([draggable="false"]),.ux46a-bd img:not([draggable="false"]),#s43r img:not([draggable="false"])');
-  for(var i=0;i<a.length;i++){if(a[i].matches(IMG)){a[i].setAttribute('draggable','false');R.set++}}}catch(e){R.err=String(e&&e.message||e)}}
+  for(var i=0;i<a.length;i++){if(a[i].matches(IMG)){a[i].setAttribute('draggable','false');R.set++}}
+  a=D.querySelectorAll(SPOT);for(i=0;i<a.length;i++){if(a[i].getAttribute('draggable')!=='false'){a[i].setAttribute('draggable','false');R.set3=(R.set3||0)+1}}}catch(e){R.err=String(e&&e.message||e)}}
 var q=0,last=0;
 function kick(){if(q)return;q=1;var go=function(){var n=Date.now();if(n-last<200){setTimeout(function(){W.requestAnimationFrame(go)},200-(n-last));return}last=n;q=0;pass()};W.requestAnimationFrame(go)}
 D.addEventListener('contextmenu',function(e){if(isImg(e.target)){e.preventDefault();R.cm++}},true);
-D.addEventListener('dragstart',function(e){if(isImg(e.target)){e.preventDefault();R.ds++}},true);
+D.addEventListener('dragstart',function(e){if(isImg(e.target)||inRoom(e.target)){e.preventDefault();R.ds++}},true);
+D.addEventListener('selectstart',function(e){if(inRoom(e.target)){e.preventDefault();R.ss=(R.ss||0)+1}},true);
 function boot(){pass();try{new MutationObserver(kick).observe(D.body,{childList:true,subtree:true})}catch(e){R.err=String(e&&e.message||e)}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();
@@ -63399,7 +63446,7 @@ html.f46i.ux46a-on:not(.dsk-on) .ux46a-bd[hidden]{pointer-events:none!important}
 (function(){var W=window,D=document,DE=D.documentElement,ON=/*FIX46ION*/1/*/FIX46ION*/;
 try{if(/[?&]fix46i=0(&|$)/.test(location.search))ON=0}catch(e){}
 if(W._FIX46I===0)ON=0;
-var st=W._f46i={v:'fix46i_r8',on:!!ON,rc:0,wrap:0,enp:0,s2:0,s2last:''};if(!ON)return;
+var st=W._f46i={v:'fix46i_r10',on:!!ON,rc:0,wrap:0,enp:0,s2:0,s2last:''};if(!ON)return;
 DE.classList.add('f46i');
 function gfix(el){try{if(!el||el.hidden||!el.isConnected)return;var b=el.getBoundingClientRect();if(!b.width)return;var g=D.querySelectorAll('#pmmMap .pmm-alt,#cl45Alt'),right=0,i,r;
 /* r6 MOB46N: on a phone every circle (UX46A and this layer) stays under the top bar (never on the logo or a header control) and off the gauge,
@@ -63415,6 +63462,10 @@ if(x+b.width>innerWidth-4)return;el.style.setProperty('left',x+'px','important')
 var CTL='button,a[href],[role="button"],input,select,textarea,summary';
 /* r7 MOB46 N9: whole hero / onboarding cards in the first screen are obstacles too (the fresh learner Start here card) */
 var HERO='.w9ob-start-c,.continue-hero,.pmm-dhero,.w9ob-ret,.w9ob-hero,.nx01-hero';
+/* r9 MOB46 R9(a): the current stage card (classic "you are here" card and its pill, D map camp card, current station and its label) and the
+   D map station buttons are obstacles too; cards count while they still fade in (opacity ignored) */
+var CUR='.j-node.current,.j-here,.pmm-camp,.pmm-node.cur,.pmm-lab.cur',MAPC='#pmmMap button,#pmmMap [role="button"],#pmmMap a[href]';
+function vis0(e){if(!e||!e.isConnected||!e.getClientRects().length)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}
 function bar0(){var hd=D.getElementById('hd'),top=56;if(hd&&hd.getClientRects().length){var q=hd.getBoundingClientRect();if(q.bottom>0&&q.bottom<140)top=Math.round(q.bottom)+8}return top}
 function ovl(a,x,y,S,m){return a.left<x+S+m&&a.right>x-m&&a.top<y+S+m&&a.bottom>y-m}
 /* r8 MOB46 N5(a): the library landmark (its button, art and arrow, 10 px clear) is an obstacle too */
@@ -63424,23 +63475,47 @@ function obs(el){var o=[],g=D.querySelectorAll('#pmmMap .pmm-alt,#cl45Alt'),i,j,
   for(i=0;i<g.length;i++){r=g[i].getBoundingClientRect();if(r.width>4&&r.height>40)o.push(R4(r,'g'))}
   g=D.querySelectorAll(LIB);for(i=0;i<g.length;i++){e=g[i];if(!vis(e))continue;r=R4(e.getBoundingClientRect(),'l');q=e.querySelectorAll('*');for(j=0;j<q.length;j++){var a=q[j].getBoundingClientRect();if(a.width>0&&a.height>0){r.left=Math.min(r.left,a.left);r.right=Math.max(r.right,a.right);r.top=Math.min(r.top,a.top);r.bottom=Math.max(r.bottom,a.bottom)}}if(r.right-r.left>8)o.push(R4(r,'l',10))}
   e=D.getElementById('s46Entry');if(e&&vis(e)){r=e.getBoundingClientRect();if(r.width>4)o.push(r)}
-  g=D.querySelectorAll(HERO);for(i=0;i<g.length;i++){e=g[i];if(e.contains(el)||!vis(e))continue;r=e.getBoundingClientRect();if(r.width>40&&r.height>40&&r.bottom>0&&r.top<innerHeight&&r.height<innerHeight*0.7)o.push(r)}
+  g=D.querySelectorAll(HERO);for(i=0;i<g.length;i++){e=g[i];if(e.contains(el)||!vis0(e))continue;r=e.getBoundingClientRect();if(r.width>40&&r.height>40&&r.bottom>0&&r.top<innerHeight&&r.height<innerHeight*0.7)o.push(r)}
+  g=D.querySelectorAll(CUR);for(i=0;i<g.length;i++){e=g[i];if(e.contains(el))continue;r=e.getBoundingClientRect();if(r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&vis0(e))o.push(R4(r,'c'))}
+  g=D.querySelectorAll(MAPC);for(i=0;i<g.length;i++){e=g[i];r=e.getBoundingClientRect();if(r.width<8||r.height<8||r.width>innerWidth*0.6||r.height>120||r.bottom<0||r.top>innerHeight*0.7||!vis0(e))continue;o.push(r)}
   for(i=0;i<c.length;i++){e=c[i];if(e===el||e.classList.contains('ux46a-bd')||e.id==='hd'||e.id==='w6dkDock'||e.id==='tshRow'||e.id==='tshBar')continue;cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05)continue;r=e.getBoundingClientRect();if(r.width<8||r.height<8||r.width>innerWidth*0.7||r.height>innerHeight*0.7)continue;o.push(r)}
   return o}
 function hitAt(el,x,y,S,o){var i,j,k,l,e,c,r,px=[x-2,x+S/2,x+S+2],py=[y-2,y+S/2,y+S+2];for(i=0;i<o.length;i++)if(ovl(o[i],x,y,S,4))return o[i];
   for(i=0;i<3;i++)for(j=0;j<3;j++){if(px[i]<0||py[j]<0||px[i]>=innerWidth||py[j]>=innerHeight)continue;l=D.elementsFromPoint(px[i],py[j]);
     for(k=0;k<l.length;k++){e=l[k];if(e===el||el.contains(e)||e===D.body||e===DE||!e.closest||e.closest('.ux46a-bd'))continue;c=e.closest(CTL);if(!c||c.closest('#hd'))continue;
       r=c.getBoundingClientRect();if(r.width>=8&&r.height>=8&&r.width<=innerWidth*0.6&&r.height<=120&&ovl(r,x,y,S,2))return r}}return null}
-function spot(el,b0){var cs=getComputedStyle(el),L=parseFloat(cs.left),T=parseFloat(cs.top),S=el.offsetWidth||Math.round(b0.width)||38,b={left:isNaN(L)?b0.left:L,top:isNaN(T)?b0.top:T},t0=bar0(),hb=el.classList.contains('ux46a-hb'),x0,y0=Math.max(Math.round(b.top),t0),o=obs(el),x,y,k,r,hx=null,vy=null;
+/* r10 MOB46R N10: classic map, returning learner, phone: the circle parks in the gauge gutter = the column of the gauge and the library
+   landmark (HE left, EN right), 10 px under the library landmark (else under the gauge); stage cards never reach that column, so a card
+   that scrolls by never meets the circle and the circle never hops. Fresh learner, the D map, no room (short screen): the r9 search */
+function fresh0(){try{return !(G&&G.done&&G.done.size>0)}catch(e){return true}}
+function gut(el,S,o){var g=D.getElementById('cl45Alt'),pm=D.getElementById('pmmMap');if(!g||!vis(g)||(pm&&vis(pm))||fresh0())return null;
+  var gr=g.getBoundingClientRect();if(gr.width<4||gr.height<40)return null;var x=Math.round(gr.left+gr.width/2-S/2),y=Math.round(gr.bottom)+10,l=D.querySelectorAll(LIB),i,j,e,q,a,b,n=0,u;
+  for(i=0;i<l.length;i++){e=l[i];if(!vis(e))continue;q=e.getBoundingClientRect();if(q.right<gr.left-24||q.left>gr.right+24)continue;b=q.bottom;a=e.querySelectorAll('*');for(j=0;j<a.length;j++){u=a[j].getBoundingClientRect();if(u.width>0&&u.height>0&&u.bottom>b)b=u.bottom}y=Math.max(y,Math.round(b)+10)}
+  u=D.querySelectorAll('.ux46a-bd');for(i=0;i<u.length&&u[i]!==el;i++)if(!u[i].hidden&&u[i].getClientRects().length)n++;y+=n*(S+8);
+  if(x<4||x+S>innerWidth-4||y+S>innerHeight*0.7)return null;
+  var o2=[];for(i=0;i<o.length;i++)if(o[i].k!=='g'&&o[i].k!=='l')o2.push(o[i]);return hitAt(el,x,y,S,o2)?null:[x,y]}
+function spot(el,b0){var S=el.offsetWidth||Math.round(b0.width)||38,p=gut(el,S,obs(el));if(!p)return spot9(el,b0);
+  var cs=getComputedStyle(el),L=parseFloat(cs.left),T=parseFloat(cs.top),bl=Math.round(isNaN(L)?b0.left:L),bt=Math.round(isNaN(T)?b0.top:T),ch=0;
+  if(bl!==p[0]){el.style.setProperty('left',p[0]+'px','important');ch=1}if(bt!==p[1]){el.style.setProperty('top',p[1]+'px','important');ch=1}
+  if(ch){st.s2++;st.gut=(st.gut||0)+1;st.s2last=(isEn()?'en ':'he ')+'gut '+bl+','+bt+'>'+p[0]+','+p[1]}}
+function spot9(el,b0){var cs=getComputedStyle(el),L=parseFloat(cs.left),T=parseFloat(cs.top),S=el.offsetWidth||Math.round(b0.width)||38,b={left:isNaN(L)?b0.left:L,top:isNaN(T)?b0.top:T},t0=bar0(),hb=el.classList.contains('ux46a-hb'),x0,y0=Math.max(Math.round(b.top),t0),o=obs(el),x,y,k,r,hx=null,vy=null;
   if(isEn()||hb){x0=12;if(hb&&!el.hasAttribute('data-f46i')){var u=D.querySelectorAll('.ux46a-bd.ux46a-hb:not([data-f46i])'),n=0;for(k=0;k<u.length&&u[k]!==el;k++)if(!u[k].hidden)n++;x0+=n*(S+8)}}else x0=Math.round(b.left);
   if(hb)y0=t0;
   for(x=x0,k=0;k<8;k++){r=hitAt(el,x,y0,S,o);if(!r){hx=x;break}x=Math.round(r.right)+8;if(x+S>innerWidth-4)break}
   /* r8 MOB46 N5(a): going down starts beside the gauge (HE x 62), not under it */
   var xs=x0;for(k=0;k<4;k++){var mv=0;for(var m=0;m<o.length;m++)if(o[m].k==='g'&&ovl(o[m],xs,y0,S,4)){xs=Math.round(o[m].right)+8;mv=1}if(!mv)break}if(xs+S>innerWidth-4)xs=x0;
   if(hx!==x0)for(y=y0,k=0;k<8;k++){r=hitAt(el,xs,y,S,o);if(!r){vy=y;break}y=Math.round(r.bottom)+8;if(y+S>innerHeight*0.5)break}
-  if(hx===x0){x=x0;y=y0}else if(hx!==null&&(vy===null||hx-x0<=vy-y0+xs-x0)){x=hx;y=y0}else if(vy!==null){x=xs;y=vy}else{x=x0;y=y0}
+  if(hx===x0){x=x0;y=y0}else if(hx!==null&&(vy===null||hx-x0<=vy-y0+xs-x0)){x=hx;y=y0}else if(vy!==null){x=xs;y=vy}else{var q2=s2d(el,x0,y0,xs,S,o);x=q2?q2[0]:x0;y=q2?q2[1]:y0}
   var ch=0;if(Math.round(b.left)!==x){el.style.setProperty('left',x+'px','important');ch=1}if(Math.round(b.top)!==y){el.style.setProperty('top',y+'px','important');ch=1}
   if(ch){st.s2++;st.s2last=(isEn()?'en ':'he ')+Math.round(b.left)+','+Math.round(b.top)+'>'+x+','+y}}
+/* r9 MOB46 R9(a): the nearest clear spot right of / under the obstacles (their edges + 8), upper 60 % of the screen, start spot first */
+function s2d(el,x0,y0,xs,S,o){var o2=o.slice(),X,Y,c,i,j,k,r,x,y,f,lim=innerHeight*0.6;
+  for(k=0;k<12;k++){X=[x0,xs];Y=[y0];for(i=0;i<o2.length;i++){X.push(Math.round(o2[i].right)+8);Y.push(Math.round(o2[i].bottom)+8)}c=[];
+    for(i=0;i<X.length;i++)for(j=0;j<Y.length;j++){x=X[i];y=Y[j];if(x<4||x+S>innerWidth-4||y<y0||y+S>lim)continue;c.push([x,y,Math.abs(x-xs)+y-y0])}
+    c.sort(function(a,b){return a[2]-b[2]});r=null;
+    for(i=0;i<c.length;i++){f=0;for(j=0;j<o2.length;j++)if(ovl(o2[j],c[i][0],c[i][1],S,4)){f=1;break}if(f)continue;r=hitAt(el,c[i][0],c[i][1],S,[]);if(!r)return c[i];o2.push(r);break}
+    if(!r)return null}
+  return null}
 /* r8 MOB46 N5(b): one circle at a time: a UX46A circle that starts showing hides this layer's circle at once (opacity 0 pop-in counts as showing) */
 function uxOn(){try{var u=D.querySelectorAll('.ux46a-bd:not([data-f46i])');for(var i=0;i<u.length;i++){var e=u[i];if(!e.hidden&&e.isConnected&&e.getClientRects().length&&getComputedStyle(e).display!=='none')return true}}catch(x){}return false}
 function uxYield(){try{if(!desk()&&AQ.el&&!AQ.el.hidden&&uxOn())AQ.el.hidden=true}catch(x){}}
@@ -63448,6 +63523,17 @@ function gwatch(el){if(!el||el._f46i)return;el._f46i=1;if(!el.hasAttribute('data
 /* r6 MOB46N: the page under a circle moves on scroll (the fresh learner Start button): re-check every shown circle once per frame on a phone */
 var gsR=0;function gsAll(){gsR=0;try{var l=D.querySelectorAll('.ux46a-bd');for(var i=0;i<l.length;i++)if(!l[i].hidden)gfix(l[i])}catch(e){}}
 try{D.addEventListener('scroll',function(){if(!gsR&&!desk())gsR=requestAnimationFrame(gsAll)},{capture:true,passive:true})}catch(e){}
+/* r9 MOB46 R9(b): the map settles under a shown circle (a card fades in or moves, the D map stations render or the page is scrolled by code,
+   an image loads, the screen turns): every shown circle is re-placed at once, at most once per frame (later changes in the same frame
+   coalesce into one rAF pass); only on a phone and only while a circle is shown */
+var gsF=0,gsP=0;function gsNow(ev){if(desk())return;try{var t=ev&&ev.target;if(t&&t.nodeType===1&&t.closest('.ux46a-bd'))return;if(!D.querySelector('.ux46a-bd:not([hidden])'))return}catch(e){return}
+  if(gsF){gsP=1;return}gsF=1;requestAnimationFrame(function(){gsF=0;if(gsP){gsP=0;gsAll()}});gsAll()}
+try{['animationstart','animationend','transitionrun','transitionend','load'].forEach(function(t){D.addEventListener(t,gsNow,{capture:true,passive:true})});W.addEventListener('resize',gsNow,{passive:true})}catch(e){}
+function gsBoot(){if(!D.body)return;try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t.nodeType===1&&t.closest('.ux46a-bd'))continue;gsNow();return}}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']})}catch(e){}}
+if(D.body)gsBoot();else D.addEventListener('DOMContentLoaded',gsBoot);
+/* r9: a scroll made by code moves the page before its scroll event fires: re-place right after the call (same result returned) */
+function scW(o,k){try{var f=o[k];if(typeof f!=='function'||f._f46i)return;var g=function(){var r=f.apply(this,arguments);gsNow();return r};g._f46i=1;o[k]=g}catch(e){}}
+scW(W,'scrollTo');scW(W,'scroll');scW(W,'scrollBy');try{scW(Element.prototype,'scrollIntoView')}catch(e){}
 function gscan(){try{var l=D.querySelectorAll('.ux46a-bd');for(var i=0;i<l.length;i++)gwatch(l[i])}catch(e){}}
 function gboot(){if(!D.body)return;gscan();try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var a=ms[i].addedNodes[j];if(a.nodeType===1&&a.classList.contains('ux46a-bd'))gwatch(a)}}).observe(D.body,{childList:true})}catch(e){}}
 if(D.body)gboot();else D.addEventListener('DOMContentLoaded',gboot);
@@ -63506,6 +63592,323 @@ f._f46i=1;W._renderReminderConfig=f;st.wrap=1;return true}catch(e){return false}
 if(!wrap()){D.addEventListener('DOMContentLoaded',wrap);W.addEventListener('load',wrap)}})();
 </script>
 <!-- /FIX46I -->
+<!-- S46WHY -->
+<style id="s46wCss">
+html.s46w #s46Rv .s46-rvn small.s46w-why{font-weight:500;line-height:1.3;opacity:.9;white-space:normal;overflow:visible;text-overflow:clip}
+html.s46w #s46Rv p.s46w-why1{margin:-4px 0 6px;font-size:13px;font-weight:500;line-height:1.35;opacity:.9;white-space:normal}
+</style>
+<script id="s46wJs">
+/* S46WHY (INT46 micro layer, 1.10.46, owner row 175, approved for prod 07/12). The STORE46 prize card (#s46Rv: "2 new prizes!" with a row
+   per prize, or the one-prize card) did not say what a prize was for. Each prize now gets one line naming its reason, from the STORE46 ACH
+   table (HE + EN, strings.json); on the retro grant (the first evaluation after the update) the title says the prizes are for what was
+   already achieved. Sources, read only: the grant / achieve events STORE46 already sends to trackEvent ('quests46', 'grant' id:ach:<id> |
+   champ, 'achieve' <id>:retro) and the reveal queue the card was built from (_S46.reveal, observed through an accessor that keeps every
+   read and write as it was). Nothing in STORE46 changes: no grant, no queue order, no button, no focus; the lines are added to the card
+   after it is in the page. Kill: flag S46WHYON 0, ?s46why=0, window._S46WHY=0. Handle window._s46w. ASCII only, no dash, no emoji. */
+(function(){'use strict';
+var W=window,D=document;if(W._s46w)return;
+var R=W._s46w={v:'s46why_r1',on:0,cards:0,rows:0,retro:0,miss:0,src:{},rt:{},err:''};
+var ON=/*S46WHYON*/1/*/S46WHYON*/;
+try{if(/[?&]s46why=0(&|#|$)/.test(String(location.search||''))||W._S46WHY===0)ON=0}catch(e){}
+if(!ON)return;R.on=1;try{document.documentElement.classList.add('s46w')}catch(e){}
+var WHY={"chest1":["\u05e2\u05dc \u05e4\u05ea\u05d9\u05d7\u05ea \u05d4\u05ea\u05d9\u05d1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4","For opening your first chest"],"day3":["\u05e2\u05dc \u05d9\u05d5\u05dd \u05e9\u05d9\u05d0: 3 \u05e9\u05dc\u05d1\u05d9\u05dd \u05d1\u05d9\u05d5\u05dd \u05d0\u05d7\u05d3","For a record day: 3 stages in one day"],"books3":["\u05e2\u05dc 3 \u05e1\u05e4\u05e8\u05d9\u05dd \u05d1\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4","For 3 books in the library"],"chap1":["\u05e2\u05dc \u05e4\u05e8\u05e7 \u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05dc\u05dd","For a whole first chapter"],"st7":["\u05e2\u05dc \u05e8\u05e6\u05e3 \u05e9\u05dc 7 \u05d9\u05de\u05d9\u05dd","For a 7-day streak"],"duel1":["\u05e2\u05dc \u05e0\u05d9\u05e6\u05d7\u05d5\u05df \u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05d3\u05d5 \u05e7\u05e8\u05d1","For your first duel win"],"pf3":["\u05e2\u05dc \u05e6\u05d9\u05d5\u05df \u05de\u05d5\u05e9\u05dc\u05dd 3 \u05e4\u05e2\u05de\u05d9\u05dd \u05d1\u05e8\u05e6\u05e3","For a perfect score 3 times in a row"],"week1":["\u05e2\u05dc \u05e9\u05d1\u05d5\u05e2 \u05de\u05d5\u05e9\u05dc\u05dd","For a perfect week"],"st14":["\u05e2\u05dc \u05e8\u05e6\u05e3 \u05e9\u05dc 14 \u05d9\u05de\u05d9\u05dd","For a 14-day streak"],"ref1":["\u05e2\u05dc \u05d7\u05d1\u05e8 \u05e9\u05d4\u05d1\u05d0\u05ea\u05dd \u05dc\u05e7\u05d5\u05e8\u05e1","For bringing a friend to the course"],"books10":["\u05e2\u05dc 10 \u05e1\u05e4\u05e8\u05d9\u05dd \u05d1\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4","For 10 books in the library"],"podium":["\u05e2\u05dc \u05de\u05e7\u05d5\u05dd \u05d1\u05e4\u05d5\u05d3\u05d9\u05d5\u05dd \u05e9\u05dc \u05d4\u05dc\u05d9\u05d2\u05d4 \u05d4\u05e9\u05d1\u05d5\u05e2\u05d9\u05ea","For a podium place in the weekly league"],"st30":["\u05e2\u05dc \u05e8\u05e6\u05e3 \u05e9\u05dc 30 \u05d9\u05de\u05d9\u05dd","For a 30-day streak"],"champ4":["\u05e2\u05dc \u05d7\u05d5\u05d3\u05e9 \u05e9\u05dc \u05d0\u05dc\u05d5\u05e4\u05d9\u05dd","For a month of champions"],"pf10":["\u05e2\u05dc 10 \u05de\u05d1\u05d7\u05e0\u05d9\u05dd \u05de\u05d5\u05e9\u05dc\u05de\u05d9\u05dd","For 10 perfect quizzes"],"st60":["\u05e2\u05dc \u05e8\u05e6\u05e3 \u05e9\u05dc 60 \u05d9\u05de\u05d9\u05dd","For a 60-day streak"],"st100":["\u05e2\u05dc \u05e8\u05e6\u05e3 \u05e9\u05dc 100 \u05d9\u05de\u05d9\u05dd","For a 100-day streak"],"cert":["\u05e2\u05dc \u05ea\u05e2\u05d5\u05d3\u05ea \u05d4\u05dc\u05d9\u05d1\u05d4","For the core certificate"],"rec1":["\u05e2\u05dc \u05d4\u05d4\u05de\u05dc\u05e6\u05d4 \u05e9\u05db\u05ea\u05d1\u05ea\u05dd \u05e2\u05dc \u05d4\u05e7\u05d5\u05e8\u05e1","For your course recommendation"],"rec2":["\u05e2\u05dc \u05d4\u05d4\u05de\u05dc\u05e6\u05d4 \u05d4\u05de\u05e4\u05d5\u05e8\u05d8\u05ea \u05e9\u05db\u05ea\u05d1\u05ea\u05dd","For your detailed recommendation"],"champ":["\u05e2\u05dc \u05ea\u05d9\u05d1\u05ea \u05d4\u05d0\u05dc\u05d5\u05e4\u05d9\u05dd \u05e9\u05dc \u05d4\u05e9\u05d1\u05d5\u05e2","For the weekly champions chest"]},TTL={"retroMany":["\u05e4\u05e8\u05e1\u05d9\u05dd \u05e2\u05dc \u05de\u05d4 \u05e9\u05db\u05d1\u05e8 \u05d4\u05e9\u05d2\u05ea\u05dd","Prizes for what you already achieved"],"retroOne":["\u05e4\u05e8\u05e1 \u05e2\u05dc \u05de\u05d4 \u05e9\u05db\u05d1\u05e8 \u05d4\u05e9\u05d2\u05ea\u05dd","A prize for what you already achieved"]};
+var last=null,lastT=0;
+function tHook(){try{var f=W.trackEvent;if(typeof f!=='function')return false;if(f._s46w)return true;
+  var g=function(c,a,m){try{if(c==='quests46'){var s=String(m==null?'':m);if(a==='grant'){var i=s.indexOf(':');if(i>0)R.src[s.slice(0,i)]=s.slice(i+1)}else if(a==='achieve'&&/:retro$/.test(s))R.rt[s.slice(0,-6)]=1}}catch(e){}return f.apply(this,arguments)};
+  for(var k in f){try{if(Object.prototype.hasOwnProperty.call(f,k))g[k]=f[k]}catch(e){}}g._s46w=1;W.trackEvent=g;return true}catch(e){R.err='t';return false}}
+function qHook(){var S=W._S46;if(!S)return false;if(S._s46wq)return true;try{var cur=S.reveal;Object.defineProperty(S,'reveal',{configurable:true,enumerable:true,get:function(){return cur},set:function(v){last=cur;lastT=Date.now();cur=v}});S._s46wq=1;return true}catch(e){R.err='q';return false}}
+function achOf(x){if(x.indexOf('choice:')===0)return x.slice(7);var S=W._S46||{},s=R.src[x];if(s){if(s.indexOf('ach:')===0)return s.slice(4);if(s==='champ')return 'champ'}
+  try{if(x==='stk-rec-seal')return 'rec1';var P=S.PAIR||{},RD=S.RD||{};for(var k in P)if(P[k].indexOf(x)>=0)return (x===RD.v||x===RD.g)?'rec1':'rec2';
+    var A=S.ACH||[],GP=S.GPEND||{};for(var i=0;i<A.length;i++){var rs=String(A[i][4]).split(',');for(var j=0;j<rs.length;j++){var r=rs[j].trim();if(r===x||r==='g:'+x||(r.indexOf('g:')===0&&GP[r.slice(2)]===x))return A[i][0]}}}catch(e){}return null}
+function listOf(q){var S=W._S46||{},B=S.BYID||{},out=[];(q||[]).forEach(function(x){x=String(x);if(x.indexOf('recpick:')===0)return;var ch=x.indexOf('choice:')===0,id=ch?'g-c':x;if(!B[id]||out.some(function(y){return y===x}))return;out.push(x)});return out}
+function line(tag,cls,t,en){var e=D.createElement(tag);e.className=cls;e.textContent=t;e.dir=en?'ltr':'rtl';return e}
+function deco(el){try{if(el._s46w||!last||Date.now()-lastT>3000)return;var li=el.querySelectorAll('.s46-rvl > li'),one=!li.length&&el.querySelector('.s46-rvi');if(!li.length&&!one)return;
+  var L=listOf(last),en=el.dir==='ltr',n=li.length||1;if(L.length!==n){R.miss++;R.err='n '+L.length+'/'+n;return}el._s46w=1;R.cards++;var rt=0;
+  for(var i=0;i<n;i++){var a=achOf(L[i]),w=a&&WHY[a];if(a&&R.rt[a])rt=1;if(!w){R.miss++;continue}var t=w[en?1:0];
+    if(li.length){var c=li[i].querySelector('.s46-rvn');if(c){c.appendChild(line('small','s46w-why',t,en));R.rows++}}
+    else{var p=el.querySelector('.s46-rvb > p');var e=line('p','s46w-why1',t,en);if(p&&p.parentNode)p.parentNode.insertBefore(e,p.nextSibling);else el.querySelector('.s46-rvb').appendChild(e);R.rows++}}
+  if(rt){var h=el.querySelector('#s46RvH');if(h){h.textContent=TTL[li.length?'retroMany':'retroOne'][en?1:0];R.retro++}}}catch(e){R.err=String(e&&e.message||e).slice(0,80)}}
+function boot(){tHook();qHook();if(!D.body)return;try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var a=ms[i].addedNodes[j];if(a.nodeType===1&&a.id==='s46Rv')deco(a)}}).observe(D.body,{childList:true})}catch(e){R.err='mo'}}
+tHook();qHook();if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+W.addEventListener('load',function(){tHook();qHook()});
+})();
+</script>
+<!-- /S46WHY -->
+<!-- TRAY46 -->
+<style id="tr46Css">
+#tr46B{display:none}
+html.tr46 #s43r .c-nv{pointer-events:none}
+html.tr46-on{--tr46-bg:#171a26;--tr46-ring:#35c9a3;--tr46-tray:#0e1018;--tr46-glow:0 0 0 transparent;--tr46-sh:rgba(0,0,0,.4)}
+html.tr46-on[data-tr46-map="a"]{--tr46-bg:#2a1d12;--tr46-ring:#e8a94a;--tr46-tray:#1b120a}
+html.tr46-on[data-tr46-map="b"]{--tr46-bg:#18324f;--tr46-ring:#8fd0ff;--tr46-tray:#0f2338}
+html.tr46-on[data-tr46-map="c"]{--tr46-bg:#0b1f3a;--tr46-ring:#2ec4b6;--tr46-tray:#071629}
+html.tr46-on[data-tr46-map="d"]{--tr46-bg:#1f1238;--tr46-ring:#b69cff;--tr46-tray:#140b26;--tr46-glow:0 0 12px rgba(182,156,255,.6)}
+html.tr46-on body.light{--tr46-bg:#ffffff;--tr46-ring:#1fa37f;--tr46-tray:#e9f5f0;--tr46-sh:rgba(42,39,33,.2)}
+html.tr46-on[data-tr46-map="a"] body.light{--tr46-bg:#fff8ee;--tr46-ring:#c7801f;--tr46-tray:#f3e6d2}
+html.tr46-on[data-tr46-map="b"] body.light{--tr46-bg:#f2f8ff;--tr46-ring:#2f86d6;--tr46-tray:#deebfa}
+html.tr46-on[data-tr46-map="c"] body.light{--tr46-bg:#eef5ff;--tr46-ring:#12a39a;--tr46-tray:#d9e6f5}
+html.tr46-on[data-tr46-map="d"] body.light{--tr46-bg:#f5f0ff;--tr46-ring:#7b5cff;--tr46-tray:#e8dfff;--tr46-glow:0 0 10px rgba(123,92,255,.45)}
+html.tr46-on #s46Entry.s46-e2,html.tr46-on .ux46a-bd{width:44px!important;height:44px!important;box-sizing:border-box!important;right:auto!important;bottom:auto!important;margin:0!important;background:var(--tr46-bg)!important;border:2px solid var(--tr46-ring)!important;box-shadow:0 4px 12px var(--tr46-sh),var(--tr46-glow)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1!important;animation:none!important;transform:none!important}
+html.tr46-on[data-tr46-map="c"] #s46Entry.s46-e2,html.tr46-on[data-tr46-map="c"] .ux46a-bd{outline:1.5px dashed rgba(232,217,176,.8);outline-offset:-6px}
+html.tr46-on[data-tr46-map="c"] body.light #s46Entry.s46-e2,html.tr46-on[data-tr46-map="c"] body.light .ux46a-bd{outline-color:rgba(122,96,52,.6)}
+html.tr46-on[data-tr46-map] #s46Entry.s46-e2:focus-visible,html.tr46-on[data-tr46-map] .ux46a-bd:focus-visible{outline:3px solid var(--tr46-ring);outline-offset:3px}
+html.tr46-on #s46Entry.s46-e2::after{inset:-4px!important}
+html.tr46-on #s46Entry.s46-e2 .s46-er,html.tr46-on #s46Entry.s46-e2 .s46-rg{width:40px;height:40px}
+html.tr46-on #s46Entry.s46-e2 .s46-ei{width:24px;height:24px}
+html.tr46-on .ux46a-bd::before{inset:-4px!important}
+html.tr46-on .ux46a-bd img{width:28px!important;height:28px!important}
+html.tr46-on .ux46a-bd b{top:0!important;inset-inline-end:0!important}
+html.tr46-on .ux46a-bd b.ux46a-one{top:-1px!important;inset-inline-end:-1px!important}
+html.tr46-on #tr46B{display:block;position:fixed;z-index:20;width:52px;box-sizing:border-box;border-radius:26px;background:var(--tr46-tray);box-shadow:0 6px 16px var(--tr46-sh);pointer-events:none}
+html.tr46-on #tr46B[hidden],html.tr46-on.s46-open #tr46B{display:none}
+html.tr46-on:has(#duelPanel.open) #s46Entry,html.tr46-on:has(#duelPanel.open) #tr46B,html.tr46-on:has(#duelPanel.open) body>.ux46a-bd{visibility:hidden!important;pointer-events:none!important}
+html.tr46-on[data-tr46-map="d"] #tr46B{background-image:radial-gradient(1.2px 1.2px at 12px 12px,#fff 50%,transparent 60%),radial-gradient(1px 1px at 40px 34px,rgba(255,255,255,.8) 50%,transparent 60%),radial-gradient(1.4px 1.4px at 18px 78px,#d9ccff 50%,transparent 60%),radial-gradient(1px 1px at 36px 92px,#fff 50%,transparent 60%);box-shadow:0 6px 16px var(--tr46-sh),0 0 14px rgba(182,156,255,.35)}
+html.tr46-on.tr46-sx #s46Entry.s46-e2::before{content:"";position:absolute;z-index:3;bottom:-6px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:var(--tr46-bg);border:1.5px solid var(--tr46-ring);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23262a3d'/%3E%3Crect x='4' y='7.2' width='8' height='5.6' rx='1.4' fill='%23e8c45c'/%3E%3Cpath d='M5.8 7.2V5.8a2.2 2.2 0 014.4 0v1.4' fill='none' stroke='%23e8c45c' stroke-width='1.6'/%3E%3C/svg%3E"),var(--tr46-stall,none);background-repeat:no-repeat;background-size:10px 10px,13px 13px;background-position:right -1px bottom -1px,center;pointer-events:none}
+html.tr46-on.tr46-sx.tr46-l #s46Entry.s46-e2::before{right:-7px;left:auto}
+html.tr46-on.tr46-sx.tr46-r #s46Entry.s46-e2::before{left:-7px;right:auto}
+html.tr46-on #s46Pop .tr46-soon{display:flex;align-items:center;gap:8px;margin:6px 16px 2px;padding:8px 12px;border-radius:12px;background:var(--s46c,#1f2236);border:1px solid var(--s46l,rgba(255,255,255,.09));color:var(--s46m,#a9a8c4);font-size:14px;font-weight:700;line-height:1.3}
+html.tr46-on #s46Pop .tr46-soon i{flex:none;width:24px;height:24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23262a3d'/%3E%3Crect x='4' y='7.2' width='8' height='5.6' rx='1.4' fill='%23e8c45c'/%3E%3Cpath d='M5.8 7.2V5.8a2.2 2.2 0 014.4 0v1.4' fill='none' stroke='%23e8c45c' stroke-width='1.6'/%3E%3C/svg%3E"),var(--tr46-stall,none);background-repeat:no-repeat;background-size:11px 11px,20px 20px;background-position:right 0 bottom 0,center}
+</style>
+<script id="tr46Js">
+/* TRAY46 (INT46 layer, 1.10.46, owner row 177: "the store button does not show, the task / achievement buttons jump endlessly, they do not
+   match the map, a bit small"). On a phone the quests / store entry (#s46Entry) and the achievement / trophy / album circle (.ux46a-bd, one
+   at a time) live in ONE fixed tray: a seat computed once per layout key (map + language + viewport width) in the gauge column (HE left,
+   EN right), under the top bar, under the gauge and under the library portal when that column holds it. The seat is recomputed only when
+   the key changes (resize to another width, orientation, map style, language); never on scroll and never on a timer. Entry = slot 1,
+   circle = slot 2 (52 px lower). Others that place these buttons (STORE46 place(), UX46A, FIX46I) keep running; their left / top
+   writes on a tray button are not applied while the tray owns it. 44 px buttons, 48 px tap, solid per map skin (CSS), data-tr46-map hook.
+   Store off (storeOn() false): the entry carries a small store + lock mark and the quests sheet shows one "Store opens soon" line.
+   Kill: flag TRAY46ON 0, ?tray46=0, window._TRAY46=0 (nothing is installed). Handle window._tr46. ASCII only, no dash, no emoji. */
+(function(){'use strict';
+var W=window,D=document,DE=D.documentElement;if(W._tr46)return;
+var ON=/*TRAY46ON*/1/*/TRAY46ON*/;
+try{if(/[?&]tray46=0(&|#|$)/.test(String(location.search||''))||W._TRAY46===0)ON=0}catch(e){}
+var T=W._tr46={v:'tray46_r4f',on:!!ON,act:0,key:'',map:'',seat:null,w:0,n:{seat:0,put:0,blk:0,row:0,adopt:0,rel:0,chip:0},why:'',err:''};
+if(!ON)return;
+var STR={"soon":["\u05d4\u05d7\u05e0\u05d5\u05ea \u05e0\u05e4\u05ea\u05d7\u05ea \u05d1\u05e7\u05e8\u05d5\u05d1","Store opens soon"],"aria":[", \u05d4\u05d7\u05e0\u05d5\u05ea \u05e0\u05e4\u05ea\u05d7\u05ea \u05d1\u05e7\u05e8\u05d5\u05d1",", store opens soon"]};
+var S=44,GAP=8,PAD=4;
+var CUR='.j-node.current,.j-here,.pmm-camp,.pmm-node.cur,.pmm-lab.cur';
+var HERO='.w9ob-start-c,.continue-hero,#continue-hero,.pmm-dhero,.w9ob-ret,.nx01-hero,#tshRow,.tsh45-box';
+function en(){try{return typeof _enLang==='function'?!!_enLang():false}catch(e){return false}}
+function L(i){return STR[i][en()?1:0]}
+function desk(){return DE.classList.contains('dsk-on')}
+function phone(){return !desk()&&W.innerWidth<768}
+function vis(e){try{if(!e||!e.isConnected||e.hidden||!e.getClientRects().length)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}catch(x){return false}}
+function mapShown(){var mv=D.getElementById('mv');try{return !!(mv&&!mv.classList.contains('hid')&&G.v==='m'&&!DE.classList.contains('fl41-mh'))}catch(e){return false}}
+function mapNow(){var m='';try{if(W._MAP3&&typeof _MAP3.mapOf==='function')m=String(_MAP3.mapOf()||'')}catch(e){}
+  if(/^[abcd]$/.test(m))return m;if(m==='k'||m==='trail')return 'classic';return ''}
+function gauge(){var c=D.querySelectorAll('#pmmMap .pmm-alt,#cl45Alt'),f=null;for(var i=0;i<c.length;i++){var r=c[i].getBoundingClientRect();if(r.width>4&&r.height>40){if(getComputedStyle(c[i]).visibility!=='hidden')return r;f=f||r}}return f}
+function storeOff(){try{var S6=W._S46;return !!(S6&&typeof S6.on==='function'&&S6.on()&&!S6.storeOn())}catch(e){return false}}
+function ent(){var b=D.getElementById('s46Entry');return b&&b.getAttribute('data-m')==='e2'?b:null}
+function circles(){return D.querySelectorAll('body > .ux46a-bd')}
+function keyNow(){var m=mapNow()||T.map;return m?m+'|'+(en()?'en':'he')+'|'+W.innerWidth:''}
+function ovl(a,b,m){m=m||0;return a.left<b.right+m&&a.right>b.left-m&&a.top<b.bottom+m&&a.bottom>b.top-m}
+function box(x,y,h){return {left:x-PAD,top:y-PAD,right:x+S+PAD,bottom:y+h+PAD}}
+/* r4e (N16): on the painted maps the boot auto-scroll (_pmmCenter: the current node goes to the middle of the band between the top bar and the dock + return card)
+   is known before it runs. The seat also keeps clear of where the current stage card / label WILL be after that scroll, so it is right from the first paint and never moves.
+   SH = page scroll now minus the scroll that centring will set (clamped to the page); a CUR box moves down by SH on screen. 0 when there is no such scroll to come. */
+var SH=0;
+function curShift(){try{var P0=W._pmmS;if(!P0||!P0.on||!P0.mob||!P0.pos||typeof W._pmmVars!=='function')return 0;var host=D.getElementById('pmmMap');if(!host||!host.getClientRects().length)return 0;
+  var n=P0.pos.cur||P0.pos.nodes[P0.pos.nodes.length-1];if(!n)return 0;var V=W._pmmVars(),wt=host.getBoundingClientRect().top+W.pageYOffset;
+  var rs=typeof W._pmmRetShown==='function'&&W._pmmRetShown(),np=D.getElementById('w8rnNp'),cd=(rs&&np)?np.getBoundingClientRect().height+20:((host.querySelector('.pmm-camp')||{}).offsetHeight||190)+20;
+  var top=V.hd,bot=W.innerHeight-V.dock-cd,ty=Math.max(0,Math.round(wt+n.y-(top+(bot-top)*0.5))),se=D.scrollingElement||DE;ty=Math.min(ty,Math.max(0,se.scrollHeight-W.innerHeight));
+  return Math.round(W.pageYOffset-ty)}catch(e){return 0}}
+/* the boot seat may not cover the current stage card, a hero / Start / Continue card, the gauge, the library portal or the top bar controls */
+function blocked(x,y){var h=S*2+GAP,b=box(x,y,h),l=[],i,j,a,r;
+  try{a=D.querySelectorAll(CUR+','+HERO+',#mlmPortal,#hd button,#hd a[href],#hd [role="button"]');for(i=0;i<a.length;i++){if(a[i]===DE||a[i]===D.body||!vis(a[i]))continue;r=a[i].getBoundingClientRect();if(r.width<4||r.height<4)continue;if(ovl(b,r,0))l.push(a[i].id||String(a[i].className).split(' ')[0]);
+      else if(SH&&a[i].matches&&a[i].matches(CUR)&&ovl(b,{left:r.left,right:r.right,top:r.top+SH,bottom:r.bottom+SH},0))l.push('next:'+(a[i].id||String(a[i].className).split(' ')[0]))}
+    var g=D.querySelectorAll('#pmmMap .pmm-alt,#cl45Alt');for(j=0;j<g.length;j++){r=g[j].getBoundingClientRect();if(r.width>4&&r.height>40&&ovl(b,r,0))l.push('gauge')}}catch(e){}
+  return l}
+function compute(){SH=curShift();T.sh=SH;var vw=W.innerWidth,vh=W.innerHeight,rtl=!en(),hd=D.getElementById('hd'),top=56,g=gauge(),x,y,lp,lr,map=mapNow()||T.map||'classic';
+  if(hd&&hd.getClientRects().length){var q=hd.getBoundingClientRect();if(q.bottom>0&&q.bottom<140)top=Math.round(q.bottom)+8}
+  y=top;if(g){x=Math.round(g.left+g.width/2-S/2);y=Math.max(y,Math.round(g.bottom)+10)}else x=rtl?10:vw-10-S;
+  x=Math.max(4,Math.min(vw-S-4,x));
+  /* the library portal: when it is in this column at boot the tray goes under it (14 px: the portal open chevron hangs under its box); on the classic map LIBJ pins the portal under the gauge
+     whenever the drawn library is off screen, so its place is kept free even while it is hidden */
+  lp=D.getElementById('mlmPortal');lr=vis(lp)?lp.getBoundingClientRect():null;
+  if(lr&&lr.width>4&&lr.right>x-4&&lr.left<x+S+4&&lr.top<vh*0.6)y=Math.max(y,Math.round(lr.bottom)+14);
+  /* r2: on the classic map the portal is pinned under the gauge AFTER boot (seen at 360 HE: still in the top band at seat time), so its place under the gauge is always kept */
+  if(g&&map==='classic'&&DE.classList.contains('mlm-on'))y=Math.max(y,Math.round(g.bottom)+8+54+14);
+  var y0=y,lim=Math.round(vh*0.72)-(S*2+GAP),c=[],k,why='';
+  for(k=y0;k<=lim;k+=8)c.push([x,k]);
+  if(g){var x2=rtl?Math.round(g.right)+8:Math.round(g.left)-8-S;if(x2>=4&&x2+S<=vw-4)for(k=y0;k<=lim;k+=8)c.push([x2,k])}
+  var pick=null;for(k=0;k<c.length;k++){if(!blocked(c[k][0],c[k][1]).length){pick=c[k];break}}
+  if(!pick){pick=[x,y0];T.n.blk++;why='blocked '+blocked(x,y0).join(',')}else why=(pick[1]!==y0||pick[0]!==x)?'slid':'col';
+  T.map=map;T.n.seat++;T.why=why+' '+map+(g?' g':'')+(lr?' lib':'');
+  return {x:pick[0],y:pick[1],side:pick[0]+S/2<vw/2?'l':'r'}}
+function own(el){return !!(T.act&&T.seat&&el&&el.isConnected)}
+/* other code keeps calling style.setProperty('left' / 'top', ...) on these buttons; while the tray owns one, those two are not applied */
+function guard(el){if(!el||el._tr46g)return;el._tr46g=1;T.n.adopt++;var s=el.style,o=s.setProperty;
+  try{s.setProperty=function(p,v,pr){if(!T.w&&(p==='left'||p==='top')&&own(el))return;return o.call(s,p,v,pr)}}catch(e){T.err='g'}
+  try{new MutationObserver(function(){if(own(el))put1(el)}).observe(el,{attributes:true,attributeFilter:['style','hidden','class','aria-label']})}catch(e){}}
+function slot(el){var b=ent();if(el===b)return 0;return b?1:0}
+function setLT(el,x,y){var s=el.style,px=x+'px',py=y+'px';T.w=1;try{
+  if(s.getPropertyValue('left')!==px||s.getPropertyPriority('left')!=='important'){s.setProperty('left',px,'important');T.n.put++}
+  if(s.getPropertyValue('top')!==py||s.getPropertyPriority('top')!=='important'){s.setProperty('top',py,'important');T.n.put++}
+  if(s.getPropertyValue('right')){s.removeProperty('right')}if(s.getPropertyValue('bottom')){s.removeProperty('bottom')}}finally{T.w=0}}
+function put1(el){if(!T.seat)return;var y=T.seat.y+slot(el)*(S+GAP);setLT(el,T.seat.x,y);
+  if(el.id==='s46Entry'){var sx=storeOff(),lab=el.getAttribute('aria-label')||'',suf=L('aria');
+    if(sx&&lab&&lab.slice(-suf.length)!==suf){el.setAttribute('aria-label',lab+suf);el.title=lab+suf}}
+  back()}
+function back(){var b=D.getElementById('tr46B');if(!T.act||!T.seat){if(b)b.hidden=true;return}
+  if(!b){b=D.createElement('div');b.id='tr46B';b.setAttribute('aria-hidden','true');D.body.appendChild(b)}
+  var e=ent(),ev=!!(e&&!e.hidden),c=circles(),cv=false;for(var i=0;i<c.length;i++)if(!c[i].hidden){cv=true;break}
+  if((!ev&&!cv)||!mapShown()){if(!b.hidden)b.hidden=true;return}
+  /* entry (+ circle) from slot 1; a circle alone keeps its own slot (2 when the entry exists) */
+  var top=T.seat.y-PAD,h=S+PAD*2;if(ev&&cv)h=S*2+GAP+PAD*2;else if(!ev)top=T.seat.y+(e?S+GAP:0)-PAD;
+  var css='left:'+(T.seat.x-PAD)+'px;top:'+top+'px;height:'+h+'px';if(b.getAttribute('style')!==css)b.setAttribute('style',css);
+  if(b.getAttribute('data-map')!==T.map)b.setAttribute('data-map',T.map);if(b.hidden)b.hidden=false}
+/* the quests sheet while the store is off: one line under the tabs */
+function row(p){if(!p||!T.act)return;var on=storeOff(),r=p.querySelector('.tr46-soon');
+  if(!on){if(r)r.remove();return}if(r)return;var t=p.querySelector('.s46-tabs');if(!t)return;
+  r=D.createElement('p');r.className='tr46-soon';r.setAttribute('role','note');r.dir=en()?'ltr':'rtl';var i=D.createElement('i');i.setAttribute('aria-hidden','true');var s=D.createElement('span');s.textContent=L('soon');r.appendChild(i);r.appendChild(s);
+  t.insertAdjacentElement('afterend',r);T.n.row++}
+function popWatch(p){if(!p||p._tr46)return;p._tr46=1;row(p);try{new MutationObserver(function(){row(p)}).observe(p,{childList:true})}catch(e){}}
+function flags(){var sx=storeOff();DE.classList.toggle('tr46-sx',!!(T.act&&sx));
+  try{var S6=W._S46;if(T.act&&S6&&typeof S6.ui==='function'&&!T.icon){T.icon=1;DE.style.setProperty('--tr46-stall','url("'+String(S6.ui('shop-stall')).replace(/["\\]/g,'')+'")')}}catch(e){}}
+function release(){T.act=0;DE.classList.remove('tr46-on','tr46-l','tr46-r','tr46-sx');DE.removeAttribute('data-tr46-map');T.n.rel++;
+  var l=[ent()].concat([].slice.call(circles()));T.w=1;try{l.forEach(function(el){if(el){el.style.removeProperty('left');el.style.removeProperty('top')}})}finally{T.w=0}back()}
+function apply(){if(!T.seat)return;T.act=1;DE.classList.add('tr46-on');DE.classList.toggle('tr46-l',T.seat.side==='l');DE.classList.toggle('tr46-r',T.seat.side==='r');
+  if(DE.getAttribute('data-tr46-map')!==T.map)DE.setAttribute('data-tr46-map',T.map);flags();
+  var b=ent();if(b){guard(b);put1(b)}var c=circles();for(var i=0;i<c.length;i++){guard(c[i]);put1(c[i])}popWatch(D.getElementById('s46Pop'));back();chipWatch()}
+/* r4 (coordinator, N11): the classic map holiday chip (#w8dlHol in #mv) is fitted by FIX46I row 99 (at its render, then 0.7 / 2.2 / 5 s, and on resize) with side
+   insets that keep it clear of the fixed controls at the top of the page. While the tray holds the store entry and the circle, those two are no longer at the top,
+   so the chip would come out wider and shorter and the whole map page would move up. After each fit made while the tray is active, the chip keeps the insets it
+   gets with the buttons in their own place: the entry at its STORE46 spot (--s46-x / --s46-y) and the circle(s) at the UX46A lane (_ux46a.at), 38 px each.
+   Nothing is drawn and nothing is added to the page: only the chip's own --fx45b-pl / --fx45b-pr are kept at least that wide (same rule as the fit itself). */
+var CK={el:null,mo:null,w:0};
+function chipEl(){var c=D.getElementById('w8dlHol');return c&&c.parentNode&&c.parentNode.id==='mv'?c:null}
+/* r4c: a button counts only while it is shown by the fit's own rule (box, display, visibility, opacity): the same elements hide in both layouts (room, sheet, overlays) */
+function shownFit(e){if(!e||!e.getClientRects().length)return false;var cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05}
+function oldSlots(){var o=[],e=ent(),S0=38;
+  if(shownFit(e)){var x=parseFloat(e.style.getPropertyValue('--s46-x')),y=parseFloat(e.style.getPropertyValue('--s46-y'));if(!isNaN(x)&&!isNaN(y))o.push({l:x,t:y,r:x+S0,b:y+S0})}
+  var U=W._ux46a,c=circles(),n=0;for(var i=0;i<c.length;i++)if(shownFit(c[i]))n++;
+  if(U&&U.at&&n&&!isNaN(+U.at.x)&&!isNaN(+U.at.top))for(var j=0;j<n;j++){var cx=+U.at.x+j*(S0+8);o.push({l:cx,t:+U.at.top,r:cx+S0,b:+U.at.top+S0})}
+  return o}
+function chipKeep(){var c=chipEl();if(!c||!T.act||CK.w||DE.classList.contains('pmm-on')||!c.getClientRects().length)return;
+  var pl=parseFloat(c.style.getPropertyValue('--fx45b-pl')),pr=parseFloat(c.style.getPropertyValue('--fx45b-pr'));if(isNaN(pl)||isNaN(pr))return;
+  var r=c.getBoundingClientRect(),vw=W.innerWidth,top=r.top+(W.scrollY||DE.scrollTop||0),bot=top+r.height,np=pl,nr=pr;
+  oldSlots().forEach(function(q){if(q.b<=top||q.t>=bot)return;if((q.l+q.r)/2<vw/2)np=Math.max(np,Math.ceil(q.r)+8);else nr=Math.max(nr,Math.ceil(vw-q.l)+8)});
+  if(vw-np-nr<200){if(getComputedStyle(c).direction==='rtl'){np=74;nr=12}else{np=12;nr=74}}
+  if(np===pl&&nr===pr)return;
+  CK.w=1;try{c.style.setProperty('--fx45b-pl',np+'px');c.style.setProperty('--fx45b-pr',nr+'px')}finally{CK.w=0}T.n.chip++}
+function chipWatch(){var c=chipEl();if(!c||c===CK.el)return;try{if(CK.mo)CK.mo.disconnect()}catch(e){}CK.el=c;
+  try{CK.mo=new MutationObserver(function(){if(!CK.w)chipKeep()});CK.mo.observe(c,{attributes:true,attributeFilter:['style']})}catch(e){}
+  /* r4d: a chip made by a map re-render (mp) is a new node: it is watched from the next sync and kept at once if it is already fitted */
+  chipKeep()}
+var pend=0,pendT=0,pendN=0;
+/* sync: only a NEW layout key computes a seat; the same key re-applies the stored seat (no measuring, no move) */
+function sync(){try{
+  /* r3: the base resets html className at boot (theme / language), so the layer class is put back here (sync runs on every html class change) */
+  if(!DE.classList.contains('tr46'))DE.classList.add('tr46');
+  if(!phone()){if(T.act)release();T.seat=null;T.key='';return}
+  var k=keyNow();
+  if(k&&k===T.key&&T.seat){if(!T.act)apply();else{flags();back()}return}
+  if(!k||!mapShown()){if(T.seat&&!T.act)apply();return}
+  /* a new key: wait (boot only) until the map has its gauge, max 3 s, so the seat is measured on the settled layout; the old seat stays meanwhile */
+  if(!gauge()&&pendN<12){if(!pend){pend=1;pendN++;clearTimeout(pendT);pendT=setTimeout(function(){pend=0;sync()},250)}return}
+  pendN=0;T.key=k;T.seat=compute();apply()}catch(e){T.err=String(e&&e.message||e).slice(0,80)}}
+var sq=0;function soon(){if(sq)return;sq=1;try{requestAnimationFrame(function(){sq=0;sync();if(T.act)chipWatch()})}catch(e){sq=0;setTimeout(function(){sync();if(T.act)chipWatch()},16)}}
+function boot(){if(!D.body)return;
+  try{new MutationObserver(function(ms){var hit=0;for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var a=ms[i].addedNodes[j];if(a.nodeType!==1)continue;
+      if(a.id==='s46Pop')popWatch(a);else if(a.id==='s46Entry'||(a.classList&&a.classList.contains('ux46a-bd')))hit=1}
+    if(hit&&T.act)apply()}).observe(D.body,{childList:true})}catch(e){}
+  try{new MutationObserver(soon).observe(DE,{attributes:true,attributeFilter:['class','lang','dir']})}catch(e){}
+  try{new MutationObserver(soon).observe(D.body,{attributes:true,attributeFilter:['class']})}catch(e){}
+  try{var mv=D.getElementById('mv');if(mv){new MutationObserver(soon).observe(mv,{attributes:true,attributeFilter:['class']});new MutationObserver(function(){if(T.act)chipWatch()}).observe(mv,{childList:true})}}catch(e){}
+  W.addEventListener('resize',soon,{passive:true});W.addEventListener('orientationchange',soon,{passive:true});
+  wrapLang();sync()}
+function wrapLang(){try{var f=W.applyLanguage;if(typeof f!=='function'||f._tr46)return;var g=function(){var r=f.apply(this,arguments);soon();return r};for(var p in f){try{if(Object.prototype.hasOwnProperty.call(f,p))g[p]=f[p]}catch(e){}}g._tr46=1;W.applyLanguage=g}catch(e){}}
+/* the map view is shown by the base's own navigation (mp / show): the first map paint, a map style switch */
+function wrapMp(){try{var f=W.mp;if(typeof f!=='function'||f._tr46)return;var g=function(){var r=f.apply(this,arguments);soon();setTimeout(soon,350);return r};for(var p in f){try{if(Object.prototype.hasOwnProperty.call(f,p))g[p]=f[p]}catch(e){}}g._tr46=1;W.mp=g}catch(e){}}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+W.addEventListener('load',function(){wrapLang();wrapMp();soon()});wrapMp();
+T.sync=sync;
+})();
+</script>
+<!-- /TRAY46 -->
+<!-- S46F -->
+<script id="s46fJs">
+/* S46F (STORE46F, owner rows 177 + 180, 07/12): the quests / store sheet (#s46Pop) stays still under the finger.
+   store46 render() rewrote the whole sheet (p.innerHTML) on every tap: every picture re-loaded (lazy), the ready-chest wobble and the
+   purchase bounce restarted, the category strip jumped back to its first chip, a category tap or Back from an item threw the list to the
+   top, and focus() / scrollIntoView() without preventScroll could move the page behind the sheet.
+   Here (only while ON): put() patches the sheet in place (same nodes kept: pictures, animations, scroll positions stay; only what changed
+   is written), scroll() keeps the reader's place per list (same list = untouched; another category = the strip stays where it is and the
+   new list starts right under it; Back from an item = the list exactly as it was), focus() never scrolls anything outside the sheet body.
+   Kill: flag S46FON (KILL / ONK builds = 0), ?s46f=0, window._S46F=0 -> store46 runs its original code path, byte for byte. */
+(function(){'use strict';var W=window,D=document;
+var ON=/*S46FON*/1/*/S46FON*/;
+function off(){try{if(W._S46F===0||W._S46F==='0')return true;if(/[?&]s46f=0(&|#|$)/.test(location.search))return true}catch(e){}return false}
+var F=W._s46f={on:!!ON&&!off(),v:'s46f.4',n:{put:0,morph:0,rep:0,fresh:0,keep:0,cat:0,rest:0,top:0,foc:0,pg:0},err:''};
+if(!F.on)return;
+try{if(!D.getElementById('s46fCss')){var st=D.createElement('style');st.id='s46fCss';st.textContent='#s46Pop #s46CatP{min-height:var(--s46f-mh,auto)}';(D.head||D.documentElement).appendChild(st)}}catch(e){}
+/* foreign nodes another layer keeps inside the sheet (tray46 "store opens soon" line): never touched, never counted */
+function skip(n){return n.nodeType===1&&n.classList&&n.classList.contains('tr46-soon')}
+function same(a,b){if(a.nodeType!==b.nodeType)return false;if(a.nodeType!==1)return true;if(a.tagName!==b.tagName)return false;
+  if((a.id||b.id)&&a.id!==b.id)return false;if(a.tagName==='IMG'&&a.getAttribute('src')!==b.getAttribute('src'))return false;return true}
+function attrs(o,n){var i,a,na=n.attributes,oa=o.attributes;for(i=0;i<na.length;i++){a=na[i];if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)}
+  for(i=oa.length-1;i>=0;i--){a=oa[i];if(!n.hasAttribute(a.name))o.removeAttribute(a.name)}}
+function morph(o,n){var oc=[],nc=[].slice.call(n.childNodes),i,c;for(c=o.firstChild;c;c=c.nextSibling)if(!skip(c))oc.push(c);
+  for(i=0;i<nc.length;i++){var a=oc[i],b=nc[i];
+    if(a&&same(a,b)){if(a.nodeType===1){attrs(a,b);morph(a,b)}else if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue}
+    else if(a){o.replaceChild(b,a);F.n.rep++}else{o.appendChild(b);F.n.rep++}}
+  for(;i<oc.length;i++){o.removeChild(oc[i]);F.n.rep++}}
+function sp(k){var s=String(k||'').split('|');return {tab:s[0]||'',cat:s[1]||'',item:s[2]||''}}
+/* the strip's own place in the list (where it sits before it sticks): the grid under it minus its height */
+function strip(nb){var c=nb&&nb.querySelector('.s46-cats'),g=nb&&nb.querySelector('#s46CatP');if(!c||!g)return null;
+  var y=g.getBoundingClientRect().top-nb.getBoundingClientRect().top+nb.scrollTop-c.offsetHeight,t=parseFloat(getComputedStyle(c).top)||0;return {c:c,y:y,t:t}}
+F.put=function(p,h){try{F.n.put++;var nb=p.querySelector('.s46-body'),k0=p._fk;
+    if(!p._fm||p._fm.p!==p)p._fm={p:p,m:{}};
+    p._fx=null;
+    if(nb&&k0!=null){var c=nb.querySelector('.s46-cats'),s=strip(nb);p._fm.m[k0]={st:nb.scrollTop,csl:c?c.scrollLeft:null};p._fm.pre={st:nb.scrollTop,stuck:!!(s&&nb.scrollTop>=s.y-s.t)};if(c)p._fx={c:c,v:c.scrollLeft}}
+    else p._fm.pre=null;
+    if(!p.firstChild){p.innerHTML=h;F.n.fresh++;return}
+    var t=D.createElement('template');t.innerHTML=h;morph(p,t.content);F.n.morph++;if(p._fx&&!(p._fx.c.isConnected&&p.contains(p._fx.c)))p._fx=null}
+  catch(e){F.err='put '+String(e&&e.message||e).slice(0,80);try{p.innerHTML=h}catch(x){}}};
+/* the strip moves only when the active chip is cut off; a chip already fully in view never nudges it (s46f.3) */
+function chip(c){try{var o=c&&c.querySelector('.s46-cat.on');if(!o)return;var r=o.getBoundingClientRect(),q=c.getBoundingClientRect();
+  if(r.left<q.left-0.5)c.scrollLeft-=Math.ceil(q.left-r.left+8);else if(r.right>q.right+0.5)c.scrollLeft+=Math.ceil(r.right-q.right+8)}catch(e){}}
+/* a kept strip keeps its exact scrollLeft through the patch, the scroll step and the focus step */
+function keepX(p){try{var x=p._fx;if(!x||!x.c.isConnected||x.c.scrollLeft===x.v)return;x.c.scrollLeft=x.v;chip(x.c)}catch(e){}}
+function pad(p,nb,want){var max=nb.scrollHeight-nb.clientHeight,g=nb.querySelector('#s46CatP');
+  if(want>max+0.5&&g){var cur=parseFloat(p.style.getPropertyValue('--s46f-mh'))||0;p.style.setProperty('--s46f-mh',Math.ceil(Math.max(cur,g.offsetHeight)+want-max+1)+'px');void g.offsetHeight}}
+F.scroll=function(p,nb,k){try{var k0=p._fk;p._fk=k;if(!nb)return;var M=p._fm||{m:{}},o=sp(k0),n=sp(k);
+    if(o.tab!==n.tab)p.style.removeProperty('--s46f-mh');
+    if(k0==null){F.n.top++;return}
+    if(k0===k){F.n.keep++;keepX(p);return}/* same list: the kept body keeps its own scroll */
+    if(o.item&&!n.item&&M.m[k]){var r=M.m[k],c=nb.querySelector('.s46-cats');if(c&&r.csl!=null)c.scrollLeft=r.csl;pad(p,nb,r.st);nb.scrollTop=r.st;chip(c);F.n.rest++;return}
+    if(!o.item&&!n.item&&o.tab===n.tab&&o.cat!==n.cat){var pre=M.pre,s=strip(nb);F.n.cat++;
+      /* the strip stays where it was: stuck = the new list starts right under it; not stuck = the same scroll. A list too short for that
+         scroll gets just enough room below it (min-height on the grid, only after such a tap, cleared on the next tab change) */
+      p.style.removeProperty('--s46f-mh');
+      if(pre&&s){var want=pre.stuck?s.y-s.t:pre.st;/* sticky top: -2px on a phone, 0 on the desktop card */
+        pad(p,nb,want);nb.scrollTop=want;
+        /* s46f.4: measured, not assumed (the desktop card's sticky place differs from the CSS sum): if the first card still sits under
+           the stuck strip, the list goes back by exactly that overlap */
+        if(pre.stuck)try{var g=nb.querySelector('#s46CatP'),g1=g&&(g.firstElementChild||g),ov=g1?s.c.getBoundingClientRect().bottom-g1.getBoundingClientRect().top:0;
+          if(ov>0.5){nb.scrollTop=Math.max(0,nb.scrollTop-ov);F.n.ov=(F.n.ov||0)+1}}catch(x){}}
+      else if(pre)nb.scrollTop=pre.st;
+      keepX(p);chip(s&&s.c);return}
+    nb.scrollTop=0;F.n.top++}
+  catch(e){F.err='scroll '+String(e&&e.message||e).slice(0,80)}};
+/* focus without moving anything outside the sheet body: the body (and the strip) scroll just enough to show the target */
+F.focus=function(t,nb,fx){try{F.n.foc++;t.focus({preventScroll:true});if(!fx||!nb||!nb.contains(t))return;
+    var c=nb.querySelector('.s46-cats');if(c&&c.contains(t)){keepX(t.closest('#s46Pop')||D.getElementById('s46Pop'));chip(c);return}
+    var r=t.getBoundingClientRect(),q=nb.getBoundingClientRect(),top=q.top;
+    if(c&&t.closest&&t.closest('#s46CatP')){var cr=c.getBoundingClientRect();if(cr.top<=q.top+1)top=cr.bottom}
+    if(r.top<top)nb.scrollTop-=Math.ceil(top-r.top+8);else if(r.bottom>q.bottom)nb.scrollTop+=Math.ceil(Math.min(r.bottom-q.bottom+8,r.top-top-8))}
+  catch(e){F.err='focus '+String(e&&e.message||e).slice(0,80)}};
+/* the page behind never moves while the sheet is open (iOS could scroll the document for a focus / scrollIntoView inside the fixed sheet,
+   and html overflow:hidden then left the map shifted with no way to scroll it back): the scroll position at open is held until the sheet goes */
+var Y0=null;function y(){return W.pageYOffset||0}
+function seen(){var p=D.getElementById('s46Pop');if(p&&Y0==null)Y0=y();else if(!p)Y0=null}
+W.addEventListener('scroll',function(){try{if(Y0==null)seen();if(Y0==null||!D.getElementById('s46Pop'))return;if(Math.abs(y()-Y0)>0.5){F.n.pg=(F.n.pg||0)+1;W.scrollTo(W.pageXOffset||0,Y0)}}catch(e){}},{passive:true});
+function mo(){try{new MutationObserver(seen).observe(D.body,{childList:true});seen()}catch(e){}}
+if(D.body)mo();else D.addEventListener('DOMContentLoaded',mo);
+})();
+</script>
+<!-- /S46F -->
 <!-- LIBT -->
 <style id="libtCss">
 /* LIBT43 (1.10.43): titles on the library shelf + Navi lives in the room. Every rule is scoped under html.lt-on (set only while an item
@@ -72438,9 +72841,9 @@ function render(){var p=$i('s46Pop');if(!p)return;p.dir=en()?'ltr':'rtl';
   var iv=!!(S46.view&&S46.view.k==='item'),k=S46.tab+'|'+(S46.cat||'')+'|'+(iv?S46.view.id:''),ob=p.querySelector('.s46-body'),sc=(ob&&p._k===k)?ob.scrollTop:0;p._k=k;p.classList.toggle('s46-iv',iv);p.classList.toggle('s46-fit',!iv&&(S46.tab==='d'||S46.tab==='w'));
   var h=head()+tabsHtml()+'<div class="s46-body" role="tabpanel" id="s46Panel" aria-labelledby="s46T'+E(S46.tab)+'" tabindex="-1">'+(iv?itemHtml(S46.view.id):S46.tab==='w'?weekHtml():S46.tab==='a'?achHtml():S46.tab==='s'&&storeOn()?storeHtml():dayHtml())+'</div>';
   if(S46.msg)h+='<div class="s46-msg" role="status">'+E(S46.msg)+'</div>';
-  p.innerHTML=h;S46.msg='';var nb=p.querySelector('.s46-body');if(nb&&sc)nb.scrollTop=sc;
+  var _f=W._s46f&&W._s46f.on?W._s46f:null;/*S46F*/if(_f)_f.put(p,h);else p.innerHTML=h;S46.msg='';var nb=p.querySelector('.s46-body');if(_f)_f.scroll(p,nb,k);else if(nb&&sc)nb.scrollTop=sc;
   var fx=S46.fx,t=null;S46.fx='';try{if(fx)t=p.querySelector(fx);if(!t&&keep)t=p.querySelector(keep);if(!t&&(fx||had))t=p.querySelector('.s46-x')}catch(e){}
-  if(t)try{t.focus({preventScroll:!fx});if(fx&&t.scrollIntoView&&nb&&nb.contains(t))t.scrollIntoView({block:'nearest'})}catch(e){}
+  if(t)try{if(_f)_f.focus(t,nb,fx);else{t.focus({preventScroll:!fx});if(fx&&t.scrollIntoView&&nb&&nb.contains(t))t.scrollIntoView({block:'nearest'})}}catch(e){}
   bal46();ent()}
 /* FIX46B X3: at >= 1024 the category chips never leave one chip alone on a row; a wrap with a lone chip becomes an even 2-row grid */
 function bal46(){var c=D.querySelector('#s46Pop .s46-cats');if(!c)return;c.classList.remove('s46-bal');c.style.gridTemplateColumns='';if(W.innerWidth<1024)return;
@@ -72693,5 +73096,629 @@ R.has=function(f){try{return !!(R.on&&Object.prototype.hasOwnProperty.call(R.F,S
 })();
 </script>
 <!-- /B47R148 -->
+<!-- LIB48 -->
+<style id="lib48Css">
+/* LIB48 (owner 08/12): the library room. Every rule is scoped under html.lib48 / html.lib48-g / html.lib48-b (set only while the layer
+   is on); the kill build and ?lib48=0 set none of them, so the room is today's room. ASCII only. */
+/* ---- the chosen book: the map's own station preview (TAPSHEET43 .tsh-bar, same tokens per world: a wood, b cloud, c sea brass, d space
+   holo, k classic; .tsl light) placed where the room's card sits; MAP3's card box only holds it (its own chrome and children step aside) ---- */
+html.lib48 .m3-room .m3r-card.lib48-c{display:block;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+html.lib48 .m3-room .m3r-card.lib48-c>:not(.lib48-tb){display:none}
+html.lib48 .m3-room .m3r-side .m3r-card.lib48-c{padding:0;background:none;border:0;box-shadow:none}
+html.lib48 .m3-room .m3r-card .lib48-tb{position:relative;z-index:auto;width:100%;max-height:46vh;opacity:1;transform:none;transition:none}
+html.lib48 .m3-room .m3r-side .m3r-card .lib48-tb{max-height:none}
+/* the book's description is shown in full (never cut): the map bar's one-line ellipsis does not apply here */
+html.lib48 .m3-room .lib48-tb .tsh-ls p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+html.lib48 .m3-room .lib48-tb .tsh-eye .lib48-mt{unicode-bidi:isolate}
+html.lib48 .m3-room .lib48-tb .tsh-t bdi{unicode-bidi:isolate}
+
+/* ---- plates, both variants: smaller type, a glass band that hugs its text, no nail heads ---- */
+html.lib48-g .m3-room .m3r-sp .lt-pl,html.lib48-b .m3-room .m3r-sp .lt-pl{width:max-content;max-width:var(--lt-w,100%);font-size:calc(var(--lt-fs,11px) * .88);
+  padding:1px 5px;border-radius:6px;color:var(--l48-ink);background:var(--l48-bg);border:1px solid var(--l48-bd);
+  box-shadow:0 1px 3px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(3px) saturate(1.1);backdrop-filter:blur(3px) saturate(1.1)}
+html.lib48-g .m3-room.lt-ph .m3r-sp .lt-pl,html.lib48-b .m3-room.lt-ph .m3r-sp .lt-pl{padding:1px 4px;border-radius:5px}
+html.lib48-g .m3-room .lt-pl::before,html.lib48-g .m3-room .lt-pl::after,html.lib48-b .m3-room .lt-pl::before,html.lib48-b .m3-room .lt-pl::after{display:none}
+/* the glass per map, in the map's own palette (owner 08/12: even less prominent, alpha .38). The ink keeps >= 4.5:1 with a soft dark text
+   halo (--l48-halo:1) instead of more band: tools/alpha48.js checks every plate on the brightest real art pixel under it, and
+   tools/contrast48.js on a pure white AND a pure black backdrop */
+html.lib48-g .m3-room,html.lib48-b .m3-room{--l48-halo:1}
+html.lib48-g .m3-room .m3r-sp .lt-pl,html.lib48-b .m3-room .m3r-sp .lt-pl{text-shadow:0 0 1px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.7)}
+html.lib48-g .m3-room.m3r-a,html.lib48-b .m3-room.m3r-a{--l48-ink:#fff3da;--l48-bg:rgba(46,26,10,.38);--l48-bd:rgba(201,154,91,.55)}
+html.lib48-g .m3-room.m3r-b,html.lib48-b .m3-room.m3r-b{--l48-ink:#f5f1ff;--l48-bg:rgba(34,26,84,.38);--l48-bd:rgba(185,168,255,.5)}
+html.lib48-g .m3-room.m3r-c,html.lib48-b .m3-room.m3r-c{--l48-ink:#fff6dc;--l48-bg:rgba(10,30,46,.38);--l48-bd:rgba(240,212,138,.6)}
+html.lib48-g .m3-room.m3r-d,html.lib48-b .m3-room.m3r-d{--l48-ink:#e2fbff;--l48-bg:rgba(8,18,42,.38);--l48-bd:rgba(95,224,255,.45)}
+html.lib48-g .m3-room.m3r-k,html.lib48-b .m3-room.m3r-k{--l48-ink:#fffaf0;--l48-bg:rgba(43,36,24,.38);--l48-bd:rgba(184,156,104,.6)}
+/* variant b: the band leaves the niche and sits on the shelf board right under it (the art above reads in full) */
+html.lib48-b .m3-room .m3r-sp .lt-pl{bottom:auto;top:calc(100% + 1px)}
+html.lib48-b .m3-room .m3r-sp.sel .lt-pl{transform:translateX(-50%) scale(1.05)}
+</style>
+<script id="lib48Js">
+/* ===== LIB48 (owner 08/12) . the library room: a book's blurb before it opens + lighter shelf titles . _video_factory/_w19/lib48 =====
+   Layered on MAP3 (the library room #m3Room) + LIBT43 (the title plates .lt-pl). Pure insertion; nothing else in the build changes.
+   blurb   when a book is chosen, the room's card becomes the map's own station preview (TAPSHEET43 .tsh-bar clone, per map world)
+           and shows what the book teaches: the stage's
+           own description (s.d, the same copy the syllabus tab shows for a book via _tpTx, HE / EN as the app has it, verbatim, never
+           shortened) and the reading time the app already computes (_tpMinTx(_tpMin(s)) = _w8rnEst). A book without a description
+           shows no blurb row (listed in MISSING_BLURBS.md, nothing invented). On a phone the shelf scrolls so the card never hides the
+           chosen book.
+   plates  the LIBT title plates stop covering the art: a smaller, semi transparent glass band that hugs its text (variant g), or
+           the same band moved down off the niche onto the shelf board (variant b). Ink contrast >= 4.5:1 over ANY art (the glass alpha
+           is set for the worst case backdrop, pure white or pure black).
+   KILL SWITCHES (each item alone, or all)
+     code    _LIB48.ON (apply_lib48.js --kill ships it 0: the script returns before it adds a class or observes anything)
+     URL     ?lib48=0 (all off) . ?lib48off=blurb,plates . preview only: ?lib48pv=g|b
+     device  localStorage pm_lib48_off = 'all' or a list
+     remote  the ret42 remote flags: lib48 (all) and lib48_<item> = 0
+   With every switch off the page is today's page: every rule is scoped under html.lib48*, nothing is added to the DOM.
+   ASCII only, no em / en dash, no emoji in this block. */
+(function(){
+'use strict';
+var W=window,D=document,DE=D.documentElement;
+if(W._LIB48&&W._LIB48.loaded)return;
+var B=W._LIB48={v:1,loaded:1,ON:/*LIB48ON*/1/*/LIB48ON*/,PV:/*LIB48PV*/'g'/*/LIB48PV*/,n:{room:0,bl:0,nobl:0,scr:0,err:0},miss:[],err:[]};
+function oops(w,e){B.n.err++;if(B.err.length<20)B.err.push(w+': '+String(e&&e.message||e).slice(0,120))}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function isOff(v){return v===0||v==='0'||v===false||v==='off'||v==='false'}
+function urlSw(){try{var q=String(location.search||''),m=/[?&]lib48=([01])(&|$)/.exec(q),o=/[?&]lib48off=([a-z0-9,]+)/i.exec(q),p=/[?&]lib48pv=([gb])(&|$)/.exec(q);
+  return {all:m?m[1]:'',off:o?o[1].toLowerCase().split(','):[],pv:p?p[1]:''}}catch(e){return {all:'',off:[],pv:''}}}
+function remote(){var f=null;try{if(W.R42&&typeof R42.flags==='function')f=R42.flags()}catch(e){}
+  if(!f){try{var o=JSON.parse(lsGet('pm_r42_flags')||'null');f=o&&o.f&&typeof o.f==='object'?o.f:null}catch(e){}}return f||{}}
+function on(k){
+  if(!B.ON)return false;
+  var u=urlSw();if(u.all==='0'||(k&&u.off.indexOf(k)>=0))return false;
+  var l=String(lsGet('pm_lib48_off')||'').toLowerCase();if(l==='all'||l==='1'||(k&&l.split(',').indexOf(k)>=0))return false;
+  var f=remote(),has=function(x){return Object.prototype.hasOwnProperty.call(f,x)};
+  if(has('lib48')&&isOff(f.lib48))return false;if(k&&has('lib48_'+k)&&isOff(f['lib48_'+k]))return false;
+  return true;
+}
+B.on=on;
+if(!on(''))return; /* kill build / ?lib48=0 / device or remote off: nothing added, nothing observed */
+function pv(){var u=urlSw().pv;return u||(B.PV==='b'?'b':'g')}
+B.pv=pv;
+DE.classList.add('lib48');
+
+function en(){try{return typeof _pmmEn==='function'?_pmmEn():!!_enLang()}catch(e){return false}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'})}
+function rm(){try{return !!(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
+function stage(id){try{if(typeof _tpSt==='function'){var a=_tpSt(id);if(a)return a}return S.find(function(x){return x.id===id})||null}catch(e){return null}}
+function tr(a,m){try{if(typeof _pmmTr==='function')_pmmTr('journeyMap',a,m==null?'':String(m))}catch(e){}}
+/* the syllabus tab's own book copy: _tpTx(s.d) (markup stripped, spaces folded); the same text, never shortened */
+function blurb(s){var d=s&&s.d;if(d==null)return '';try{if(typeof _tpTx==='function')return _tpTx(d)}catch(e){}
+  return String(d).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+function mins(s){try{if(typeof _tpMinTx==='function'&&typeof _tpMin==='function')return _tpMinTx(_tpMin(s))}catch(e){}return ''}
+
+/* ---------- plates: the variant class lives on <html> only while the plates item is on (checked at every room open) ---------- */
+function plates(){var o=on('plates'),v=pv();DE.classList.toggle('lib48-g',o&&v==='g');DE.classList.toggle('lib48-b',o&&v==='b')}
+
+/* ---------- blurb in the chosen book's card ---------- */
+/* the chosen book's card = a clone of the map's own station preview (TAPSHEET43 .tsh-bar: the same frame, ring, fonts, pill, eyebrow,
+   title, description lines and themed button, per map world + light theme). Its buttons carry MAP3's own data-m3r verbs, so MAP3
+   (select / open / Navi) and LIBT handle them exactly as before; MAP3's own card children stay in the DOM, hidden. */
+var SV={done:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 7.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  prog:'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 1.8a5.2 5.2 0 0 1 0 10.4z" fill="currentColor"/></svg>',
+  todo:'<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+function arr(){return '<svg class="tsh-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(en()?'M5 12h13M13 6l6 6-6 6':'M19 12H6M11 6l-6 6 6 6')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function light(){try{return D.body.classList.contains('light')}catch(e){return false}}
+function stOf(s){try{if(G.done.has(s.id))return 'done';var p=typeof _pmmProg==='function'?_pmmProg(s):null;return p&&p.started?'prog':'todo'}catch(e){return 'todo'}}
+function title(s){try{return typeof _pmmTx==='function'?_pmmTx(s.t):s.t}catch(e){return s.t}}
+function L(he,e2){return en()?e2:he}
+function txt(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():''}
+function upd(el){
+  if(!el||!el.isConnected)return;
+  try{
+    var card=el.querySelector('.m3r-card');if(!card)return;
+    var sp=el.querySelector('.m3r-sp.sel[data-m3b]'),id=sp?+sp.getAttribute('data-m3b'):-1,box=card.querySelector(':scope > .lib48-tb');
+    if(!on('blurb')){if(box)box.remove();card.classList.remove('lib48-c');return}
+    if(card.hidden||id<0)return;
+    var s=stage(id);if(!s)return;
+    var w=((el.className||'').match(/\bm3r-([abcdk])\b/)||[])[1]||'k',lt=light(),st=stOf(s),lg=en()?'en':'he',sig=[id,lg,w,lt?1:0,st].join('|');
+    if(box&&box.getAttribute('data-sig')===sig)return;
+    var t=blurb(s),m=mins(s);
+    if(!t){B.n.nobl++;if(B.miss.indexOf(id)<0)B.miss.push(id)}
+    var g0=card.querySelector('.m3r-go'),word=txt(card.querySelector('.m3r-ct small'))||{done:L('\u05e0\u05e7\u05e8\u05d0','Read'),prog:L('\u05d1\u05ea\u05d4\u05dc\u05d9\u05da','In progress'),todo:L('\u05e2\u05d5\u05d3 \u05dc\u05d0 \u05d4\u05ea\u05d7\u05d9\u05dc','Not started')}[st];
+    var goT=txt(g0)||L('\u05e4\u05ea\u05d9\u05d7\u05d4','Open'),hadF=!!(D.activeElement&&(D.activeElement===D.body||card.contains(D.activeElement)));
+    if(!box){box=D.createElement('div');card.appendChild(box)}
+    box.className='tsh-bar in lib48-tb tsw-'+w+(lt?' tsl':'')+' st-'+st;box.dir=lg==='en'?'ltr':'rtl';box.setAttribute('data-sig',sig);
+    box.innerHTML='<div class="tsh-hd"><span class="tsh-pill">'+SV[st]+'<span>'+esc(word)+'</span></span><span class="tsh-eye">'+esc(L('\u05e1\u05e4\u05e8\u05d9\u05d9\u05d4','Library'))+(m?' \u00b7 <span class="lib48-mt">'+m+'</span>':'')+'</span>'+
+      '<button type="button" class="tsh-x" data-m3r="unsel" aria-label="'+esc(L('\u05d1\u05d9\u05d8\u05d5\u05dc \u05d4\u05d1\u05d7\u05d9\u05e8\u05d4','Clear the choice'))+'">'+SV.x+'</button></div>'+
+      '<div class="tsh-mn"><h2 class="tsh-t" id="lib48T"><bdi>'+esc(title(s))+'</bdi></h2><button type="button" class="tsh-go" data-m3r="open" aria-describedby="lib48D"><span>'+esc(goT)+'</span>'+arr()+'</button></div>'+
+      (t?'<div class="tsh-ls" id="lib48D"><p class="tsh-l1 lib48-bl">'+esc(t)+'</p></div>':''); /* m = the app's own _tpMinTx markup (a number in <bdi>) */
+    card.classList.add('lib48-c');card.setAttribute('aria-labelledby','lib48T');
+    if(hadF){var g=box.querySelector('.tsh-go');if(g)try{g.focus({preventScroll:true})}catch(e){}}
+    B.n.bl++;tr('lib48_blurb',id+(t?'':':none'));
+    keep(el,sp,card);
+  }catch(e){oops('upd',e)}
+}
+/* phone: the card floats over the bottom of the shelf; when it now covers the chosen book, the shelf scrolls just enough */
+function keep(el,sp,card){
+  try{if(card.closest('.m3r-side'))return;var sc=el.querySelector('.m3r-sc');if(!sc||!sp)return;
+    var a=sp.getBoundingClientRect(),c=card.getBoundingClientRect(),dy=a.bottom+12-c.top;
+    if(dy>0){var v=sc.getBoundingClientRect(),up=Math.min(dy,a.top-v.top-8);if(up>4){sc.scrollBy({top:up,behavior:rm()?'auto':'smooth'});B.n.scr++}}}catch(e){oops('keep',e)}
+}
+
+/* ---------- watching the room: one body observer (the room is appended to <body>) + one observer per open room ---------- */
+var RO=null,RF=0,REL=null;
+function sched(){if(RF)return;RF=1;var f=function(){RF=0;upd(REL)};try{requestAnimationFrame(f)}catch(e){setTimeout(f,16)}}
+function attach(el){
+  if(REL===el)return;detach();REL=el;B.n.room++;plates();
+  try{RO=new MutationObserver(sched);RO.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']})}catch(e){oops('ro',e)}
+  sched();
+}
+function detach(){try{if(RO)RO.disconnect()}catch(e){}RO=null;REL=null}
+function scan(){var el=D.getElementById('m3Room');if(el&&el!==REL)attach(el);else if(!el&&REL)detach()}
+plates();
+try{new MutationObserver(scan).observe(D.body,{childList:true})}catch(e){oops('bo',e)}
+scan();
+})();
+</script>
+<!-- /LIB48 -->
+<!-- W9OS -->
+<style id="w9osCss">
+/* W9OS (owner 08/12, row 205): the start-here card in the map's own station preview look. Every rule is scoped under html.w9os (set only
+   while the layer is on); the kill build and ?w9os=0 set none of them, so the card is today's card. ASCII only. */
+html.w9os #w9obStart.w9os-c>:not(.w9os-tb){display:none!important}
+html.w9os #w9obStart.w9os-c{background:none;border:0;box-shadow:none;padding:0}
+html.w9os #w9obStart .w9os-tb{position:relative;z-index:auto;width:100%;opacity:1;transform:none;transition:none;overflow:visible}
+html.w9os #w9obStart .w9os-tb .tsh-hd{min-height:28px}
+/* the card's own line is shown in full (never cut): the map bar's one-line ellipsis does not apply here */
+html.w9os #w9obStart .w9os-tb .tsh-ls p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+html.w9os #w9obStart .w9os-tb .tsh-ls .tsh-l2{display:block}
+/* the pill of the start point: the map's next-station accent */
+html.w9os #w9obStart .w9os-tb .tsh-pill svg{width:13px;height:13px}
+</style>
+<script id="w9osJs">
+/* ===== W9OS (owner 08/12, row 205) . the first-session "start here" card in the look of the map it lives on . _video_factory/_w19/w9os =====
+   The onboarding card #w9obStart (W9, _w9obMapCards: a brand-new learner, 0 stages done, gone at the first action) keeps its place, its
+   copy and its rules; only its look changes: it becomes a clone of the map's own station preview (TAPSHEET43 .tsh-bar: the same frame,
+   ring, fonts, pill, eyebrow, title, description line and themed button, per map world a wood / b cloud / c sea brass / d space holo /
+   k classic, .tsl light). W9's own children stay in the DOM, hidden; the clone is re-drawn whenever W9 re-renders the card.
+   One tap on the button opens stage 0 the way the map opens a stage (_TSH.openStage = the stage screen from its top, today's reel look),
+   with W9's onboarding events (start_here, first_stage_open) kept.
+   KILL SWITCHES
+     code    _W9OS.ON (apply_w9os.js --kill ships it 0: the script returns before it adds a class or observes anything)
+     URL     ?w9os=0 . device localStorage pm_w9os_off=1 . remote ret42 flag w9os=0
+   With the layer off the card is today's card: every rule is scoped under html.w9os, nothing is added.
+   ASCII only, no em / en dash, no emoji in this block. */
+(function(){
+'use strict';
+var W=window,D=document,DE=D.documentElement;
+if(W._W9OS&&W._W9OS.loaded)return;
+var B=W._W9OS={v:1,loaded:1,ON:/*W9OSON*/1/*/W9OSON*/,n:{paint:0,go:0,err:0},err:[]};
+function oops(w,e){B.n.err++;if(B.err.length<20)B.err.push(w+': '+String(e&&e.message||e).slice(0,120))}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function isOff(v){return v===0||v==='0'||v===false||v==='off'||v==='false'}
+function remote(){var f=null;try{if(W.R42&&typeof R42.flags==='function')f=R42.flags()}catch(e){}
+  if(!f){try{var o=JSON.parse(lsGet('pm_r42_flags')||'null');f=o&&o.f&&typeof o.f==='object'?o.f:null}catch(e){}}return f||{}}
+function on(){
+  if(!B.ON)return false;
+  try{if(/[?&]w9os=0(&|#|$)/.test(String(location.search||'')))return false}catch(e){}
+  var l=String(lsGet('pm_w9os_off')||'').toLowerCase();if(l==='1'||l==='all')return false;
+  var f=remote();if(Object.prototype.hasOwnProperty.call(f,'w9os')&&isOff(f.w9os))return false;
+  return true;
+}
+B.on=on;
+if(!on())return;
+DE.classList.add('w9os');
+
+function en(){try{return typeof _pmmEn==='function'?_pmmEn():!!_enLang()}catch(e){return false}}
+function L(he,e2){return en()?e2:he}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;'})}
+function txt(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():''}
+function light(){try{return D.body.classList.contains('light')}catch(e){return false}}
+function tr(a,m){try{if(typeof _pmmTr==='function')_pmmTr('journeyMap',a,m==null?'':String(m))}catch(e){}}
+/* the world the map's bar dresses in (TAPSHEET43's own rule): a b c d painted maps, k classic */
+function world(){var m='';try{if(W._MAP3&&typeof _MAP3.mapOf==='function')m=_MAP3.mapOf()||''}catch(e){}return /^[abcd]$/.test(m)?m:'k'}
+function sid(){var n=0;try{if(typeof _w9obCurSid==='function'){var v=_w9obCurSid();if(typeof v==='number'&&v>=0)n=v}}catch(e){}return n}
+function stage(id){try{if(typeof _w9obStage==='function'){var a=_w9obStage(id);if(a)return a}return S.find(function(x){return x.id===id})||null}catch(e){return null}}
+function lbl(s){try{var h=typeof _pmmLbl==='function'?_pmmLbl(s):(typeof _stageLbl==='function'?_stageLbl(s):'');var t=D.createElement('template');t.innerHTML=String(h||'');return txt(t.content)}catch(e){return ''}}
+function grp(s){try{return typeof _grp==='function'?_grp(s.tg):(s.tg||'')}catch(e){return ''}}
+var STAR='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5l1.6 3.6 3.9.4-2.9 2.6.8 3.9L7 10l-3.4 2 .8-3.9L1.5 5.5l3.9-.4z" fill="currentColor"/></svg>';
+function arr(){return '<svg class="tsh-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(en()?'M5 12h13M13 6l6 6-6 6':'M19 12H6M11 6l-6 6 6 6')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+
+function paint(st){
+  try{
+    var id=sid(),s=stage(id),w=world(),lt=light(),lg=en()?'en':'he';
+    var kick=txt(st.querySelector('.w9ob-kick'))||L('\u05de\u05ea\u05d7\u05d9\u05dc\u05d9\u05dd \u05db\u05d0\u05df','Start here');
+    var ch=st.querySelector('.w9ob-ch'),tsp=ch&&ch.querySelector('span'),name=tsp?txt(tsp):(s?txt((function(){var t=D.createElement('template');t.innerHTML=String(s.t||'');return t.content})()):txt(ch));
+    var eye=s?[lbl(s),grp(s)].filter(Boolean).join(' \u00b7 '):'';
+    var l1=txt(st.querySelector('.w9ob-cs')),win=txt(st.querySelector('.w9ob-win'));
+    var goT=txt(st.querySelector('.w9ob-go')).replace(/[\u2190\u2192]/g,'').trim()||L('\u05dc\u05d4\u05ea\u05d7\u05d9\u05dc','Start');
+    var sig=[id,lg,w,lt?1:0,kick,name,eye,l1,win,goT].join('|'),box=st.querySelector(':scope > .w9os-tb');
+    if(box&&box.getAttribute('data-sig')===sig&&st.classList.contains('w9os-c'))return;
+    if(!box){box=D.createElement('div');st.appendChild(box)}
+    box.className='tsh-bar in w9os-tb tsw-'+w+(lt?' tsl':'')+' st-next';box.dir=lg==='en'?'ltr':'rtl';box.setAttribute('data-sig',sig);
+    box.innerHTML='<div class="tsh-hd"><span class="tsh-pill">'+STAR+'<span>'+esc(kick)+'</span></span><span class="tsh-eye">'+esc(eye)+'</span></div>'+
+      '<div class="tsh-mn"><h2 class="tsh-t" id="w9osT">'+esc(name)+'</h2><button type="button" class="tsh-go" data-w9os="go"><span>'+esc(goT)+'</span>'+arr()+'</button></div>'+
+      ((l1||win)?'<div class="tsh-ls">'+(l1?'<p class="tsh-l1">'+esc(l1)+'</p>':'')+(win?'<p class="tsh-l2">'+esc(win)+'</p>':'')+'</div>':'');
+    st.classList.add('w9os-c');st.setAttribute('aria-labelledby','w9osT');B.n.paint++;
+  }catch(e){oops('paint',e)}
+}
+/* one tap: stage 0 the way the map opens a stage, W9's onboarding events kept */
+function go(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest('[data-w9os="go"]'):null;if(!b)return;
+  ev.preventDefault();ev.stopPropagation();B.n.go++;var id=sid();
+  try{trackEvent('onboard','start_here','s='+id)}catch(e){}
+  try{if(W._w9ob&&!_w9ob.fso){_w9ob.fso=1;trackEvent('onboard','first_stage_open','s='+id)}}catch(e){}
+  tr('w9os_go',id);
+  try{if(W._TSH&&typeof _TSH.openStage==='function')_TSH.openStage(id,'w9os');else ss(id)}catch(e){oops('go',e);try{_w9obStartGo()}catch(e2){}return}
+  try{W.scrollTo(0,0)}catch(e){}
+}
+var EL=null,MO=null;
+function scan(){
+  try{var st=D.getElementById('w9obStart');
+    if(st!==EL){if(MO)try{MO.disconnect()}catch(e){}MO=null;EL=st;
+      if(st){st.addEventListener('click',go,true);try{MO=new MutationObserver(function(){if(EL&&EL.isConnected)paint(EL)});MO.observe(st,{childList:true})}catch(e){oops('mo',e)}}}
+    if(st)paint(st)}catch(e){oops('scan',e)}
+}
+B.scan=scan;
+scan();setInterval(scan,700);
+})();
+</script>
+<!-- /W9OS -->
+<!-- NVB48 -->
+<style id="nvb48Css">
+/* NVB48 (owner row 11): NAVIBOOK in the library room. Every rule is scoped under html.nvb48 (set only while the layer is on); the kill build
+   and ?nvb48=0 set nothing, so the room is today's room. Layers live in the room scene in room px (MAP3GEO), scaled to the scene. ASCII only. */
+html.nvb48 .m3-room .nvb-lo,html.nvb48 .m3-room .nvb-hi{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;display:none;contain:layout style}
+html.nvb48 .m3-room.nvb-play .nvb-lo,html.nvb48 .m3-room.nvb-play .nvb-hi{display:block}
+html.nvb48 .m3-room .nvb-lo{z-index:0}
+html.nvb48 .m3-room .nvb-hi{z-index:90;transition:opacity .2s ease-out}
+html.nvb48 .m3-room.nvb-out .nvb-hi,html.nvb48 .m3-room.nvb-out .nvb-lo{opacity:0}
+html.nvb48 .m3-room .nvb-pz{position:absolute;opacity:0;background-repeat:no-repeat;background-size:100% 100%}
+html.nvb48 .m3-room .nvb-lit{position:absolute;opacity:0;background-repeat:no-repeat;
+  -webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(closest-side,#000 84%,transparent 100%)}
+html.nvb48 .m3-room .nvb-ng{position:absolute;opacity:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.55),rgba(255,210,110,.18) 55%,rgba(255,200,90,0) 100%)}
+html.nvb48 .m3-room .nvb-ng.nvb-cy{background:radial-gradient(closest-side,rgba(150,230,255,.5),rgba(110,200,255,.16) 55%,rgba(110,200,255,0) 100%)}
+html.nvb48 .m3-room .nvb-nv{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;opacity:0}
+html.nvb48 .m3-room .nvb-in{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+html.nvb48 .m3-room .nvb-in img{position:absolute;opacity:0;display:block;max-width:none;max-height:none;margin:0;padding:0;border:0;-webkit-user-drag:none;user-select:none}
+html.nvb48 .m3-room .nvb-halo{position:absolute;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,222,140,.6) 0,rgba(255,200,90,.25) 40%,rgba(255,200,90,0) 70%)}
+html.nvb48 .m3-room .nvb-ring{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;z-index:2;
+  border:4px solid rgba(255,236,180,.95);box-shadow:0 0 12px rgba(255,214,120,.8);box-sizing:border-box}
+html.nvb48 .m3-room .nvb-pg{position:absolute;left:0;top:0;width:220px;height:160px;margin:-80px 0 0 -110px;border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse,rgba(255,240,190,.85) 0,rgba(255,210,110,.35) 38%,rgba(255,200,90,0) 70%)}
+html.nvb48 .m3-room .nvb-fx{position:absolute;left:0;top:0;z-index:3}
+html.nvb48 .m3-room .nvb-gl{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,246,214,1) 0,rgba(255,214,120,.85) 28%,rgba(255,200,90,0) 70%)}
+/* while Navi plays: LIBT's small Navi steps aside (it takes over again at the end), the phone card floating over the shelf fades */
+html.nvb48 .m3-room.nvb-play .lt-navi{visibility:hidden}
+html.nvb48 .m3-room.nvb-play:not(.m3r-dk) .m3r-card{opacity:0;pointer-events:none;transition:opacity .15s}
+/* the cover: the stage colour growing out of the open item, a tap shield, the Skip pill (44 px, bottom so it never covers the room title) */
+html.nvb48 #nvbOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;touch-action:none;-webkit-tap-highlight-color:transparent}
+html.nvb48 #nvbOv .nvb-card{position:fixed;left:0;top:0;width:0;height:0;opacity:0;overflow:hidden;pointer-events:none;background:var(--nvb-bg,#0b0d1a);
+  box-shadow:0 0 40px rgba(255,214,120,.55)}
+html.nvb48 #nvbOv .nvb-card i{position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(60% 50% at 50% 45%,rgba(255,226,150,.38),rgba(255,226,150,0) 70%)}
+html.nvb48 #nvbOv .nvb-skip{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);inset-inline-start:16px;min-height:44px;min-width:64px;padding:0 18px;border-radius:999px;
+  font:700 15px/1 inherit;font-family:inherit;color:#fff;background:rgba(12,14,28,.62);border:1px solid rgba(255,255,255,.38);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .15s;cursor:pointer}
+html.nvb48 #nvbOv .nvb-skip.on{opacity:1;pointer-events:auto}
+html.nvb48 #nvbOv .nvb-skip:focus-visible{outline:3px solid #ffd77a;outline-offset:2px}
+</style>
+<script id="nvb48Js">
+/* ===== NVB48 (owner row 11, 08/12) . NAVIBOOK in the library room: Navi pulls the tapped shelf item, opens it, the stage grows out of it;
+   on the way back the same in reverse and the item goes home . _video_factory/_w19/nvb48 (spec _w19/navibook/INTEGRATION.md, phase 7 player)
+   Host: MAP3's room #m3Room with LIBT43 on top (and LIB48's card). Open = the card's Open button (MAP3 / LIB48, data-m3r="open"; this layer
+   re-tags it data-nvb48="open" so it is the only handler). The motion is the reference player's: schedule() / closing() timings, per-type
+   frames (book stack scroll journal map bottle wheel winged holobook cube disc), the shelf colour variant of the tapped spot (base frame until
+   the variant has decoded), the per-spot empty-niche patch, plain brand Navi on every map (a b c d k), camera push-in on the room scene,
+   then a full-screen cover in the stage colour grows out of the open item and LIBT's own finish() opens the stage (ss(bookId), the room
+   closes, pm_libt_last). LIBT's "second tap on the chosen book opens it at once" stays the fast path.
+   Modes: first open of a book (localStorage pm_nb_seen "<map>:<bookId>", cap 200) = full; later = short; reduced motion = the cover fades in
+   (150 ms) and out (180 ms), nothing moves; Skip (pill, or Escape) goes straight to the stage / straight to idle; a tap during a play is ignored.
+   Back: coming back to the room within 2 h after a NAVIBOOK open (sessionStorage pm_nvb48_last == LIBT's pm_libt_last) replaces LIBT's
+   put-back: the cover shrinks into the open item, Navi closes it and the item goes home with a sparkle, in the mode of the open.
+   Room k uses av/map3/r1/room-k-r2.webp (spot 35 painted; the live room-k.webp is never overwritten). data-m3k=<spot> on every .m3r-sp.
+   Auto-off per tap: frames not loaded within 1.5 s, or no table for the map: that tap runs LIBT's motion exactly as today (n.nbFallback).
+   KILL SWITCHES
+     code    _NVB48.ON (apply_nvb48.js --kill ships it 0: the script returns before it adds a class or observes anything)
+     URL     ?nvb48=0 . ?libtoff=navibook . ?libt=0 (all LIBT) . device localStorage pm_libt_off ('navibook' in the list) or pm_nvb48_off=1
+     remote  ret42 flags libt_navibook=0 or nvb48=0 . also off whenever LIBT's navi item is off (_LIBT.on('navi'))
+   With the layer off the room is today's room (LIBT open + put-back). ASCII only, no em / en dash, no emoji in this block. */
+(function(){
+'use strict';
+var W=window,D=document,DE=D.documentElement;
+if(W._NVB48&&W._NVB48.loaded)return;
+var B=W._NVB48={v:1,loaded:1,ON:/*NVB48ON*/1/*/NVB48ON*/,n:{room:0,open:0,full:0,short:0,rm:0,skip:0,back:0,nbFallback:0,legacy:0,miss:0,rk:0,err:0},err:[],log:[]};
+function oops(w,e){B.n.err++;if(B.err.length<20)B.err.push(w+': '+String(e&&e.message||e).slice(0,120))}
+function lg(e){if(B.log.length<80)B.log.push(e+'@'+Math.round(performance.now()))}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{if(v==null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}}
+function isOff(v){return v===0||v==='0'||v===false||v==='off'||v==='false'}
+function remote(){var f=null;try{if(W.R42&&typeof R42.flags==='function')f=R42.flags()}catch(e){}
+  if(!f){try{var o=JSON.parse(lsGet('pm_r42_flags')||'null');f=o&&o.f&&typeof o.f==='object'?o.f:null}catch(e){}}return f||{}}
+function on(){
+  if(!B.ON)return false;
+  try{var q=String(location.search||'');if(/[?&]nvb48=0(&|#|$)/.test(q))return false;var o=/[?&]libtoff=([a-z0-9,]+)/i.exec(q);if(o&&o[1].toLowerCase().split(',').indexOf('navibook')>=0)return false}catch(e){}
+  if(String(lsGet('pm_libt_off')||'').toLowerCase().split(',').indexOf('navibook')>=0)return false;
+  var l=String(lsGet('pm_nvb48_off')||'').toLowerCase();if(l==='1'||l==='all')return false;
+  var f=remote(),has=function(x){return Object.prototype.hasOwnProperty.call(f,x)};
+  if(has('libt_navibook')&&isOff(f.libt_navibook))return false;if(has('nvb48')&&isOff(f.nvb48))return false;
+  try{if(!W._LIBT||typeof _LIBT.on!=='function'||!_LIBT.on('navi'))return false}catch(e){return false}
+  return true;
+}
+B.on=on;
+if(!on())return;
+DE.classList.add('nvb48');
+
+/* NVB48 data, generated by tools/gen_media.js from _w19/navibook/preview (phase 7): FR frame geometry [needleLen, anchorX],
+   GEO room px per map (MAP3GEO room spots), COL shelf colour per spot, PATCH empty-niche patch box per spot, SPOTS item type per spot. */
+var NBD={"FR":{"f1_walk_a":[82,240.5],"f1_walk_b":[82,240.6],"f7_wave":[86,252.3],"b1_pull":[53,255.5],"book_hold":[51.9,255.5],"b3_open":[61.9,255.5],"b4_closing":[61.9,255.5],"stack_pull":[53,255.5],"stack_hold":[51.9,255.5],"stack_open":[59.1,255.5],"stack_close":[51.9,255.5],"scroll_pull":[53,255.5],"scroll_hold":[61.9,255.5],"scroll_open":[61.9,255.5],"scroll_close":[65.8,255.5],"journal_pull":[53,255.5],"journal_hold":[51.9,255.5],"journal_open":[61.9,255.5],"journal_close":[61.9,255.5],"map_pull":[53,255.5],"map_hold":[60.8,255.5],"map_open":[61.9,255.5],"map_close":[61.9,255.5],"bottle_pull":[53,255.5],"bottle_hold":[61.1,255.5],"bottle_open":[61.9,255.5],"bottle_close":[61.9,255.5],"wheel_pull":[53,255.5],"wheel_hold":[62.2,255.5],"wheel_open":[61.9,255.5],"wheel_close":[61.9,255.5],"winged_pull":[53,255.5],"winged_hold":[61.9,255.5],"winged_open":[61.9,255.5],"winged_close":[61.9,255.5],"holobook_pull":[53,255.5],"holobook_hold":[63.6,255.5],"holobook_open":[61.9,255.5],"holobook_close":[64.7,255.5],"cube_pull":[53,255.5],"cube_hold":[60.8,255.5],"cube_open":[61.9,255.5],"cube_close":[61.9,255.5],"disc_pull":[53,255.5],"disc_hold":[59.1,255.5],"disc_open":[60.3,255.5],"disc_close":[60.3,255.5],"b1_pull~a-orange":[53,255.5],"book_hold~a-orange":[51.9,255.5],"b3_open~a-orange":[61.9,255.5],"b4_closing~a-orange":[61.9,255.5],"b1_pull~a-mustard":[53,255.5],"book_hold~a-mustard":[51.9,255.5],"b3_open~a-mustard":[61.9,255.5],"b4_closing~a-mustard":[61.9,255.5],"b1_pull~a-green":[53,255.5],"book_hold~a-green":[51.9,255.5],"b3_open~a-green":[61.9,255.5],"b4_closing~a-green":[61.9,255.5],"b1_pull~a-blue":[53,255.5],"book_hold~a-blue":[51.9,255.5],"b3_open~a-blue":[61.9,255.5],"b4_closing~a-blue":[61.9,255.5],"b1_pull~a-slate":[53,255.5],"book_hold~a-slate":[51.9,255.5],"b3_open~a-slate":[61.9,255.5],"b4_closing~a-slate":[61.9,255.5],"b1_pull~a-purple":[53,255.5],"book_hold~a-purple":[51.9,255.5],"b3_open~a-purple":[61.9,255.5],"b4_closing~a-purple":[61.9,255.5],"journal_pull~a-olive":[53,255.5],"journal_hold~a-olive":[51.9,255.5],"journal_open~a-olive":[61.9,255.5],"journal_close~a-olive":[61.9,255.5],"journal_pull~a-orange":[53,255.5],"journal_hold~a-orange":[51.9,255.5],"journal_open~a-orange":[61.9,255.5],"journal_close~a-orange":[61.9,255.5],"b1_pull~b-rose":[53,255.5],"book_hold~b-rose":[51.9,255.5],"b3_open~b-rose":[61.9,255.5],"b4_closing~b-rose":[61.9,255.5],"b1_pull~b-lilac":[53,255.5],"book_hold~b-lilac":[51.9,255.5],"b3_open~b-lilac":[61.9,255.5],"b4_closing~b-lilac":[61.9,255.5],"b1_pull~b-teal":[53,255.5],"book_hold~b-teal":[51.9,255.5],"b3_open~b-teal":[61.9,255.5],"b4_closing~b-teal":[61.9,255.5],"b1_pull~b-mustard":[53,255.5],"book_hold~b-mustard":[51.9,255.5],"b3_open~b-mustard":[61.9,255.5],"b4_closing~b-mustard":[61.9,255.5],"b1_pull~b-blue":[53,255.5],"book_hold~b-blue":[51.9,255.5],"b3_open~b-blue":[61.9,255.5],"b4_closing~b-blue":[61.9,255.5],"winged_pull~b-blue":[53,255.5],"winged_hold~b-blue":[61.9,255.5],"winged_open~b-blue":[61.9,255.5],"winged_close~b-blue":[61.9,255.5],"winged_pull~b-teal":[53,255.5],"winged_hold~b-teal":[61.9,255.5],"winged_open~b-teal":[61.9,255.5],"winged_close~b-teal":[61.9,255.5],"stack_pull~b-lilac":[53,255.5],"stack_hold~b-lilac":[51.9,255.5],"stack_open~b-lilac":[59.1,255.5],"stack_close~b-lilac":[51.9,255.5],"journal_pull~c-olive":[53,255.5],"journal_hold~c-olive":[51.9,255.5],"journal_open~c-olive":[61.9,255.5],"journal_close~c-olive":[61.9,255.5],"journal_pull~c-navy":[53,255.5],"journal_hold~c-navy":[51.9,255.5],"journal_open~c-navy":[61.9,255.5],"journal_close~c-navy":[61.9,255.5],"b1_pull~d-rose":[53,255.5],"book_hold~d-rose":[51.9,255.5],"b3_open~d-rose":[61.9,255.5],"b4_closing~d-rose":[61.9,255.5],"b1_pull~d-teal":[53,255.5],"book_hold~d-teal":[51.9,255.5],"b3_open~d-teal":[61.9,255.5],"b4_closing~d-teal":[61.9,255.5],"b1_pull~d-mustard":[53,255.5],"book_hold~d-mustard":[51.9,255.5],"b3_open~d-mustard":[61.9,255.5],"b4_closing~d-mustard":[61.9,255.5],"b1_pull~d-blue":[53,255.5],"book_hold~d-blue":[51.9,255.5],"b3_open~d-blue":[61.9,255.5],"b4_closing~d-blue":[61.9,255.5],"b1_pull~d-purple":[53,255.5],"book_hold~d-purple":[51.9,255.5],"b3_open~d-purple":[61.9,255.5],"b4_closing~d-purple":[61.9,255.5],"cube_pull~d-yellow":[53,255.5],"cube_hold~d-yellow":[60.8,255.5],"cube_open~d-yellow":[61.9,255.5],"cube_close~d-yellow":[61.9,255.5],"cube_pull~d-purple":[53,255.5],"cube_hold~d-purple":[60.8,255.5],"cube_open~d-purple":[61.9,255.5],"cube_close~d-purple":[61.9,255.5],"cube_pull~d-red":[53,255.5],"cube_hold~d-red":[60.8,255.5],"cube_open~d-red":[61.9,255.5],"cube_close~d-red":[61.9,255.5],"cube_pull~d-green":[53,255.5],"cube_hold~d-green":[60.8,255.5],"cube_open~d-green":[61.9,255.5],"cube_close~d-green":[61.9,255.5],"disc_pull~d-purple":[53,255.5],"disc_hold~d-purple":[59.1,255.5],"disc_open~d-purple":[60.3,255.5],"disc_close~d-purple":[60.3,255.5],"disc_pull~d-orange":[53,255.5],"disc_hold~d-orange":[59.1,255.5],"disc_open~d-orange":[60.3,255.5],"disc_close~d-orange":[60.3,255.5],"disc_pull~d-cyan":[53,255.5],"disc_hold~d-cyan":[59.1,255.5],"disc_open~d-cyan":[60.3,255.5],"disc_close~d-cyan":[60.3,255.5],"holobook_pull~d-purple":[53,255.5],"holobook_hold~d-purple":[63.6,255.5],"holobook_open~d-purple":[61.9,255.5],"holobook_close~d-purple":[64.7,255.5],"holobook_pull~d-blue":[53,255.5],"holobook_hold~d-blue":[63.6,255.5],"holobook_open~d-blue":[61.9,255.5],"holobook_close~d-blue":[64.7,255.5],"holobook_pull~d-green":[53,255.5],"holobook_hold~d-green":[63.6,255.5],"holobook_open~d-green":[61.9,255.5],"holobook_close~d-green":[64.7,255.5],"holobook_pull~d-pink":[53,255.5],"holobook_hold~d-pink":[63.6,255.5],"holobook_open~d-pink":[61.9,255.5],"holobook_close~d-pink":[64.7,255.5],"b1_pull~k-blue":[53,255.5],"book_hold~k-blue":[51.9,255.5],"b3_open~k-blue":[61.9,255.5],"b4_closing~k-blue":[61.9,255.5],"b1_pull~k-purple":[53,255.5],"book_hold~k-purple":[51.9,255.5],"b3_open~k-purple":[61.9,255.5],"b4_closing~k-purple":[61.9,255.5],"b1_pull~k-mauve":[53,255.5],"book_hold~k-mauve":[51.9,255.5],"b3_open~k-mauve":[61.9,255.5],"b4_closing~k-mauve":[61.9,255.5],"b1_pull~k-teal":[53,255.5],"book_hold~k-teal":[51.9,255.5],"b3_open~k-teal":[61.9,255.5],"b4_closing~k-teal":[61.9,255.5],"b1_pull~k-mustard":[53,255.5],"book_hold~k-mustard":[51.9,255.5],"b3_open~k-mustard":[61.9,255.5],"b4_closing~k-mustard":[61.9,255.5],"b1_pull~k-rose":[53,255.5],"book_hold~k-rose":[51.9,255.5],"b3_open~k-rose":[61.9,255.5],"b4_closing~k-rose":[61.9,255.5],"b1_pull~k-tan":[53,255.5],"book_hold~k-tan":[51.9,255.5],"b3_open~k-tan":[61.9,255.5],"b4_closing~k-tan":[61.9,255.5],"b1_pull~k-green":[53,255.5],"book_hold~k-green":[51.9,255.5],"b3_open~k-green":[61.9,255.5],"b4_closing~k-green":[61.9,255.5],"b1_pull~k-peach":[53,255.5],"book_hold~k-peach":[51.9,255.5],"b3_open~k-peach":[61.9,255.5],"b4_closing~k-peach":[61.9,255.5],"stack_pull~k-lilac":[53,255.5],"stack_hold~k-lilac":[51.9,255.5],"stack_open~k-lilac":[59.1,255.5],"stack_close~k-lilac":[51.9,255.5]},"GEO":{"a":{"W":900,"H":2090,"cw":122.5,"ch":134,"spots":[[137.8,712.1],[263.3,712.1],[390.3,712.1],[512.7,712.1],[635.2,712.1],[762.2,712.1],[137.8,849.8],[263.3,849.8],[390.3,849.8],[512.7,849.8],[635.2,849.8],[762.2,849.8],[137.8,992.1],[263.3,992.1],[390.3,992.1],[512.7,992.1],[635.2,992.1],[762.2,992.1],[137.8,1130.1],[263.3,1130.1],[390.3,1130.1],[512.7,1130.1],[635.2,1130.1],[762.2,1130.1],[137.8,1270.9],[263.3,1270.9],[390.3,1270.9],[512.7,1270.9],[635.2,1270.9],[762.2,1270.9],[137.8,1408.7],[263.3,1408.7],[390.3,1408.7],[512.7,1408.7],[635.2,1408.7],[762.2,1408.7]]},"b":{"W":900,"H":2282,"cw":118.4,"ch":110.4,"spots":[[109,768.3],[235.3,710.6],[377.4,668.9],[525,668.9],[667.1,710.6],[790.3,768.3],[109,890],[235.3,826.8],[377.4,789.6],[525,789.6],[667.1,815.6],[790.3,894.5],[109,1016.2],[235.3,963.2],[377.4,916],[525,916],[667.1,963.2],[790.3,1021],[109,1158.3],[235.3,1089.7],[377.4,1042.2],[525,1042.2],[667.1,1089.7],[790.3,1152.9],[109,1279.3],[235.3,1200.3],[377.4,1174.1],[525,1174.1],[667.1,1205.8],[790.3,1279.3],[109,1384.3],[235.3,1332],[377.4,1295],[525,1295],[667.1,1332],[790.3,1384.3]]},"c":{"W":900,"H":1760,"cw":141.8,"ch":141.9,"spots":[[70.9,444.8],[212.8,444.8],[689.9,444.8],[831.7,444.8],[70.9,586.6],[212.8,586.6],[689.9,586.6],[831.7,586.6],[70.9,735],[219.2,735],[367.5,735],[522.2,735],[676.9,735],[825.2,735],[70.9,889.7],[219.2,889.7],[367.5,889.7],[522.2,889.7],[676.9,889.7],[825.2,889.7],[219.2,1018.7],[367.5,1018.7],[522.2,1018.7],[676.9,1018.7],[825.2,1018.7],[219.2,1166.9],[367.5,1166.9],[522.2,1166.9],[676.9,1166.9],[825.2,1166.9],[219.2,1308.7],[367.5,1308.7],[522.2,1308.7],[676.9,1308.7],[825.2,1308.7],[728.5,1482.8]]},"d":{"W":900,"H":2106,"cw":138.3,"ch":115.2,"spots":[[90.3,917.8],[230.1,917.8],[378.6,917.8],[521.4,917.8],[662.6,917.8],[808.3,917.8],[90.3,1034.5],[230.1,1034.5],[378.6,1034.5],[521.4,1034.5],[662.6,1034.5],[808.3,1034.5],[90.3,1151.8],[230.1,1151.8],[378.6,1151.8],[521.4,1151.8],[662.6,1151.8],[808.3,1151.8],[90.3,1269.1],[230.1,1269.1],[378.6,1269.1],[521.4,1269.1],[662.6,1269.1],[808.3,1269.1],[90.3,1386.2],[230.1,1386.2],[378.6,1386.2],[521.4,1386.2],[662.6,1386.2],[808.3,1386.2],[90.3,1503.5],[230.1,1503.5],[378.6,1503.5],[521.4,1503.5],[662.6,1503.5],[808.3,1503.5]]},"k":{"W":876,"H":2730,"cw":134,"ch":149.9,"spots":[[100,873.9],[236,873.9],[370,873.9],[506,873.9],[644,873.9],[776,873.9],[100,1030],[236,1030],[370,1030],[506,1030],[644,1030],[776,1030],[100,1184],[236,1184],[370,1184],[506,1184],[644,1184],[776,1184],[100,1324],[236,1324],[370,1324],[506,1324],[644,1324],[776,1324],[100,1479.9],[236,1479.9],[370,1479.9],[506,1479.9],[644,1479.9],[776,1479.9],[100,1630.1],[236,1630.1],[370,1630.1],[506,1630.1],[644,1630.1],[776,1630.1]]}},"COL":{"a":{"0":"olive","2":"orange","3":"blue","4":"mustard","8":"mustard","11":"green","13":"orange","15":"blue","19":"purple","22":"orange","25":"mustard","27":"green","29":"mustard","31":"orange","34":"slate","35":"blue"},"b":{"0":"lilac","2":"lilac","3":"teal","4":"rose","5":"rose","6":"lilac","7":"mustard","9":"mustard","10":"blue","11":"blue","12":"blue","14":"teal","16":"rose","17":"lilac","18":"teal","19":"rose","21":"teal","23":"rose","24":"mustard","25":"blue","26":"teal","27":"rose","29":"teal","30":"lilac","32":"lilac","34":"blue","35":"lilac"},"c":{"9":"olive","32":"navy"},"d":{"0":"yellow","3":"rose","4":"purple","6":"teal","9":"yellow","10":"purple","11":"red","12":"red","13":"purple","14":"yellow","17":"teal","19":"mustard","20":"purple","21":"blue","22":"mustard","23":"blue","24":"purple","25":"green","26":"purple","27":"orange","28":"cyan","29":"rose","30":"red","31":"blue","33":"green","34":"pink","35":"yellow"},"k":{"0":"blue","2":"purple","3":"teal","4":"mauve","5":"lilac","6":"purple","7":"mustard","8":"purple","9":"rose","10":"blue","11":"tan","12":"lilac","13":"blue","14":"green","16":"mustard","17":"blue","18":"lilac","19":"blue","20":"rose","21":"peach","22":"purple","23":"lilac","24":"blue","25":"mauve","26":"lilac","27":"rose","28":"teal","29":"tan","30":"tan","32":"blue","33":"lilac","34":"mauve","35":"purple"}},"PATCH":{"a":[[13,576,250,273],[138,576,250,273],[265,576,250,273],[388,576,250,273],[510,576,250,273],[637,576,250,273],[13,713,250,273],[138,713,250,273],[265,713,250,273],[388,713,250,273],[510,713,250,273],[637,713,250,273],[13,856,250,273],[138,856,250,273],[265,856,250,273],[388,856,250,273],[510,856,250,273],[637,856,250,273],[13,994,250,273],[138,994,250,273],[265,994,250,273],[388,994,250,273],[510,994,250,273],[637,994,250,273],[13,1134,250,273],[138,1134,250,273],[265,1134,250,273],[388,1134,250,273],[510,1134,250,273],[637,1134,250,273],[13,1272,250,273],[138,1272,250,273],[265,1272,250,273],[388,1272,250,273],[510,1272,250,273],[637,1272,250,273]],"b":[[0,655,230,226],[114,598,242,225],[257,556,241,226],[404,556,242,226],[546,598,242,225],[669,655,231,226],[0,777,230,226],[114,714,242,226],[257,677,241,225],[404,677,242,225],[546,703,242,225],[669,782,231,225],[0,903,230,226],[114,850,242,226],[257,803,241,226],[404,803,242,226],[546,850,242,226],[669,908,231,226],[0,1045,230,226],[114,977,242,226],[257,929,241,226],[404,929,242,226],[546,977,242,226],[669,1040,231,226],[0,1166,230,226],[114,1087,242,226],[257,1061,241,226],[404,1061,242,226],[546,1093,242,226],[669,1166,231,226],[0,1271,230,226],[114,1219,242,226],[257,1182,241,226],[404,1182,242,226],[546,1219,242,226],[669,1271,231,226]],"c":[[0,300,215,289],[69,300,288,289],[546,300,288,289],[687,300,213,289],[0,442,215,289],[69,442,288,289],[546,442,288,289],[687,442,213,289],[0,591,215,288],[75,591,288,288],[223,591,289,288],[378,591,288,288],[533,591,288,288],[681,591,219,288],[0,745,215,289],[75,745,288,289],[223,745,289,289],[378,745,288,289],[533,745,288,289],[681,745,219,289],[75,874,288,289],[223,874,289,289],[378,874,288,289],[533,874,288,289],[681,874,219,289],[75,1023,288,288],[223,1023,289,288],[378,1023,288,288],[533,1023,288,288],[681,1023,219,288],[75,1164,288,289],[223,1164,289,289],[378,1164,288,289],[533,1164,288,289],[681,1164,219,289],[584,1338,289,289]],"d":[[0,800,231,235],[89,800,282,235],[238,800,281,235],[381,800,281,235],[522,800,281,235],[668,800,232,235],[0,917,231,235],[89,917,282,235],[238,917,281,235],[381,917,281,235],[522,917,281,235],[668,917,232,235],[0,1034,231,235],[89,1034,282,235],[238,1034,281,235],[381,1034,281,235],[522,1034,281,235],[668,1034,232,235],[0,1151,231,236],[89,1151,282,236],[238,1151,281,236],[381,1151,281,236],[522,1151,281,236],[668,1151,232,236],[0,1269,231,235],[89,1269,282,235],[238,1269,281,235],[381,1269,281,235],[522,1269,281,235],[668,1269,232,235],[0,1386,231,235],[89,1386,282,235],[238,1386,281,235],[381,1386,281,235],[522,1386,281,235],[668,1386,232,235]],"k":[[0,722,236,304],[100,722,272,304],[234,722,272,304],[370,722,272,304],[508,722,272,304],[640,722,236,304],[0,878,236,304],[100,878,272,304],[234,878,272,304],[370,878,272,304],[508,878,272,304],[640,878,236,304],[0,1032,236,304],[100,1032,272,304],[234,1032,272,304],[370,1032,272,304],[508,1032,272,304],[640,1032,236,304],[0,1172,236,304],[100,1172,272,304],[234,1172,272,304],[370,1172,272,304],[508,1172,272,304],[640,1172,236,304],[0,1328,236,304],[100,1328,272,304],[234,1328,272,304],[370,1328,272,304],[508,1328,272,304],[640,1328,236,304],[0,1478,236,304],[100,1478,272,304],[234,1478,272,304],[370,1478,272,304],[508,1478,272,304],[640,1478,236,304]]},"SPOTS":{"a":["journal","map","book","book","book","book","stack","scroll","book","stack","scroll","book","book","book","scroll","book","map","book","scroll","book","journal","scroll","journal","stack","stack","book","map","book","scroll","book","stack","book","scroll","book","book","book"],"b":["book","scroll","book","book","book","book","stack","book","winged","book","winged","book","book","scroll","book","scroll","book","stack","book","book","scroll","book","scroll","book","book","book","winged","book","winged","book","stack","scroll","book","scroll","book","stack"],"c":["scroll","scroll","scroll","bottle","wheel","scroll","bottle","scroll","scroll","journal","scroll","journal","scroll","journal","scroll","bottle","scroll","scroll","wheel","scroll","journal","bottle","journal","scroll","scroll","scroll","scroll","bottle","journal","bottle","scroll","bottle","journal","scroll","scroll","map"],"d":["cube","disc","cube","book","cube","holobook","book","cube","holobook","cube","holobook","cube","cube","holobook","cube","holobook","cube","book","cube","book","disc","holobook","book","book","book","holobook","cube","disc","disc","book","cube","book","holobook","cube","holobook","cube"],"k":["book","scroll","book","book","book","stack","book","book","book","book","book","book","stack","book","book","scroll","book","book","stack","book","book","book","book","stack","book","book","stack","book","book","book","book","scroll","book","stack","book","book"]}};
+var FR=NBD.FR,GEO=NBD.GEO,COL=NBD.COL,PATCH=NBD.PATCH,SPOTS=NBD.SPOTS;B.D=NBD;
+var TYPES={book:['b1_pull','book_hold','b3_open','b4_closing'],stack:['stack_pull','stack_hold','stack_open','stack_close'],
+  scroll:['scroll_pull','scroll_hold','scroll_open','scroll_close'],journal:['journal_pull','journal_hold','journal_open','journal_close'],
+  map:['map_pull','map_hold','map_open','map_close'],bottle:['bottle_pull','bottle_hold','bottle_open','bottle_close'],
+  wheel:['wheel_pull','wheel_hold','wheel_open','wheel_close'],winged:['winged_pull','winged_hold','winged_open','winged_close'],
+  holobook:['holobook_pull','holobook_hold','holobook_open','holobook_close'],cube:['cube_pull','cube_hold','cube_open','cube_close'],
+  disc:['disc_pull','disc_hold','disc_open','disc_close']};
+var NEEDLE0=31.1,FEET=447,SHARED=['f1_walk_a','f1_walk_b','f7_wave'],RK='av/map3/r1/room-k-r2.webp';
+function en(){try{return typeof _pmmEn==='function'?_pmmEn():!!_enLang()}catch(e){return false}}
+function L(he,e2){return en()?e2:he}
+function rm(){try{return !!(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
+function med(p){var b='';try{if(typeof MEDIA_BASE==='string')b=MEDIA_BASE}catch(e){}return b+p}
+function tr(a,m){try{if(typeof _pmmTr==='function')_pmmTr('journeyMap',a,m==null?'':String(m))}catch(e){}}
+function room(){return D.getElementById('m3Room')}
+function artOf(el){return ((el.className||'').match(/\bm3r-([abcdk])\b/)||[])[1]||'k'}
+/* frames: 384 px on phones (Navi is about 150 css px at the push-in), 512 px from 1024 px wide; loaded on demand */
+var FSZ=0;function fsz(){return FSZ||(FSZ=(W.innerWidth||0)>=1024?512:384)}
+function furl(n){return med('av/navibook/f'+fsz()+'/'+n.replace('~','-')+'.webp')}
+function purl(m,k){return med('av/navibook/patch/'+m+'-'+k+'.webp')}
+var PRE={};function pre(u){var i=PRE[u];if(!i){i=PRE[u]=new Image();i.decoding='async';i.src=u}return i}
+function okU(u){var i=PRE[u];return !!(i&&i.complete&&i.naturalWidth)}
+function badU(u){var i=PRE[u];return !!(i&&i.complete&&!i.naturalWidth)}
+function fr(type,k){var l=TYPES[type],n=l[k];if(FR[n])return n;if(k===1&&FR[l[0]])return l[0];if(k===3&&FR[l[2]])return l[2];if(k===2)return type==='stack'||!FR[l[1]]?'b3_open':l[1];return l[0]}
+function frc(p,k){var n=fr(p.type,k),c=COL[p.m]&&COL[p.m][p.k],v=c?n+'~'+p.m+'-'+c:'';return v&&FR[v]?v:n}
+function baseOf(p){var a=SHARED.slice();for(var k=0;k<4;k++)a.push(fr(p.type,k));return a}
+function preload(p){baseOf(p).forEach(function(n){pre(furl(n))});for(var k=0;k<4;k++)pre(furl(frc(p,k)));pre(purl(p.m,p.k))}
+function ready(p){return baseOf(p).every(function(n){return okU(furl(n))})&&okU(purl(p.m,p.k))}
+function broken(p){return baseOf(p).some(function(n){return badU(furl(n))})||badU(purl(p.m,p.k))}
+/* first visit / repeat visit: a set of "<map>:<bookId>" (book id, so a new map style still counts as seen), FIFO 200 */
+function seenL(){try{var a=JSON.parse(lsGet('pm_nb_seen')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function seenHas(k){return seenL().indexOf(k)>=0}
+function seenAdd(k){var a=seenL();if(a.indexOf(k)>=0)return;a.push(k);while(a.length>200)a.shift();lsSet('pm_nb_seen',JSON.stringify(a))}
+
+/* ---------- easing + the reference player's timings ---------- */
+function cl(v,a,b){return v<a?a:v>b?b:v}
+function seg(t,a,b){return cl((t-a)/(b-a),0,1)}
+function eio(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function eo(x){return 1-Math.pow(1-x,3)}
+function lerp(a,b,k){return a+(b-a)*k}
+function bell(t,a,m,b){return t<=a||t>=b?0:t<m?eio(seg(t,a,m)):1-eio(seg(t,m,b))}
+function schedule(p){var d=Math.hypot(p.to.x-p.from.x,p.to.y-p.from.y),s={};
+  if(p.mode==='full'){s.tr=d<4?0:cl(.3+d/900,.4,.95);s.A=.15+s.tr;s.pull=s.A+.05;s.hold=s.A+.55;s.open=s.A+1.0;s.d0=s.A+1.25;s.d1=s.A+1.9}
+  else if(p.mode==='short'){s.tr=d<4?0:cl(.18+d/1500,.22,.55);s.A=.08+s.tr;s.pull=s.A+.02;s.hold=-1;s.open=s.A+.2;s.d0=s.A+.24;s.d1=s.A+.64}
+  else{s.tr=0;s.A=0;s.pull=-1;s.hold=-1;s.open=-1;s.d0=0;s.d1=.18}
+  p.s=s;p.stageAt=s.d1;return p}
+function closing(p){var C=p.C==null?1e9:p.C;
+  if(p.mode==='full')return{u0:C,u1:C+.5,close:C+.42,hold:C+.85,pull:C+1.2,back:C+1.5,idle:C+1.58,end:C+1.95};
+  if(p.mode==='short')return{u0:C,u1:C+.32,close:-1,hold:-1,pull:C+.3,back:C+.44,idle:C+.48,end:C+.75};
+  return{u0:C,u1:C+.18,close:-1,hold:-1,pull:-1,back:-1,idle:-1,end:C+.2}}
+
+/* ---------- the room: spot index, room k art, the open button, the layers ---------- */
+var RS=null,PL=null,RAF=0;
+/* MAP3 places book i at spot ord[i]; the DOM carries only data-m3b, so the spot is read back from its own box (top / left in % of the
+   scene, MAP3GEO room spots) and written as data-m3k: every NAVIBOOK table is keyed by the painted niche */
+function index(el){var g=RS.g,n=0;
+  el.querySelectorAll('.m3r-sp[data-m3b]').forEach(function(sp){var t=parseFloat(sp.style.top),l=parseFloat(sp.style.left);if(isNaN(t)||isNaN(l))return;
+    var bk=-1,bs=1e9;for(var k=0;k<g.spots.length;k++){var q=g.spots[k],s=Math.abs(t-q[1]/g.H*100)*4+Math.abs(l-q[0]/g.W*100);if(s<bs){bs=s;bk=k}}
+    if(bk>=0&&bs<6){sp.setAttribute('data-m3k',bk);RS.ids[sp.getAttribute('data-m3b')]=bk;n++}});
+  RS.nIdx=n}
+function swapK(el){var img=el.querySelector('.m3r-img');if(!img)return;var u=med(RK);if(img.getAttribute('src')===u)return;var nI=pre(u);
+  var sw=function(){if(img.isConnected&&nI.naturalWidth){img.src=u;B.n.rk++}};if(nI.complete)sw();else nI.addEventListener('load',sw,{once:true})}
+function retag(el){el.querySelectorAll('[data-m3r="open"]').forEach(function(b){b.removeAttribute('data-m3r');b.setAttribute('data-nvb48','open')})}
+function mk(cls,par){var e=D.createElement('div');e.className=cls;if(par)par.appendChild(e);return e}
+function layers(){
+  if(RS.lo&&RS.lo.isConnected)return true;var el=RS.el,sn=el.querySelector('.m3r-scene'),img=el.querySelector('.m3r-img');if(!sn||!img)return false;
+  var lo=D.createElement('div');lo.className='nvb-lo';lo.setAttribute('aria-hidden','true');
+  RS.lit=mk('nvb-lit',lo);RS.pz=mk('nvb-pz',lo);RS.ng=mk('nvb-ng',lo);
+  if(img.nextSibling)sn.insertBefore(lo,img.nextSibling);else sn.appendChild(lo);
+  var hi=mk('nvb-hi',sn);hi.setAttribute('aria-hidden','true');
+  RS.halo=mk('nvb-halo',hi);RS.nv=mk('nvb-nv',hi);RS.nin=mk('nvb-in',RS.nv);RS.pg=mk('nvb-pg',hi);RS.ring=mk('nvb-ring',hi);var fx=mk('nvb-fx',hi);
+  RS.G=[];for(var i=0;i<14;i++){var gl=D.createElement('i');gl.className='nvb-gl';fx.appendChild(gl);RS.G.push(gl)}
+  RS.lo=lo;RS.hi=hi;RS.F={};RS.sn=sn;RS.sc=el.querySelector('.m3r-sc');RS.img=img;return true}
+function need(n){if(RS.F[n]||!FR[n])return;var i=D.createElement('img');i.alt='';i.decoding='async';i.src=furl(n);RS.nin.appendChild(i);RS.F[n]=i;sizeOne(n)}
+function use(n){if(n.indexOf('~')<0)return n;need(n);var i=RS.F[n];return i&&i.complete&&i.naturalWidth?n:n.split('~')[0]}
+function sizeOne(n){var sr=RS.sr,s=NEEDLE0*sr/FR[n][0],i=RS.F[n];i.style.width=i.style.height=(512*s).toFixed(2)+'px';i.style.left=(-FR[n][1]*s).toFixed(2)+'px';i.style.top=(-FEET*s).toFixed(2)+'px'}
+
+/* ---------- the cover: a full-screen layer in the stage colour (the stage grows out of the open item), the Skip pill, a tap shield ---------- */
+function stageBg(){var c='',t=function(x){return !x||/^(transparent|rgba\(0, 0, 0, 0\))$/.test(x)};
+  try{c=getComputedStyle(D.body).backgroundColor}catch(e){}if(t(c))try{c=getComputedStyle(DE).backgroundColor}catch(e){}
+  if(t(c))c=D.body.classList.contains('light')?'#f6f3ec':'#0b0d1a';return c}
+function cover(){var o=D.getElementById('nvbOv');if(o)return o;o=D.createElement('div');o.id='nvbOv';
+  o.innerHTML='<div class="nvb-card" aria-hidden="true"><i></i></div><button type="button" class="nvb-skip">'+L('\u05d3\u05dc\u05d2','Skip')+'</button>';
+  o.style.setProperty('--nvb-bg',stageBg());D.body.appendChild(o);
+  o.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(ev.target&&ev.target.closest&&ev.target.closest('.nvb-skip'))skip()},false);
+  ['pointerdown','touchstart','wheel'].forEach(function(t){o.addEventListener(t,function(ev){ev.stopPropagation()},{passive:true})});
+  return o}
+function cardAt(o,l,t,w,h,op,r){var c=o.firstChild;c.style.left=l.toFixed(1)+'px';c.style.top=t.toFixed(1)+'px';c.style.width=w.toFixed(1)+'px';c.style.height=h.toFixed(1)+'px';
+  c.style.borderRadius=(r||0).toFixed(1)+'px';c.style.opacity=op.toFixed(3)}
+function full(o,op){cardAt(o,0,0,W.innerWidth,W.innerHeight,op,0)}
+function uncover(ms){var o=D.getElementById('nvbOv');if(!o)return;if(!ms){o.remove();return}
+  var c=o.firstChild,a=null;try{a=c.animate([{opacity:getComputedStyle(c).opacity},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'})}catch(e){}
+  if(a)a.onfinish=function(){o.remove()};else o.remove()}
+
+/* ---------- one play (out: tap to stage, back: stage to shelf) ---------- */
+function setup(p){
+  if(!layers())return false;var el=RS.el,g=RS.g,sr=RS.sr,sn=RS.sn,sc=RS.sc;if(!sc)return false;
+  RS.tf0=sn.style.transform;RS.to0=sn.style.transformOrigin;sn.style.transform='';
+  var f=sn.offsetWidth/g.W;if(!(f>0))return false;RS.f=f;
+  [RS.lo,RS.hi].forEach(function(x){x.style.width=g.W+'px';x.style.height=g.H+'px';x.style.transform='scale('+f.toFixed(5)+')'});
+  for(var n in RS.F)sizeOne(n);SHARED.forEach(need);for(var k=0;k<4;k++){need(frc(p,k));need(fr(p.type,k))}
+  var r=sc.getBoundingClientRect(),q=sn.getBoundingClientRect();p.V={l:r.left,t:r.top,w:sc.clientWidth,h:sc.clientHeight,ox:q.left-r.left,oy:q.top-r.top};
+  var pt=g.spots[p.k];p.spot=pt;p.to={x:cl(pt[0]+2*sr,125*sr,g.W-125*sr),y:pt[1]+186*sr};
+  var NV=W._LIBT&&_LIBT.NV;p.from=(NV&&NV.el&&!NV.el.hidden&&NV.room===el&&p.dir==='out')?{x:(NV.x+NV.nw/2)/f,y:(NV.y+NV.nw)/f}:p.to;
+  schedule(p);
+  var b=PATCH[p.m]&&PATCH[p.m][p.k];if(b){var z=RS.pz.style;z.left=b[0]+'px';z.top=b[1]+'px';z.width=b[2]+'px';z.height=b[3]+'px';z.backgroundImage='url("'+purl(p.m,p.k)+'")'}
+  var lt=RS.lit.style,ix=pt[0]-g.cw*.55,iy=pt[1]-g.ch*.55;lt.width=(g.cw*1.1)+'px';lt.height=(g.ch*1.1)+'px';lt.left=ix+'px';lt.top=iy+'px';
+  lt.backgroundImage='url("'+(RS.img.currentSrc||RS.img.src)+'")';lt.backgroundSize=g.W+'px '+g.H+'px';lt.backgroundPosition=(-ix)+'px '+(-iy)+'px';
+  var ng=RS.ng.style;ng.width=g.cw*.9+'px';ng.height=g.ch*.8+'px';ng.left=(pt[0]-g.cw*.45)+'px';ng.top=(pt[1]-g.ch*.4)+'px';RS.ng.classList.toggle('nvb-cy',p.m==='d');
+  RS.halo.style.left=pt[0]+'px';RS.halo.style.top=pt[1]+'px';
+  if(p.mode!=='rm'){el.classList.add('nvb-play');el.classList.remove('nvb-out');sn.style.transformOrigin='0 0'}
+  return true}
+function render(p,lt){
+  var s=p.s,c=closing(p),mode=p.mode,g=RS.g,sr=RS.sr,f=RS.f,V=p.V,o=p.o,done=lt>=p.endT,i;
+  var anim=!done&&mode!=='rm'&&(lt<s.d1||lt>=c.u0),sk=o.lastChild;if(sk.__on!==anim){sk.__on=anim;sk.classList.toggle('on',anim)}
+  if(mode==='rm'){var CO=seg(lt,0,.15)*(1-seg(lt,c.u0,c.u1));full(o,CO);return}
+  /* which frame */
+  var cur='f7_wave',prev=null,kk=1,DD=.14,tl=[];
+  if(!done){if(s.tr>0)tl.push([.15*(mode==='full'?1:.5),'walk']);tl.push([s.A,'f7_wave']);
+    var f0=use(frc(p,0)),f1=use(frc(p,1)),f2=use(frc(p,2)),f3=use(frc(p,3));tl.push([s.pull,f0]);
+    if(s.hold>0)tl.push([s.hold,f1]);tl.push([s.open,f2]);
+    if(c.close>0)tl.push([c.close,f3]);if(c.hold>0)tl.push([c.hold,f1]);tl.push([c.pull,f0]);tl.push([c.idle,'f7_wave'])}
+  for(i=0;i<tl.length;i++){if(lt>=tl[i][0]){prev=i?tl[i-1][1]:'f7_wave';cur=tl[i][1];kk=seg(lt,tl[i][0],tl[i][0]+DD)}}
+  var walkF=(Math.floor(lt/.13)%2)?'f1_walk_b':'f1_walk_a';if(cur==='walk')cur=walkF;if(prev==='walk')prev=walkF;
+  var F=RS.F;for(var n in F){F[n].style.opacity=0;F[n].style.zIndex=1}
+  if(F[cur]){F[cur].style.opacity=eo(kk).toFixed(3);F[cur].style.zIndex=2}
+  if(prev&&prev!==cur&&kk<1&&F[prev])F[prev].style.opacity=(/_pull(~|$)/.test(prev)&&cur==='f7_wave')?(1-eo(kk)).toFixed(3):'1';
+  /* where Navi is */
+  var x=p.to.x,y=p.to.y,mir=1,sx=1,sy=1,rot=0;
+  if(s.tr>0&&lt<s.A){var km=seg(lt,s.A-s.tr,s.A),dd=Math.hypot(p.to.x-p.from.x,p.to.y-p.from.y);
+    x=lerp(p.from.x,p.to.x,eio(km));y=lerp(p.from.y,p.to.y,eio(km))-Math.sin(km*Math.PI)*Math.min(70,14+dd*.12)*sr;if(p.to.x>p.from.x)mir=-1;rot=Math.sin(km*Math.PI*2)*3}
+  var pl=eio(seg(lt,s.pull,s.pull+.4))*(1-eio(seg(lt,c.pull,c.pull+.3)));y+=10*sr*pl;sx*=1+.03*pl;sy*=1+.03*pl;
+  if(kk<1&&cur!==walkF){var pop=Math.sin(kk*Math.PI)*.05;sy-=pop;sx+=pop*.5}
+  if(lt>s.open+.2&&lt<c.u0+.3)rot+=Math.sin((lt-s.open)*2.4)*1.6;
+  if(cur==='f7_wave'&&!(lt<s.A)){var bb=Math.sin(lt*4)*.015;sy+=bb;sx-=bb*.5}
+  RS.nv.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px)';
+  RS.nv.style.opacity=(p.dir==='out'?seg(lt,0,.15):1).toFixed(3);
+  RS.nin.style.transform='scale('+(sx*mir).toFixed(4)+','+sy.toFixed(4)+') rotate('+rot.toFixed(2)+'deg)';
+  /* the shelf item: out of its niche while Navi has it (the empty-niche patch, a soft glow), home at the end */
+  var out=done?0:seg(lt,s.pull,s.pull+.12)*(1-seg(lt,c.back-.06,c.back+.04));
+  RS.pz.style.opacity=out.toFixed(3);RS.ng.style.opacity=(out*.85).toFixed(3);
+  var tg=p.dir==='out'?bell(lt,0,.18,s.A+.12):0;RS.lit.style.opacity=(tg*.9).toFixed(3);RS.lit.style.filter='brightness('+(1+.35*tg).toFixed(3)+') saturate(1.15)';
+  var hb=done?0:(p.dir==='out'?bell(lt,.05,s.A,s.A+.5)*.9:0)+(c.back>0?bell(lt,c.back-.3,c.back,c.back+.4)*.7:0);RS.halo.style.opacity=hb.toFixed(3);RS.halo.style.transform='scale('+sr.toFixed(4)+')';
+  var rk=p.dir==='out'?seg(lt,0,.38):1;RS.ring.style.opacity=(rk>0&&rk<1?(1-rk):0).toFixed(3);
+  RS.ring.style.transform='translate('+p.spot[0]+'px,'+p.spot[1]+'px) scale('+((.35+.9*eo(rk))*sr).toFixed(3)+')';
+  var PG={x:p.to.x+1,y:p.to.y-58*sr},pgo=0,pf=0;
+  if(!done){pgo=seg(lt,s.open+.05,s.open+.3)*(1-seg(lt,c.u1-.1,c.u1+.15));
+    pf=bell(lt,s.open-.08,s.open+.04,s.open+.3)+(s.hold>0?bell(lt,s.hold-.08,s.hold+.02,s.hold+.22)*.7:0)+(c.close>0?bell(lt,c.close-.08,c.close+.02,c.close+.22):0)+(c.hold>0?bell(lt,c.hold-.08,c.hold+.02,c.hold+.2)*.7:0)+bell(lt,c.pull-.08,c.pull+.02,c.pull+.2)}
+  RS.pg.style.opacity=Math.min(1,pgo*(.75+.25*Math.sin(lt*6))+pf).toFixed(3);RS.pg.style.transform='translate('+PG.x.toFixed(1)+'px,'+(PG.y-6).toFixed(1)+'px) scale('+((1+.5*pf)*sr).toFixed(3)+')';
+  for(var j=0;j<RS.G.length;j++){var gg=RS.G[j],a=j/RS.G.length*Math.PI*2,gx=-99,gy=-99,go=0,gs=1,q;
+    if(!done){
+      if((q=seg(lt,s.pull,s.pull+.5))>0&&q<1){var rr=(22+40*eo(q))*sr;gx=p.spot[0]+Math.cos(a+q*2)*rr;gy=p.spot[1]+Math.sin(a+q*2)*rr*.85;go=Math.sin(q*Math.PI);gs=.6+.5*(1-q)}
+      else if((q=seg(lt,s.open+.1,s.open+.85))>0&&q<1){gx=PG.x+(-50+((j*37)%100))*sr;gy=PG.y-(10+70*eo((q+j*.07)%1))*sr;go=Math.sin(q*Math.PI)*.9;gs=.55}
+      else if(c.back>0&&(q=seg(lt,c.back,c.back+.45))>0&&q<1&&j<6){gx=p.spot[0]+(j-2.5)*18*sr;gy=p.spot[1]+g.ch*.3-Math.sin(q*Math.PI)*10;go=Math.sin(q*Math.PI)*(.6+.4*(j%2));gs=.55}}
+    gg.style.transform='translate('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px) scale('+gs+')';gg.style.opacity=go.toFixed(3)}
+  /* camera: push in on Navi inside the shelf's own viewport, then dive into the open item (transform on the room scene only) */
+  var NAVIH=235*sr*f,wide=V.w/V.h>1.25,zin=Math.max(1,Math.min(3.2,(wide?.5:.42)*V.h/NAVIH));
+  var P=eio(seg(lt,0,s.A+.35))*(1-eio(seg(lt,c.idle-.1,c.end+.4))),O=eio(seg(lt,s.d0,s.d1))*(1-eio(seg(lt,c.u0,c.u1)));if(done){P=0;O=0}
+  var fx=lerp(p.from.x+(p.to.x-p.from.x)*eio(seg(lt,0,s.A)),p.to.x,P)*f,fy=lerp(p.from.y-120*sr+(p.to.y-p.from.y)*eio(seg(lt,0,s.A)),p.to.y-110*sr,P)*f;
+  var c0x=V.w/2-V.ox,c0y=V.h/2-V.oy,ax=lerp(lerp(c0x,fx,P),PG.x*f,O),ay=lerp(lerp(c0y,fy,P),PG.y*f,O),z=lerp(1,zin,P)*(1+1.8*O);
+  var tx=V.w/2-V.ox-ax*z,ty=V.h/2-V.oy-ay*z,SW=g.W*f*z,SH=g.H*f*z;
+  if(SW>=V.w)tx=cl(tx,V.w-V.ox-SW,-V.ox);if(SH>=V.h)ty=cl(ty,V.h-V.oy-SH,-V.oy);
+  RS.sn.style.transform=(P||O)?'translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+z.toFixed(5)+')':'';
+  /* the stage cover grows out of the open item (viewport coordinates) */
+  if(O>.001){var c2=eio(seg(O,.15,1)),px=V.l+V.ox+tx+PG.x*f*z,py=V.t+V.oy+ty+PG.y*f*z,pw=130*sr*f*z,ph=70*sr*f*z,WW=W.innerWidth,HH=W.innerHeight;
+    cardAt(o,lerp(px-pw/2,0,c2),lerp(py-ph/2,0,c2),lerp(pw,WW,c2),lerp(ph,HH,c2),seg(O,0,.18),lerp(10,0,c2))}
+  else o.firstChild.style.opacity=0;
+}
+function tick(){RAF=0;var p=PL;if(!p)return;var lt=(performance.now()-p.T)/1000;
+  try{render(p,lt)}catch(e){oops('render',e);if(p.dir==='out'){fire(p,'err');return}endBack(p);return}
+  if(p.dir==='out'&&lt>=p.s.d1){fire(p,'');return}
+  if(p.dir==='back'&&lt>=p.endT){endBack(p);return}
+  RAF=requestAnimationFrame(tick)}
+function run(p){PL=p;p.T=performance.now()-(p.dir==='back'?p.C*1000:0);if(RAF)cancelAnimationFrame(RAF);tick()}
+
+/* out: the tapped book's stage. LIBT's own finish() (room closes, pm_libt_last, map3_book, ss) via its reduced-motion path; the cover stays
+   full screen until the stage has painted */
+function finishLibt(id){var LT=W._LIBT,NV=LT&&LT.NV;
+  if(LT&&typeof LT.openAnim==='function'&&NV){var keep=NV.el;NV.el=null;try{LT.openAnim(id)}finally{NV.el=keep}return}
+  ssSet('pm_libt_last',JSON.stringify({id:id,t:Date.now()}));tr('map3_book',id);try{_MAP3.closeRoom(true)}catch(e){var r=room();if(r)r.remove()}
+  setTimeout(function(){try{ss(id)}catch(e){oops('ss',e)}},40)}
+function fire(p,how){
+  if(p.fired)return;p.fired=1;if(RAF){cancelAnimationFrame(RAF);RAF=0}lg('stage:'+p.id+':'+(how||p.mode));
+  var o=p.o;full(o,1);o.lastChild.classList.remove('on');
+  if(!how&&p.mode!=='rm')seenAdd(p.m+':'+p.id);
+  ssSet('pm_nvb48_last',JSON.stringify({id:p.id,t:Date.now(),mode:p.mode,k:p.k,m:p.m}));
+  tr('nvb48_open',p.id+':'+(how||p.mode));
+  try{finishLibt(p.id)}catch(e){oops('finish',e)}
+  var t0=performance.now(),seen=0;(function wait(){
+    var st=!room()&&((typeof G!=='undefined'&&G&&G.v==='s')||!!D.querySelector('#sv:not(.hid)'));
+    if(st)seen++;if(seen>=2||performance.now()-t0>3000){PL=null;uncover(st?160:0);lg('cover-off');return}requestAnimationFrame(wait)})();
+}
+function start(sp,btn){
+  var id=+sp.getAttribute('data-m3b'),k=RS.ids[id];if(k==null||!SPOTS[RS.m]||!FR){B.n.miss++;return legacy(btn)}
+  var p={dir:'out',m:RS.m,k:k,id:id,type:SPOTS[RS.m][k],C:null};p.mode=rm()?'rm':(seenHas(p.m+':'+id)?'short':'full');
+  if(!TYPES[p.type]){B.n.miss++;return legacy(btn)}
+  PL=p;B.n.open++;B.n[p.mode]++;lg('tap:'+id+':'+p.m+k+':'+p.type+':'+p.mode);
+  var t0=performance.now(),go=function(){if(!RS||!RS.el.isConnected){PL=null;return}
+    if(!setup(p)){PL=null;return legacy(btn)}p.endT=1e9;p.o=cover();p.o.firstChild.style.opacity=0;run(p)};
+  if(p.mode==='rm')return go();preload(p);
+  (function wait(){if(ready(p))return go();if(broken(p)||performance.now()-t0>1500){PL=null;B.n.nbFallback++;lg('fallback:'+id);return legacy(btn)}setTimeout(wait,50)})();
+}
+/* the tap goes back to MAP3 / LIBT exactly as today (their own open: LIBT's take-and-open motion) */
+function legacy(btn){B.n.legacy++;try{if(btn&&btn.isConnected){btn.removeAttribute('data-nvb48');btn.setAttribute('data-m3r','open');btn.click()}}catch(e){oops('legacy',e)}}
+function skip(){var p=PL;if(!p)return;B.n.skip++;tr('nvb48_skip',p.id+':'+p.dir);lg('skip:'+p.dir);
+  if(p.dir==='out'){fire(p,'skip');return}p.T=performance.now()-p.endT*1000;tick()}
+
+/* back: the reverse from the open item, replacing LIBT's put-back (its Navi enters as usual underneath and takes over at the end) */
+function backCheck(el){
+  var o=null,q=null;try{o=JSON.parse(ssGet('pm_libt_last')||'null');q=JSON.parse(ssGet('pm_nvb48_last')||'null')}catch(e){}
+  if(!q)return;ssSet('pm_nvb48_last',null);
+  if(!o||o.id!==q.id||!(Date.now()-q.t<72e5)||q.m!==RS.m)return;
+  var k=RS.ids[q.id];if(k==null)return;
+  ssSet('pm_libt_last',null);
+  var p={dir:'back',m:RS.m,k:k,id:q.id,type:SPOTS[RS.m][k],mode:rm()?'rm':(q.mode==='rm'?'short':q.mode||'short')};
+  if(!TYPES[p.type])return;
+  PL=p;B.n.back++;lg('back:'+q.id+':'+p.m+k+':'+p.mode);
+  p.o=cover();full(p.o,1);if(p.mode!=='rm')preload(p);
+  var t0=performance.now();(function wait(){
+    if(!el.isConnected){PL=null;uncover(0);return}
+    var NV=W._LIBT&&_LIBT.NV,nv=!NV||!NV.el||!NV.el.hidden,im=RS.img||el.querySelector('.m3r-img'),ia=!!(im&&im.complete);
+    var rd=p.mode==='rm'||ready(p),late=performance.now()-t0>1500;
+    if(!(nv&&ia&&rd)&&!late&&!broken(p)){setTimeout(wait,50);return}
+    if(!rd){B.n.nbFallback++;lg('back-fallback');PL=null;place(p);uncover(160);return}
+    var sp=el.querySelector('.m3r-sp[data-m3b="'+p.id+'"]'),sc=el.querySelector('.m3r-sc');
+    if(sp&&sc){var r=sc.getBoundingClientRect(),b=sp.getBoundingClientRect(),want=sc.scrollTop+(b.top+b.height/2-r.top)-sc.clientHeight*.42;sc.scrollTop=Math.max(0,want)}
+    requestAnimationFrame(function(){if(!el.isConnected){PL=null;uncover(0);return}
+      if(!setup(p)){PL=null;place(p);uncover(160);return}p.C=p.s.d1;p.endT=closing(p).end+(p.mode==='rm'?0:.4);run(p)})})();
+}
+function place(p){try{var el=RS&&RS.el,sp=el&&el.querySelector('.m3r-sp[data-m3b="'+p.id+'"]'),NV=W._LIBT&&_LIBT.NV;
+  if(sp&&NV&&NV.el&&typeof _LIBT.hop==='function'){NV.el.hidden=true;_LIBT.hop(sp,false)}}catch(e){oops('place',e)}}
+function endBack(p){if(RAF){cancelAnimationFrame(RAF);RAF=0}PL=null;lg('back-end:'+p.id);tr('nvb48_back',p.id+':'+p.mode);
+  var el=RS&&RS.el;if(RS&&RS.sn){RS.sn.style.transform=RS.tf0||'';RS.sn.style.transformOrigin=RS.to0||''}
+  place(p);uncover(0);
+  if(el){el.classList.add('nvb-out');setTimeout(function(){el.classList.remove('nvb-play','nvb-out')},220)}}
+
+/* ---------- lifecycle ---------- */
+function decorate(el){
+  if(!el||el.__nvb)return;el.__nvb=1;if(!on())return;
+  var m=artOf(el),g=GEO[m];if(!g){B.n.miss++;return}
+  B.n.room++;FSZ=0;RS={el:el,m:m,g:g,sr:g.cw/122.5,ids:{},F:{}};
+  try{if(m==='k')swapK(el);index(el);retag(el)}catch(e){oops('dec',e)}
+  var pend=0,lastSel=null;
+  try{var mo=new MutationObserver(function(){if(pend)return;pend=requestAnimationFrame(function(){pend=0;if(!el.isConnected||RS.el!==el)return;
+      try{retag(el);var sp=el.querySelector('.m3r-sp.sel[data-m3b]'),id=sp?sp.getAttribute('data-m3b'):null;
+        if(id!==lastSel){lastSel=id;var k=id==null?null:RS.ids[id];if(k!=null&&!rm()){var t=SPOTS[m][k];if(TYPES[t])preload({m:m,k:k,type:t})}}}catch(e){oops('mo',e)}})});
+    mo.observe(el,{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-m3r']});el.__nvbmo=mo}catch(e){oops('mo0',e)}
+  var idle=function(){SHARED.forEach(function(n){pre(furl(n))})};try{if(W.requestIdleCallback)requestIdleCallback(idle,{timeout:1500});else setTimeout(idle,700)}catch(e){}
+  try{backCheck(el)}catch(e){oops('back',e)}
+}
+function cleanup(x){try{x.__nvbmo&&x.__nvbmo.disconnect()}catch(e){}
+  if(PL&&!PL.fired){if(RAF){cancelAnimationFrame(RAF);RAF=0}PL=null;uncover(0)}if(RS&&RS.el===x)RS=null}
+function click(ev){
+  var el=room();if(!el||!RS||RS.el!==el)return;var t=ev.target&&ev.target.closest?ev.target:null;if(!t)return;
+  var b=t.closest('[data-nvb48="open"]');if(!b||!el.contains(b))return;
+  ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+  if(PL)return;var sp=el.querySelector('.m3r-sp.sel[data-m3b]');if(!sp)return;
+  if(!on())return legacy(b);start(sp,b);
+}
+function key(ev){if(!PL||ev.key!=='Escape')return;ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();skip()}
+function boot(){
+  try{var mo=new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var r=rs[i],j;
+      for(j=0;j<r.addedNodes.length;j++)if(r.addedNodes[j].id==='m3Room')decorate(r.addedNodes[j]);
+      for(j=0;j<r.removedNodes.length;j++)if(r.removedNodes[j].id==='m3Room')cleanup(r.removedNodes[j])}});
+    mo.observe(D.body,{childList:true});B.mo=mo}catch(e){oops('mo',e)}
+  W.addEventListener('click',click,true);W.addEventListener('keydown',key,true);
+  var r=room();if(r)decorate(r);
+}
+B.state=function(){return {play:PL?{dir:PL.dir,id:PL.id,m:PL.m,k:PL.k,type:PL.type,mode:PL.mode,fired:!!PL.fired}:null,room:RS?{m:RS.m,n:RS.nIdx,f:RS.f,frames:RS.F?Object.keys(RS.F):[]}:null,n:B.n,err:B.err,log:B.log}};
+B.skip=skip;
+if(D.body)boot();else D.addEventListener('DOMContentLoaded',boot);
+})();
+</script>
+<!-- /NVB48 -->
 </body>
 </html>
