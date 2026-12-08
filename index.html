@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.11s'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.15p'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -59785,7 +59785,7 @@ if(typeof W._w6vcCertDoc==='function'){inst();try{if(W.document&&W.document.read
   var EMRX=null;try{EMRX=new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D]','gu')}catch(e){}
   function clean(t){t=String(t||'');if(EMRX)t=t.replace(EMRX,'');return t.replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim()}
   function cut(t,n){return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t}
-  function peekText(inner){var t='',k=inner.children;
+  function peekText(inner){if(window._p47dPk){var p47=window._p47dPk(inner,clean,cut);if(p47!=null)return p47}var t='',k=inner.children;
     for(var i=0;i<k.length&&t.length<300;i++){var el=k[i];if(el.matches&&el.matches('p,ul,ol,blockquote'))t+=' '+el.textContent}
     t=clean(t);return cut(t,320)}
   function decorOne(tg,force){
@@ -59808,7 +59808,7 @@ if(typeof W._w6vcCertDoc==='function'){inst();try{if(W.document&&W.document.read
       var ph='';if(txt)ph+='<p class="s43-pt"></p>';
       if(h4.length>1){ph+='<div class="s43-parts">';for(var j=0;j<h4.length&&j<4;j++)ph+='<span class="s43-pc"><b>'+(j+1)+'</b><span class="s43-pn"></span></span>';if(h4.length>4)ph+='<span class="s43-pc">+'+(h4.length-4)+'</span>';ph+='</div>'}
       pk.innerHTML=ph;if(txt)pk.querySelector('.s43-pt').textContent=txt;
-      var pn=pk.querySelectorAll('.s43-pn');for(var q=0;q<pn.length;q++)pn[q].textContent=cut(clean(h4[q].textContent),30);
+      var pn=pk.querySelectorAll('.s43-pn');for(var q=0;q<pn.length;q++)pn[q].textContent=cut(clean(h4[q].textContent),30);if(window._p47dPn)window._p47dPn(pn,h4,clean);
       pk.addEventListener('click',function(){S43.src='peek';try{pfAccToggle(tg)}catch(e){}});
       sec.insertBefore(pk,tg)}
     var cl=inner.querySelector('.pf-acc-close');if(cl&&(force||!cl.getAttribute('data-s43'))){cl.setAttribute('data-s43','1');cl.innerHTML=SVG('s43-i-check',IC.check)+'<span></span>';cl.lastChild.textContent=LB.done()}
@@ -73087,6 +73087,321 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boo
 })();
 </script>
 <!-- /STORE46 -->
+<!-- POL47M (1.10.47, _w19/pol47m): MASTER 153 155 156 157 158, the MOB46 phone findings. Kill flag POL47MON, ?pol47m=0 or window._POL47M=0. -->
+<style id="pol47mCss">
+/* POL47M (1.10.47, _w19/pol47m): MOB46 phone findings, MASTER rows 153 155 156 157 158. Every rule is behind html.p47m-on. */
+/* 156 the top-bar notice circle: 32 px visual, 44 px tap area (the ring around it is invisible) */
+html.p47m-on.ux46a-on .ux46a-bd.ux46a-hb::before{inset:-6px}
+/* 155 EN: the quests / store entry takes the top-left seat (the gauge and the library portal keep the top-right) */
+html.p47m-on #s46Entry.s46-e2[data-p47m="l"]{left:var(--p47m-x,12px)!important;top:var(--p47m-y,56px)!important}
+/* 158 N2: the entry never looks switched off. Over map art it gets a solid plate instead of half opacity, and the empty ring of a
+   new learner has a visible track */
+html.p47m-on #s46Entry.s46-e2.s46-dim{opacity:1;background:rgba(18,20,34,.94)}
+html.p47m-on body.light #s46Entry.s46-e2.s46-dim{background:#fff}
+html.p47m-on #s46Entry.s46-e2 .s46-rg circle:first-child{stroke:rgba(255,255,255,.34)}
+html.p47m-on body.light #s46Entry.s46-e2 .s46-rg circle:first-child{stroke:rgba(27,26,46,.2)}
+/* 157 the prize card shows only while the map is the visible screen (it waits, it is not dropped) */
+html.p47m-on.p47m-rvh #s46Rv{display:none!important}
+/* 158 N3: store category chips that run past the edge fade out on that edge (sticky fades, no layout change) */
+@media (max-width:639px){
+html.p47m-on #s46Pop .s46-cats::before,html.p47m-on #s46Pop .s46-cats::after{content:"";flex:none;position:sticky;z-index:2;width:30px;align-self:stretch;pointer-events:none;opacity:0;transition:opacity .15s}
+html.p47m-on #s46Pop .s46-cats::before{inset-inline-start:0;margin-inline-end:-36px;background:linear-gradient(to right,var(--s46bg),transparent)}
+html.p47m-on #s46Pop .s46-cats::after{inset-inline-end:0;margin-inline-start:-36px;background:linear-gradient(to left,var(--s46bg),transparent)}
+html.p47m-on #s46Pop[dir="rtl"] .s46-cats::before{background:linear-gradient(to left,var(--s46bg),transparent)}
+html.p47m-on #s46Pop[dir="rtl"] .s46-cats::after{background:linear-gradient(to right,var(--s46bg),transparent)}
+html.p47m-on #s46Pop .s46-cats.p47m-fs::before,html.p47m-on #s46Pop .s46-cats.p47m-fe::after{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){html.p47m-on #s46Pop .s46-cats::before,html.p47m-on #s46Pop .s46-cats::after{transition:none}}
+/* 158 N4: the opener length shows once (the pill on the poster); the header dot and time are not repeated, so no line starts with the dot */
+html.p47m-on .stage-intro-card.vu .vu-kd{display:none!important}
+</style>
+<script id="pol47mJs">
+/* POL47M (1.10.47, _w19/pol47m): the MOB46 phone findings, MASTER rows 153 155 156 157 158. Script part:
+   153 phones: the trophy road (and any postcard item) never goes into the merged "+N more" notice; the newest one stays its own item,
+       so UX46A turns it into the small notice circle. In the library room a notice sits under the room's top bar (Back stays free).
+   155 EN: the quests / store entry takes the top-left seat, under the top bar, below the start card or a section bar when one is there;
+       the notice circles (UX46A, FIX46I) line up to its right, never under it.
+   157 the prize card is on screen only while the map is the visible screen; elsewhere it waits and comes back on the map.
+   158 N1 the prize list card closes with "Later" like the one-prize card. N3 store category chips fade on a cut edge.
+   Kill: code flag POL47MON, ?pol47m=0, window._POL47M=0 -> html.p47m-off, nothing below runs. No storage, no network, no G writes. */
+(function(){
+'use strict';
+var W=window,D=document,DE=D.documentElement,ON=/*POL47MON*/1/*/POL47MON*/;
+try{if(/[?&]pol47m=0(&|#|$)/.test(String(location.search||''))||W._POL47M===0)ON=0}catch(e){}
+var st=W._pol47m={v:'pol47m-r3',on:!!ON,n:{mq:0,mqOut:0,lane:0,seat:0,rvHide:0,rvShow:0,later:0,fade:0,err:0}};
+if(!ON){try{DE.classList.add('p47m-off')}catch(e){}return}
+try{DE.classList.add('p47m-on')}catch(e){}
+function en(){try{if(typeof G!=='undefined'&&G&&G.lang)return G.lang==='en'}catch(e){}return DE.getAttribute('lang')==='en'}
+function desk(){return DE.classList.contains('dsk-on')}
+function phone(){return !desk()&&DE.classList.contains('ux46a-on')}
+function vis(e){if(!e||!e.isConnected||!e.getClientRects().length)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.05}
+function onMap(){try{if(typeof G!=='undefined'&&G&&G.v&&G.v!=='m')return false}catch(e){}var mv=D.getElementById('mv');return !!(mv&&!mv.classList.contains('hid'))}
+
+/* ---------- 153 the merged notice: no trophy road / postcards in it on phones ---------- */
+var AT=['\u05e4\u05e8\u05e1 \u05d7\u05d3\u05e9 \u05d1\u05de\u05e1\u05dc\u05d5\u05dc \u05d4\u05d2\u05d1\u05d9\u05e2\u05d9\u05dd!','New trophy-road reward!'],PC=/\u05d2\u05dc\u05d5\u05d9|postcard/i;
+function isAT(it){if(!it||it._w7jcM||it.err)return false;var t='';try{t=String(it.title==null?'':it.title).replace(/<[^>]*>/g,'').trim()}catch(e){}return AT.indexOf(t)>=0||PC.test(t)}
+function mqWrap(){try{var o=W._w7jcMergeQ;if(typeof o!=='function'||o._p47m)return;
+  var f=function(){var out=null;
+    try{if(phone()&&typeof _w6skQ!=='undefined'&&Array.isArray(_w6skQ)){for(var i=_w6skQ.length-1;i>=0;i--)if(isAT(_w6skQ[i])){var x=_w6skQ.splice(i,1)[0];if(!out)out=x;st.n.mqOut++}}}catch(e){st.n.err++}
+    try{return o.apply(this,arguments)}finally{if(out){try{_w6skQ.push(out)}catch(e){}}st.n.mq++}};
+  f._p47m=1;W._w7jcMergeQ=f}catch(e){st.n.err++}}
+mqWrap();
+/* the library room: its top bar (Back) stays free of notices */
+function roomBar(){var r=D.getElementById('m3Room');if(!r||!vis(r))return 0;var b=0,t=r.querySelector('.m3r-top'),q,i,l;
+  if(t&&vis(t)){q=t.getBoundingClientRect();if(q.bottom>0&&q.bottom<innerHeight*0.4)b=q.bottom}
+  l=r.querySelectorAll('button');for(i=0;i<l.length;i++){q=l[i].getBoundingClientRect();if(q.width&&q.height&&q.height<120&&q.top<innerHeight*0.25&&q.bottom>b)b=q.bottom}
+  return b}
+function lane(){try{if(!phone())return;var l=D.querySelectorAll('.ach-toast');if(!l.length)return;var b=roomBar();if(!b)return;
+  for(var i=0;i<l.length;i++){var el=l[i];if(!vis(el))continue;var q=el.getBoundingClientRect(),y=Math.round(b+8);if(q.top<y-1&&q.bottom>0){el.style.setProperty('top',y+'px','important');st.n.lane++}}}catch(e){st.n.err++}}
+setInterval(function(){if(!D.hidden&&D.querySelector('.ach-toast'))lane()},300);
+
+/* ---------- 155 EN: the store entry on the top-left seat ---------- */
+var OB='.w9ob-start-c,#w9obStart,.tsh-bar,#tshBar,.tsh45-box';
+function gauge(){var c=D.querySelectorAll('#pmmMap .pmm-alt,#cl45Alt,.mlm-g'),i,r;for(i=0;i<c.length;i++){r=c[i].getBoundingClientRect();if(r.width>4&&r.height>40&&getComputedStyle(c[i]).visibility!=='hidden')return r}return null}
+function seat(){var b=D.getElementById('s46Entry');if(!b)return;var want=false,x=12,y=56,s=38;
+  try{if(en()&&b.getAttribute('data-m')==='e2'&&!b.hidden&&b.getClientRects().length){var g=gauge();
+    if(!g||g.left+g.width/2>=innerWidth/2){var hd=D.getElementById('hd'),hb=(hd&&hd.getClientRects().length)?Math.max(0,hd.getBoundingClientRect().bottom):48;y=Math.round(hb+8);
+      var yMax=Math.round(Math.max(y,innerHeight*0.45)),ob=[],l=D.querySelectorAll(OB),i,k,q,hit;
+      for(i=0;i<l.length;i++){if(!vis(l[i]))continue;q=l[i].getBoundingClientRect();if(q.width&&q.height<innerHeight*0.6&&q.right>x-4&&q.left<x+s+4)ob.push(q)}
+      for(k=0;k<8;k++){hit=null;for(i=0;i<ob.length;i++){q=ob[i];if(q.top<y+s+4&&q.bottom>y-4&&(!hit||q.bottom>hit.bottom))hit=q}if(!hit)break;y=Math.round(hit.bottom+6)}
+      want=y<=yMax}}}catch(e){st.n.err++}
+  if(want){if(b.getAttribute('data-p47m')!=='l')b.setAttribute('data-p47m','l');
+    if(b.style.getPropertyValue('--p47m-x')!==x+'px')b.style.setProperty('--p47m-x',x+'px');if(b.style.getPropertyValue('--p47m-y')!==y+'px'){b.style.setProperty('--p47m-y',y+'px');st.n.seat++}}
+  else if(b.hasAttribute('data-p47m'))b.removeAttribute('data-p47m');bdFix()}
+/* the notice circles (UX46A album / trophy, FIX46I achievement) never sit under the store on its EN seat: one row, left to right, 8 px apart */
+/* a circle still in its pop-in animation reads opacity 0: place it anyway (display / visibility / hidden only) */
+function shown(e){if(!e||!e.isConnected||e.hidden||!e.getClientRects().length)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}
+function bdFix(){try{var b=D.getElementById('s46Entry');if(!b||b.getAttribute('data-p47m')!=='l'||!vis(b))return;
+  var e=b.getBoundingClientRect(),occ=[{left:e.left,right:e.right,top:e.top,bottom:e.bottom}],l=D.querySelectorAll('.ux46a-bd'),a=[],i,k,m,q,x,hit,o;
+  for(i=0;i<l.length;i++)if(shown(l[i]))a.push(l[i]);a.sort(function(p,r){return p.getBoundingClientRect().left-r.getBoundingClientRect().left});
+  for(i=0;i<a.length;i++){q=a[i].getBoundingClientRect();if(q.top>=e.bottom+4||q.bottom<=e.top-4)continue;x=Math.round(q.left);
+    for(k=0;k<8;k++){hit=null;for(m=0;m<occ.length;m++){o=occ[m];if(x<o.right+4&&x+q.width>o.left-4&&q.top<o.bottom+4&&q.bottom>o.top-4&&(!hit||o.right>hit.right))hit=o}if(!hit)break;x=Math.round(hit.right)+8}
+    if(x!==Math.round(q.left)&&x+q.width<=innerWidth-4){a[i].style.setProperty('left',x+'px','important');st.n.bd=(st.n.bd||0)+1}
+    occ.push({left:x,right:x+q.width,top:q.top,bottom:q.bottom})}}catch(e){st.n.err++}}
+var bdMo=null;function bdWatch(el){if(!el||el._p47m)return;el._p47m=1;try{if(!bdMo)bdMo=new MutationObserver(bdFix);bdMo.observe(el,{attributes:true,attributeFilter:['style','hidden']})}catch(e){st.n.err++}bdFix()}
+function bdScan(){var l=D.querySelectorAll('.ux46a-bd');for(var i=0;i<l.length;i++)bdWatch(l[i])}
+var seatRaf=0;function seatQ(){if(seatRaf)return;seatRaf=requestAnimationFrame(function(){seatRaf=0;seat()})}
+var entMo=null,entEl=null;
+function entWatch(){var b=D.getElementById('s46Entry');if(b===entEl)return;entEl=b;if(entMo){try{entMo.disconnect()}catch(e){}entMo=null}if(!b)return;
+  seat();try{entMo=new MutationObserver(seat);entMo.observe(b,{attributes:true,attributeFilter:['style','class','hidden','data-m']})}catch(e){st.n.err++}}
+addEventListener('scroll',seatQ,{passive:true});D.addEventListener('visibilitychange',function(){if(!D.hidden)seatQ()});D.addEventListener('animationend',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('ux46a-bd'))bdFix()},true);addEventListener('resize',seatQ,{passive:true});
+
+/* ---------- 157 + 158 N1: the prize card ---------- */
+var LATER=['\u05d0\u05d7\u05e8 \u05db\u05da','Later'],CLOSE=['\u05e1\u05d2\u05d9\u05e8\u05d4','Close'];
+function later(rv){try{var l=rv.querySelectorAll('.s46-rva [data-r="later"]');for(var i=0;i<l.length;i++){var t=l[i].textContent.trim(),k=CLOSE.indexOf(t);if(k>=0){l[i].textContent=LATER[k];st.n.later++}}}catch(e){st.n.err++}}
+function rvGuard(){var rv=D.getElementById('s46Rv'),hide=!!rv&&!onMap();
+  if(DE.classList.contains('p47m-rvh')!==hide){DE.classList.toggle('p47m-rvh',hide);st.n[hide?'rvHide':'rvShow']++;try{if(typeof _w6skSoon==='function')_w6skSoon()}catch(e){}}}
+var viewMo=null,mvEl=null;
+function viewWatch(){var mv=D.getElementById('mv');if(!mv||mv===mvEl)return;mvEl=mv;try{if(!viewMo)viewMo=new MutationObserver(rvGuard);viewMo.observe(mv,{attributes:true,attributeFilter:['class']});var pv=D.getElementById('pv');if(pv)viewMo.observe(pv,{attributes:true,attributeFilter:['class']})}catch(e){st.n.err++}}
+setInterval(function(){if(D.getElementById('s46Rv')||DE.classList.contains('p47m-rvh'))rvGuard()},400);
+
+/* ---------- 158 N3: category chips fade on a cut edge ---------- */
+function fade(c){try{var m=c.scrollWidth-c.clientWidth,sl=Math.abs(c.scrollLeft),fs=m>2&&sl>2,fe=m>2&&sl<m-2;
+  if(c.classList.contains('p47m-fs')!==fs)c.classList.toggle('p47m-fs',fs);if(c.classList.contains('p47m-fe')!==fe){c.classList.toggle('p47m-fe',fe);st.n.fade++}}catch(e){st.n.err++}}
+function fadeAll(){var l=D.querySelectorAll('#s46Pop .s46-cats');for(var i=0;i<l.length;i++)fade(l[i])}
+D.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('s46-cats'))fade(t)},{capture:true,passive:true});
+addEventListener('resize',fadeAll,{passive:true});
+var popMo=null,popEl=null;
+function popWatch(){var p=D.getElementById('s46Pop');if(p===popEl)return;popEl=p;if(popMo){try{popMo.disconnect()}catch(e){}popMo=null}if(!p)return;
+  fadeAll();try{popMo=new MutationObserver(fadeAll);popMo.observe(p,{childList:true,subtree:true})}catch(e){st.n.err++}}
+
+/* ---------- boot ---------- */
+function onAdd(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(!n||n.nodeType!==1)continue;
+  if(n.id==='s46Rv'){later(n);rvGuard()}else if(n.id==='s46Entry')entWatch();else if(n.id==='s46Pop')popWatch();else if(n.classList&&n.classList.contains('ach-toast'))setTimeout(lane,0);else if(n.classList&&n.classList.contains('ux46a-bd'))bdWatch(n)}
+  if(ms[i].removedNodes.length){entWatch();popWatch();rvGuard()}}}
+function boot(){if(!D.body)return;mqWrap();entWatch();popWatch();viewWatch();var rv=D.getElementById('s46Rv');if(rv){later(rv);rvGuard()}
+  try{if(!boot.mo){boot.mo=new MutationObserver(onAdd);boot.mo.observe(D.body,{childList:true})}}catch(e){st.n.err++}}
+if(D.body)boot();
+D.addEventListener('DOMContentLoaded',boot);W.addEventListener('load',boot);
+setInterval(function(){if(D.hidden)return;entWatch();viewWatch();bdScan();seat()},1000);
+})();
+</script>
+<!-- /POL47M -->
+<!-- POL47D (1.10.47, _w19/pol47d): desktop polish from 1024 px (DSK46 S3-S7 + NIT 2-6, MASTER 159-164). Kill flag or ?pol47d=0 turns it off. -->
+<style id="p47dCss">
+/* POL47D (1.10.47, _w19/pol47d): desktop polish, every rule under html.p47d-on and from 1024 px (phones and tablets untouched).
+   159 classic map, 160 toasts, 162 profile type 1024-1279, 163 case / quiz from 1680, 164 chips, quiz pill, streak flame, store board. */
+
+/* ---------- 159 classic map: stations fill the column in rows (2 columns, 3 from 1680) in reading order (HE right to left, EN left to right);
+   the zigzag elbows and the centre dash go, a small chevron joins two stations on one row (class from the script) ---------- */
+@media (min-width:1024px){
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:22px;align-items:stretch;align-content:start}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey::before{display:none}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>:not(.j-node){grid-column:1/-1}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.dsk-dsum{justify-self:center}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.j-seg{display:none!important}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.j-node{width:auto;max-width:none;margin:0;align-self:stretch;min-height:96px}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.j-section{margin:18px 0 0}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.j-node.p47d-nx::before{content:"";position:absolute;top:50%;inset-inline-end:-19px;width:9px;height:9px;margin-top:-5px;border:solid var(--t2,#8a86a0);border-width:2px 2px 0 0;opacity:.55;transform:rotate(45deg);pointer-events:none;z-index:1}
+html.p47d-on.dsk-on[dir="rtl"]:not(.pmm-on) #mv .journey>.j-node.p47d-nx::before{transform:rotate(-135deg)}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.j-node.done.p47d-nx::before{border-color:var(--a);opacity:.8}
+}
+@media (min-width:1680px){
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+html.p47d-on.dsk-on:not(.pmm-on) #mv .journey>.j-node.p47d-nx::before{inset-inline-end:-21px}
+}
+
+/* ---------- 160 toasts: one opaque card in the bottom corner away from the nav (EN bottom right, HE bottom left), above any fixed bottom
+   control (--p47d-tb from the script); it slides in fully opaque, so it is never half transparent and never over the nav or a header ---------- */
+@media (min-width:1024px){
+html.p47d-on.dsk-on body .ach-toast.ach-toast:not(#p47dx){top:auto!important;bottom:var(--p47d-tb,24px)!important;left:auto!important;right:24px!important;translate:none!important;transform:translateY(calc(100% + 48px))!important;opacity:1!important;width:max-content!important;min-width:260px;max-width:min(360px,calc(100vw - 48px))!important;z-index:320!important;text-align:start;border:1px solid var(--w10vs-bd-strong,rgba(127,127,127,.32))!important;box-shadow:0 16px 36px -12px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.18)!important;transition:transform .34s cubic-bezier(.2,.9,.3,1.12)!important}
+html.p47d-on.dsk-on[dir="rtl"] body .ach-toast.ach-toast:not(#p47dx){right:auto!important;left:24px!important}
+html.p47d-on.dsk-on body .ach-toast.ach-toast.show:not(#p47dx){transform:none!important}
+html.p47d-on.dsk-on:not(.w8dl-retro) body .ach-toast.ach-toast:not(#p47dx){background-color:var(--bg,#14131f)!important;background-image:linear-gradient(var(--card,#1d1b2c),var(--card,#1d1b2c))!important}
+html.p47d-on.dsk-on body .ach-toast.ach-toast:not([data-f40="bar"]):not(#p47dx){padding:12px 16px!important;gap:12px}
+html.p47d-on.dsk-on body .ach-toast:not(#p47dx) .ach-text{font-size:15px;line-height:1.35}
+html.p47d-on.dsk-on body .ach-toast:not(#p47dx) .ach-sub{font-size:13.5px;line-height:1.4;margin-top:2px}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){
+html.p47d-on.dsk-on body .ach-toast.ach-toast:not(#p47dx){transition:none!important}
+}
+
+/* ---------- 162 profile 1024-1279 (and 1280 at 125% zoom): the A14 desktop scale (labels and meta 14 px) starts at 1024 ---------- */
+@media (min-width:1024px) and (max-width:1279.98px){
+html.p47d-on.dsk-on #pfbHero :is(.pjt-wls h4,.pjt-w small,.pjt-rank,.pjt-who p,.pjt-l,.pjt-cap,.pfb-gok,.pjt-zp small,.pjt-hud){font-size:14px}
+html.p47d-on.dsk-on #pfbHero .pjt-tag{font-size:14px}
+}
+@media (min-width:1024px){
+html.p47d-on.dsk-on :is(#pfb,#pfbHero) :is(.pfb-kick,.pfb-th:not(.big) .t1,.pfb-sk .sx){font-size:14px}
+}
+
+/* ---------- 163 case and quiz from 1680: wider columns (outline 300, reading 920, rail 340) and desktop type (answers 17, question 21) ---------- */
+@media (min-width:1680px){
+html.p47d-on.dsk-on.dsk-full:is(.p47d-tc,.p47d-tq){--dsk-main-max:920px;--dsk-toc-w:300px;--dsk-rail-w:340px;--dsk-cg:40px}
+html.p47d-on.dsk-on.p47d-tq #sv .qq .qt{font-size:21px;line-height:1.5}
+html.p47d-on.dsk-on.p47d-tq #sv .qq .qn{font-size:14px}
+html.p47d-on.dsk-on.p47d-tq #sv .qq .opt,html.p47d-on.dsk-on.p47d-tq #sv .qq .opt span{font-size:17px;line-height:1.5}
+html.p47d-on.dsk-on.p47d-tq #sv .qq{padding:32px 36px}
+html.p47d-on.dsk-on.p47d-tq #sv .qq p{font-size:19px}
+html.p47d-on.dsk-on.p47d-tc #sv #tc :is(p,li){font-size:20px;line-height:1.7}
+}
+
+/* ---------- 164 polish ---------- */
+@media (min-width:1024px){
+/* part chips under the lesson teaser: whole title, 13 px, may wrap */
+html.p47d-on.dsk-on #tc .csec .s43-peek .s43-pc{font-size:13px;white-space:normal;text-align:start;line-height:1.35;padding:4px 10px}
+html.p47d-on.dsk-on #tc .csec .s43-peek .s43-pc b{font-size:11px;min-width:18px;height:18px;flex:none}
+/* the quiz "next question" pill sits at the foot of the outline column: the outline ends above it instead of running under it */
+html.p47d-on.dsk-on:has(#w16b4Qp:not([hidden])) #dskToc{max-height:calc(100vh - 20px - 88px)!important;padding-bottom:12px!important;overflow-y:auto}
+/* streak tile: the flame keeps a clear gap from its number */
+html.p47d-on.dsk-on [data-dsk-stat="str"] .dsk-sv{column-gap:9px}
+html.p47d-on.dsk-on [data-dsk-stat="str"] .dsk-sv>:is(svg,img,.pmi,span:not(b)){margin-inline-end:1px}
+}
+/* store "Today" board: the gift and the chest share the first row, the day's quests run full width below as cards side by side */
+@media (min-width:1280px){
+html.p47d-on.dsk-on #s46Pop .s46-board:has(>.s46-col>.s46-chest){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:12px;align-items:stretch}
+html.p47d-on.dsk-on #s46Pop .s46-board:has(>.s46-col>.s46-chest)>.s46-col{display:contents}
+html.p47d-on.dsk-on #s46Pop .s46-board:has(>.s46-col>.s46-chest)>.s46-col>*{grid-column:1/-1;margin-top:0}
+html.p47d-on.dsk-on #s46Pop .s46-board:has(>.s46-col>.s46-gift)>.s46-col>.s46-gift{grid-column:1;grid-row:1}
+html.p47d-on.dsk-on #s46Pop .s46-board:has(>.s46-col>.s46-gift)>.s46-col>.s46-chest{grid-column:2;grid-row:1}
+html.p47d-on.dsk-on #s46Pop .s46-board>.s46-col>.s46-ql{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+html.p47d-on.dsk-on #s46Pop .s46-board>.s46-col>.s46-ql>.s46-q{margin:0;height:auto}
+}
+</style>
+<script id="p47dJs">
+/* POL47D (1.10.47, _w19/pol47d): desktop polish from 1024 px (MASTER 159-164, DSK46 S3-S7 + NIT 2-6). Script part:
+   159 classic map: the journey is a grid (CSS); here only the small chevron between two stations that share a row (class p47d-nx),
+       recomputed after every map render / resize (one pass per frame, reads only).
+   160 milestone toasts: bottom corner away from the nav (CSS); here a lift above any fixed bottom control it would touch (--p47d-tb).
+   161 lesson teaser: hook PK in STAGE43 peekText reads the paragraphs without the glossary marker (.ti .ib = "i", .ti .tp = the tooltip).
+       ALL widths (coordinator 07/12: same bug on phones); the only POL47D change below 1024 px.
+   163 case / quiz: html.p47d-tc / p47d-tq follow G.tab (CSS widens the columns and the type from 1680 px).
+   164 part chips: hook PN gives the chips under the teaser their full title (cut at 64, was 30); profile tower badges are nudged
+       clear of the progress gauge (margin-left on the overlay badge, physical px; FIX45B's translate is left alone).
+   Desktop = innerWidth >= 1024 at the time of each call; under it every other hook does nothing (phones unchanged except 161).
+   Kill: code flag POL47DON, ?pol47d=0, window._POL47D=0 -> html.p47d-off, nothing below runs. No storage, no network, no G writes. */
+(function(){
+'use strict';
+var W=window,D=document,DE=D.documentElement;
+var on=/*POL47DON*/1/*/POL47DON*/;
+try{if(/[?&]pol47d=0(&|#|$)/.test(location.search)||W._POL47D===0)on=0}catch(e){}
+var X=W._p47d={v:'pol47d-r1',on:!!on,n:{pk:0,pn:0,nx:0,lift:0,bd:0,tab:0,err:0}};
+if(!on){try{DE.classList.add('p47d-off')}catch(e){}return}
+try{DE.classList.add('p47d-on')}catch(e){}
+function desk(){return (W.innerWidth||0)>=1024}
+function oops(e){X.n.err++;X.last=String(e&&e.message||e).slice(0,120)}
+function shown(el){if(!el||!el.isConnected||!el.getClientRects().length)return null;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.1)return null;return el.getBoundingClientRect()}
+
+/* ---------- 161: teaser text without the glossary marker ---------- */
+function plain(el){if(!el.querySelector||!el.querySelector('.ti'))return el.textContent;var c=el.cloneNode(true),l=c.querySelectorAll('.ti .ib,.ti .tp');for(var i=0;i<l.length;i++)if(l[i].parentNode)l[i].parentNode.removeChild(l[i]);return c.textContent}
+W._p47dPk=function(inner,clean,cut){
+  if(!inner||typeof clean!=='function'||typeof cut!=='function')return null;
+  try{var t='',k=inner.children;for(var i=0;i<k.length&&t.length<300;i++){var el=k[i];if(el.matches&&el.matches('p,ul,ol,blockquote'))t+=' '+plain(el)}
+    X.n.pk++;return cut(clean(t),320)}catch(e){oops(e);return null}};
+/* ---------- 164: part chips keep their whole title on desktop ---------- */
+W._p47dPn=function(pn,h4,clean){
+  if(!desk()||!pn||!h4||typeof clean!=='function')return;
+  try{for(var q=0;q<pn.length&&q<h4.length;q++){var t=clean(plain(h4[q]));if(t.length>64)t=t.slice(0,64).replace(/\s+\S*$/,'')+String.fromCharCode(8230);if(t&&pn[q].textContent!==t){pn[q].textContent=t;X.n.pn++}}}catch(e){oops(e)}};
+
+/* ---------- 159: chevrons between stations on one row ---------- */
+var nxRaf=0;
+function nxPass(){nxRaf=0;
+  try{var j=D.querySelector('#sg .journey');if(!j)return;
+    var nodes=j.querySelectorAll(':scope>.j-node'),vis=[],i;
+    if(!desk()||DE.classList.contains('pmm-on')){for(i=0;i<nodes.length;i++)if(nodes[i].classList.contains('p47d-nx'))nodes[i].classList.remove('p47d-nx');return}
+    /* order = DOM order; a tier header between two stations breaks the run */
+    var kids=j.children,prev=null;
+    for(i=0;i<kids.length;i++){var k=kids[i];
+      if(k.classList.contains('j-node')){if(!k.getClientRects().length)continue;var top=Math.round(k.getBoundingClientRect().top);
+        if(prev){var same=Math.abs(prev.top-top)<4;if(prev.el.classList.contains('p47d-nx')!==same)prev.el.classList.toggle('p47d-nx',same)}
+        prev={el:k,top:top}}
+      else if(k.getClientRects().length&&!k.classList.contains('j-seg')){if(prev&&prev.el.classList.contains('p47d-nx'))prev.el.classList.remove('p47d-nx');prev=null}}
+    if(prev&&prev.el.classList.contains('p47d-nx'))prev.el.classList.remove('p47d-nx');
+    X.n.nx++}catch(e){oops(e)}}
+function nxSoon(){if(!nxRaf)nxRaf=requestAnimationFrame(nxPass)}
+
+/* ---------- 160: the toast lifts above a fixed bottom control it would touch ---------- */
+function lift(t){
+  try{if(!desk()||!t||!t.isConnected)return;var r=t.getBoundingClientRect();if(!r.width)return;var H=W.innerHeight||800,need=24;
+    var c=D.body.children;for(var i=0;i<c.length;i++){var e=c[i];if(e===t||e.classList.contains('ach-toast'))continue;
+      var cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05)continue;
+      var q=e.getBoundingClientRect();if(!q.width||!q.height||q.height>H*0.4||q.bottom<H-140||q.top>=H)continue;
+      if(q.right<=r.left-8||q.left>=r.right+8)continue;need=Math.max(need,Math.round(H-q.top+12))}
+    var v=need+'px';if(t.style.getPropertyValue('--p47d-tb')!==v){t.style.setProperty('--p47d-tb',v);X.n.lift++}}catch(e){oops(e)}}
+
+/* ---------- 164: profile tower badges clear the progress gauge ---------- */
+var bdMap=null,bdMo=null,bdT=0,bdLast=0;
+function bdPass(){bdT=0;bdLast=Date.now();
+  try{var map=bdMap;if(!map||!map.isConnected)return;var bds=map.querySelectorAll('.pjt-ov>.pjt-bd'),i;
+    var rail=desk()?map.querySelector('.pjt-rail'):null,rr=shown(rail);
+    if(rr){var ge=shown(rail.querySelector('.p45-ge'));if(ge)rr={left:Math.min(rr.left,ge.left),right:Math.max(rr.right,ge.right),top:Math.min(rr.top,ge.top),bottom:rr.bottom}}
+    var mr=map.getBoundingClientRect(),left=rr?(rr.left+rr.right)/2<mr.left+mr.width/2:true;
+    for(i=0;i<bds.length;i++){var b=bds[i],cur=b._p47dDx||0,want=0;
+      if(rr&&b.style.visibility!=='hidden'&&!b.classList.contains('fx45b-out')){var r=b.getBoundingClientRect();
+        if(r.width){var L=r.left-cur,R=r.right-cur;
+          if(r.bottom>rr.top-2&&r.top<rr.bottom+2&&R>rr.left-4&&L<rr.right+4)want=left?Math.round(rr.right+5-L):Math.round(rr.left-5-R)}}
+      if(want!==cur){b._p47dDx=want;if(want)b.style.setProperty('margin-left',want+'px');else b.style.removeProperty('margin-left');X.n.bd++}}
+    if(bdMo)bdMo.takeRecords()}catch(e){oops(e)}}
+function bdSoon(){if(bdT)return;var w=Math.max(0,150-(Date.now()-bdLast));bdT=setTimeout(function(){requestAnimationFrame(bdPass)},w)}
+function bdWatch(){
+  try{var map=D.getElementById('pjtMap');
+    if(map!==bdMap){if(bdMo){bdMo.disconnect();bdMo=null}bdMap=map;
+      if(map&&W.MutationObserver){bdMo=new MutationObserver(function(){bdSoon();setTimeout(bdSoon,320)});bdMo.observe(map,{attributes:true,subtree:true,attributeFilter:['style','class']})}
+      if(map)bdSoon()}}catch(e){oops(e)}}
+
+/* ---------- 163: which stage tab is up ---------- */
+function tab(){try{var t='';if(typeof G!=='undefined'&&G&&G.v==='s')t=G.tab||'';
+  var c={l:'p47d-tl',c:'p47d-tc',q:'p47d-tq'};for(var k in c){var want=t===k;if(DE.classList.contains(c[k])!==want)DE.classList.toggle(c[k],want)}X.n.tab++}catch(e){oops(e)}}
+
+/* ---------- wiring: one body observer (direct children only), a #tc / #sg observer, resize ---------- */
+function boot(){
+  try{
+    if(W.MutationObserver){
+      new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&n.classList&&n.classList.contains('ach-toast')){(function(t){requestAnimationFrame(function(){lift(t);setTimeout(function(){lift(t)},360)})})(n)}}}}).observe(D.body,{childList:true});
+      boot2()}
+    addEventListener('resize',function(){jWatch();bdSoon()},{passive:true});
+    D.addEventListener('click',function(){setTimeout(nxSoon,80);setTimeout(nxSoon,400)},true);
+    setInterval(function(){if(desk())bdWatch();if(desk())tab()},1000);
+    tab();nxSoon()}catch(e){oops(e)}}
+/* #sg: its own children (rg() rebuilds the journey) + the current journey's children; re-attached when the journey is replaced */
+var jMo=null,jEl=null;
+function jWatch(){try{var j=D.querySelector('#sg .journey');if(j!==jEl){if(jMo){jMo.disconnect();jMo=null}jEl=j;if(j&&W.MutationObserver){jMo=new MutationObserver(nxSoon);jMo.observe(j,{childList:true})}}}catch(e){oops(e)}nxSoon()}
+var b2=0;function boot2(){try{var a=D.getElementById('tc'),b=D.getElementById('sg');if(a&&!a._p47d){a._p47d=1;new MutationObserver(function(){tab()}).observe(a,{childList:true})}if(b&&!b._p47d){b._p47d=1;new MutationObserver(jWatch).observe(b,{childList:true});jWatch()}if((!a||!b)&&b2++<8)setTimeout(boot2,1500)}catch(e){oops(e)}}
+X.nx=nxSoon;X.bd=bdSoon;X.lift=lift;X.tab=tab;
+if(D.body)boot();else D.addEventListener('DOMContentLoaded',boot);
+})();
+</script>
+<!-- /POL47D -->
 <!-- B47R148 -->
 <script id="b47r148Js">
 /* B47R148 (_w19/b47/r148, row 148): VID43 Hebrew captions use the ivrit-ai re-transcription <unit>.c2.vtt (new media name, the live .vtt stays). Kill ?b47r148=0 */
