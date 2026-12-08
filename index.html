@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.10m'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.11s'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -74230,5 +74230,93 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',soon);else soo
 })();
 </script>
 <!-- /MAPCON -->
+<!-- SYL48 -->
+<style id="syl48Css">
+/* SYL48: the "content reviewed" date is internal only (the render path returns '', this is the belt) */
+html.syl48 .tp-revl,html.syl48 #tpOv .tp-nw{display:none!important}
+</style>
+<script id="syl48Js">
+/* ===== SYL48 (_w19/syl48, owner 08/12): the "What you'll learn" overlay (#tpOv, TRUST PACK tpJs) =====
+   1) No "content reviewed" date is ever rendered to a learner (syllabus group meta, syllabus rows, the stage learn header).
+      The data stays internal: _TP_REV and window.PMTrust.rev are untouched; only the render path returns ''.
+   2) Every stage link of the overlay (syllabus row, level check "start", toolbox "taught in") opens the stage through the
+      map's own open path: window.__pmOpenStage(id, src) (TAPSHEET43 openStage -> S43R's ss wrapper -> the reel for its
+      stages, the classic screen for the rest), tagged src 'syl'. A toolbox topic link on a reel stage opens the reel on
+      that topic's first card; on a classic stage it keeps _jumpToTopic.
+   3) Back from that stage (browser Back, the header back, the stage's own back button, the reel's close) returns into the
+      overlay where the learner left it: same tab, same open groups, same scroll, focus on the row of that stage.
+   Pure insertion before </body>; wraps nothing, replaces _tpRev / _tpRevTx / _tpGoStage (global function bindings, read by
+   name at call time). Kill: ?syl48=0 | window._SYL48=0 before load | payload flag below (apply --kill). Debug: window._syl48. */
+(function(){
+  var Y=window._syl48={v:'s1',on:/*SYL48ON*/1/*/SYL48ON*/,n:{go:0,back:0,err:0},ret:null};
+  try{if(/[?&]syl48=0(?:&|#|$)/.test(String(location.search||'')))Y.on=0;if(window._SYL48===0||window._SYL48===false)Y.on=0}catch(e){}
+  if(!Y.on)return;
+  var W=window,D=document;
+  if(typeof W._tpGoStage!=='function'||typeof W._tpRev!=='function'){Y.on=0;return}
+  D.documentElement.classList.add('syl48');
+  var GO0=W._tpGoStage;Y.go0=GO0;
+
+  /* ---------- 1) the review date: internal only ---------- */
+  W._tpRev=function(){return ''};
+  W._tpRevTx=function(){return ''};
+  function sweep(){try{[].forEach.call(D.querySelectorAll('.tp-revl'),function(x){x.remove()})}catch(e){}}
+
+  /* ---------- 2) one open path with the map ---------- */
+  function inn(){try{return typeof _tpIn==='function'&&_tpIn()}catch(e){return false}}
+  function snap(sid){
+    var ov=D.getElementById('tpOv'),b=ov&&ov.querySelector('.tp-body'),g=[];
+    try{[].forEach.call(ov.querySelectorAll('.tp-grp'),function(d){if(d.open)g.push(d.getAttribute('data-g'))})}catch(e){}
+    var r='syl';try{r=_tpS.r||'syl'}catch(e){}
+    return {sid:+sid,r:r,y:b?b.scrollTop:0,g:g,t:Date.now()}}
+  function onStage(sid){try{return G.v==='s'&&+G.st===+sid}catch(e){return false}}
+  function reelOpen(sid){try{var d=W._s43rDbg&&W._s43rDbg();return !!(d&&d.open&&+d.sid===+sid)}catch(e){return false}}
+  function topic(sid,ti){
+    if(reelOpen(sid)){try{var T=W._s43rT,C=T.cards(+sid);for(var i=0;i<C.length;i++){if(C[i]&&+C[i].topic===+ti){T.open(+sid,'syl',i);return}}}catch(e){Y.n.err++}return}
+    try{if(typeof _jumpToTopic==='function')_jumpToTopic(ti)}catch(e){Y.n.err++}}
+  W._tpGoStage=function(sid,ti){
+    if(!inn()){try{_tpSignup()}catch(e){}return}
+    var R=null;try{R=snap(sid)}catch(e){}
+    try{_tpClose(true)}catch(e){}
+    Y.n.go++;
+    try{var f=(typeof W.__pmOpenStage==='function')?W.__pmOpenStage:ss;f(+sid,'syl')}catch(e){Y.n.err++}
+    if(!onStage(sid)){Y.ret=null;return}
+    Y.ret=R;
+    if(ti>=0)topic(sid,ti)};
+
+  /* ---------- 3) Back from that stage = back into the overlay ---------- */
+  var backT=0;
+  function mark(e){try{var t=e.target;if(t&&t.closest&&t.closest('#s43r [data-r=back],#w10nvBack,.sv-back'))backT=Date.now()}catch(x){}}
+  D.addEventListener('click',mark,true);D.addEventListener('pointerup',mark,true);
+  function reopen(R){
+    try{
+      if(typeof _tpOpen!=='function'||(W._tpS&&_tpS.open))return;
+      var c=null;try{c=_w10nvCur()}catch(e){}if(c&&c.k==='s')return;
+      _tpOpen(R.r,'back');
+      var ov=D.getElementById('tpOv');if(!ov||ov.hidden)return;
+      if(R.r==='syl')[].forEach.call(ov.querySelectorAll('.tp-grp'),function(d){d.open=R.g.indexOf(d.getAttribute('data-g'))>=0});
+      var b=ov.querySelector('.tp-body');if(b)b.scrollTop=R.y;
+      var row=ov.querySelector('.tp-row[data-sid="'+R.sid+'"]');if(row&&R.r==='syl'){try{row.focus({preventScroll:true})}catch(e){}}
+      Y.n.back++;try{_tpEv('tp_back','sid='+R.sid+',r='+R.r)}catch(e){}
+    }catch(e){Y.n.err++}}
+  D.addEventListener('w10:navigate',function(e){
+    var R=Y.ret;if(!R)return;
+    var d=(e&&e.detail)||{},from=String(d.from||''),to=String(d.to||''),k='stage:'+R.sid+':';
+    if(to.indexOf(k)===0)return;/* the stage itself (open, tab change) */
+    Y.ret=null;
+    if(from.indexOf(k)!==0)return;
+    if(d.dir==='back'||(d.dir==='root'&&Date.now()-backT<2500))setTimeout(function(){reopen(R)},80)});
+
+  /* ---------- monitoring label for the new action (standing directive: every button monitored) ---------- */
+  function reg(){
+    var A={tp_back:['\u05d7\u05d6\u05e8\u05d4 \u05de\u05d4\u05e9\u05dc\u05d1 \u05dc\u05e1\u05d9\u05dc\u05d1\u05d5\u05e1','back from the stage to the syllabus']};
+    try{if(typeof FEAT_ACT_NAMES==='object'&&FEAT_ACT_NAMES)Object.keys(A).forEach(function(k){if(!FEAT_ACT_NAMES[k])FEAT_ACT_NAMES[k]=A[k][0]})}catch(e){}
+    try{[(typeof UI_EN==='object'?UI_EN:null),(typeof _W10AD_EN==='object'?_W10AD_EN:null)].forEach(function(o){if(o)Object.keys(A).forEach(function(k){if(o[A[k][0]]==null)o[A[k][0]]=A[k][1]})})}catch(e){}
+    try{if(typeof _W13MU==='object'&&_W13MU&&_W13MU.A)Object.keys(A).forEach(function(k){if(!_W13MU.A[k])_W13MU.A[k]=[A[k][0],A[k][1]]})}catch(e){}
+    try{if(W._TP_ACTS&&W._TP_ACTS.indexOf('tp_back')<0)W._TP_ACTS.push('tp_back')}catch(e){}}
+  function boot(){reg();sweep();setTimeout(sweep,400)}
+  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0)});else setTimeout(boot,0);
+})();
+</script>
+<!-- /SYL48 -->
 </body>
 </html>
