@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.2'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.8p'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -73720,5 +73720,305 @@ if(D.body)boot();else D.addEventListener('DOMContentLoaded',boot);
 })();
 </script>
 <!-- /NVB48 -->
+<!-- PROF48 -->
+<style id="prof48Css">
+/* PROF48 (row 190): layout only, every rule under html.prof48. Components are the profile's own (.pfb-kitg/.pfb-tile, .pfb-grw/.pfb-gr,
+   .pfb-bar, .pmi, .ck-rg, .s46-av, .s46-chip, .pv-card) and the map's own (#pfbHero map, .pjt-lbl.pjt-grp plate). */
+/* main: the map hero (unchanged) + 6 tiles + the recommendation row + the version line. Everything else leaves the profile. */
+html.prof48 #pfb.p48-main>:not(#pfbHero):not(#p48Grid):not(#p48Rec):not(.p48-p):not(.p48-t){display:none!important}
+html.prof48 #pfb.p48-in>:not(#pfbHero):not(#p48Top):not(.p48-p):not(.p48-t){display:none!important}
+html.prof48 #pfb .p48-p>:not(.p48-p):not(.p48-t){display:none!important}
+html.prof48 #pfb .p48-p{margin-top:0!important}
+html.prof48 #pfb .p48-x{display:none!important}
+html.prof48 #pfb #p48Rec[hidden]{display:none!important}
+/* the portal grid: 2 columns phone, 3 desktop, every tile the profile's career-kit tile */
+html.prof48 #pfb .p48-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+html.prof48 #pfb.pfb-d .p48-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+html.prof48 #pfb .p48-pt{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:8px;min-height:148px;padding:12px 12px 14px;color:var(--t1);font:inherit;cursor:pointer;width:100%;box-sizing:border-box}
+html.prof48 #pfb.pfb-d .p48-pt{min-height:176px;padding:18px;flex-direction:row;align-items:center;gap:16px}
+html.prof48 #pfb .p48-pt>.pfb-chev{position:absolute;top:12px;inset-inline-end:12px;opacity:.6}
+html.prof48 #pfb .p48-pt:focus-visible,html.prof48 #pfb .p48-rg:focus-visible,html.prof48 #pfb .p48-back:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+html.prof48 #pfb .p48-art{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--p) 14%,transparent);overflow:hidden;flex:none}
+html.prof48 #pfb.pfb-d .p48-art{width:96px;height:96px;border-radius:22px}
+html.prof48 #pfb .p48-tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+html.prof48 #pfb .p48-tt b{font-size:16px;line-height:1.25;font-weight:800}
+html.prof48 #pfb.pfb-d .p48-tt b{font-size:19px}
+html.prof48 #pfb .p48-tt small{font-size:13px;line-height:1.4;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.prof48 #pfb.pfb-d .p48-tt small{font-size:14.5px}
+html.prof48 #pfb .p48-cth{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.46);transform-origin:center;pointer-events:none}
+html.prof48 #pfb.pfb-d .p48-cth{transform:translate(-50%,-50%) scale(.74)}
+html.prof48 #pfb .p48-skb{display:flex;flex-direction:column;gap:7px;width:52px}
+html.prof48 #pfb.pfb-d .p48-skb{width:76px;gap:10px}
+html.prof48 #pfb .p48-skr{display:flex;align-items:center;gap:5px}
+html.prof48 #pfb .p48-skr .pmi{flex:none;width:14px!important;height:14px!important;background-size:contain}
+html.prof48 #pfb.pfb-d .p48-skr .pmi{width:20px!important;height:20px!important}
+html.prof48 #pfb .p48-skb .pfb-bar{flex:1 1 auto!important;height:7px!important;min-width:0;margin:0!important;background:color-mix(in srgb,var(--t2) 22%,transparent)}
+html.prof48 #pfb.pfb-d .p48-skb .pfb-bar{height:9px!important}
+html.prof48 #pfb .p48-art .ck-rg{transform:scale(1.05)}
+html.prof48 #pfb.pfb-d .p48-art .ck-rg{transform:scale(1.5)}
+html.prof48 #pfb .p48-nv .s46-av{position:relative;width:60px;height:60px;display:grid;place-items:center}
+html.prof48 #pfb.pfb-d .p48-nv .s46-av{width:90px;height:90px}
+html.prof48 #pfb .p48-nv .s46-avn{width:52px;height:52px;display:grid;place-items:center;overflow:hidden;border-radius:50%}
+html.prof48 #pfb.pfb-d .p48-nv .s46-avn{width:78px;height:78px}
+html.prof48 #pfb .p48-nv .s46-fr{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+html.prof48 #pfb .p48-nv img{max-width:100%;max-height:100%}
+html.prof48 #pfb .p48-own{display:flex;align-items:center;justify-content:center}
+html.prof48 #pfb .p48-own img{width:34px;height:34px;object-fit:contain;margin-inline-start:-8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+html.prof48 #pfb .p48-own img:first-child{margin-inline-start:0}
+html.prof48 #pfb.pfb-d .p48-own img{width:50px;height:50px}
+html.prof48 #pfb .p48-gear svg{width:30px;height:30px;color:var(--p2,#b9adff)}
+html.prof48 #pfb.pfb-d .p48-gear svg{width:44px;height:44px}
+html.prof48 body.light #pfb .p48-gear svg{color:var(--p)}
+/* the recommendation row: the profile's own slim row, full width, under the tiles */
+html.prof48 #pfb .p48-rec{margin-top:12px}
+html.prof48 #pfb .p48-rg{cursor:pointer;font:inherit;text-align:start;background:none}
+html.prof48 #pfb .p48-ri{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p2,var(--p))}
+html.prof48 body.light #pfb .p48-ri{color:var(--p)}
+html.prof48 #pfb .p48-rg>span:nth-child(2){flex:1;min-width:0}
+html.prof48 #pfb .p48-rg .pfb-chev{margin-inline-start:auto}
+html.prof48 #pfb.p48-main #pfbVer{margin-top:18px}
+/* inner screens: the same map cropped to a strip (pointer-free), a map label plate as the title, Back under it */
+html.prof48 #pfb.p48-in #pfbHero.p48-strip{height:128px!important;min-height:0!important;clip-path:inset(0 -60px 0 -60px);position:relative}
+html.prof48 #pfb.pfb-d.p48-in #pfbHero.p48-strip{height:150px!important;clip-path:inset(0 round 20px)}
+html.prof48 #pfb.p48-in #pfbHero.p48-strip>:not(:first-child):not(.p48-plate){display:none!important}
+html.prof48 #pfb.p48-in #pfbHero.p48-strip>:first-child{transform:translate(var(--p48-x,0px),var(--p48-off,0px)) scale(var(--p48-s,1));transform-origin:var(--p48-ox,50%) var(--p48-oy,0px);pointer-events:none}
+html.prof48 #pfb.p48-in #pfbHero.p48-strip .pjt-idn,html.prof48 #pfb.p48-in #pfbHero.p48-strip .pjt-gear,html.prof48 #pfb.p48-in #pfbHero.p48-strip .pjt-hud,html.prof48 #pfb.p48-in #pfbHero.p48-strip .pjt-rail{display:none!important}
+html.prof48 #pfb.p48-in #pfbHero .p48-plate{position:absolute;z-index:6;left:50%;bottom:12px;transform:translateX(-50%);font-size:19px;font-weight:800;color:#fff;padding:8px 18px;white-space:nowrap;--lc:rgba(255,255,255,.35);pointer-events:none}
+html.prof48 #pfb .p48-top{display:flex;align-items:center;gap:10px;margin:12px 0}
+html.prof48 #pfb .p48-back{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--cardh);color:var(--t1);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+html.prof48 #pfb .p48-sub{margin:0;flex:1;min-width:0;line-height:1.4;font-size:14px;color:var(--t2)}
+/* purchases: one grid of the owned items (the s46 chip) */
+html.prof48 #pfb .p48-buy .p48-bg{display:flex;flex-wrap:wrap;gap:8px}
+
+html.prof48 #pfb .p48-buy .p48-bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+html.prof48 #pfb .p48-buy .p48-bi img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+html.prof48 #pfb .p48-buy .p48-bi{padding:14px 10px 12px;text-align:center}
+html.prof48 #pfb .p48-buy .p48-bk{font-size:12px;font-weight:700;color:var(--t2)}
+html.prof48 #pfb .p48-buy .p48-bi>span{font-size:14.5px;font-weight:800;color:var(--p,#9d8cff);line-height:1.3}
+html.prof48 #pfb .p48-buy .p48-bs{font-style:normal;font-size:11.5px;font-weight:700;color:var(--t2);background:var(--cardh);border-radius:99px;padding:4px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html.prof48 #pfb .p48-buy .p48-bi.on .p48-bs{color:#fff;background:var(--p,#6f5cf3)}
+html.prof48 #pfb .p48-buy .p48-bg>.s46-none{grid-column:1/-1}
+/* My collections: 6 tabs, 3 a row; the 3 new panels */
+html.prof48 #w8gmOv .w8gm-tabs.p48-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px;column-gap:6px}
+html.prof48 #w8gmOv .w8gm-tabs.p48-tabs .w8gm-tb{min-width:0}
+html.prof48 #w8gmOv .w8gm-tabs.p48-tabs .w8gm-tb span:not(.w8gm-bd){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.prof48 #w8gmOv .p48-cp{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:18px 8px}
+html.prof48 #w8gmOv .p48-cp p{margin:0;line-height:1.5;color:var(--t1)}
+html.prof48 #w8gmOv .p48-cb{min-height:44px;padding:0 18px;border-radius:12px}
+html.prof48 #w8gmOv .p48-si{width:64px;height:64px;object-fit:contain}
+html.prof48 #w8gmOv .p48-dl{margin:0;padding:0;border:0;background:none}
+html.prof48 #pfb .p48-own0 img{width:40px;height:40px}
+html.prof48 #pfb.pfb-d .p48-own0 img{width:56px;height:56px}
+/* desktop inner strip: the same map (its own width) centred in a full-width strip of the map's night sky */
+html.prof48 #pfb.pfb-d.p48-in #pfbHero.p48-strip{display:block!important;background:radial-gradient(120% 140% at 50% 50%,#2a1f5c 0%,#120d30 55%,#0b0920 100%)}
+html.prof48 #pfb.pfb-d.p48-in #pfbHero.p48-strip>:first-child{width:100%!important;max-width:none!important;background:none!important}
+/* purchases grid items: the profile tile look, small */
+html.prof48 #pfb .p48-buy .p48-bi{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;min-height:44px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--t1);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+html.prof48 #pfb .p48-buy .p48-bi.on{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+html.prof48 #pfb .p48-buy .p48-bl{margin-top:12px}
+html.prof48 #pfb.pfb-d .p48-buy .p48-bg{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:12px}
+
+html.prof48 #pfb.pfb-d.p48-in .p48-p{display:block!important;grid-template-columns:none!important}
+html.prof48 #pfb.pfb-d.p48-in .p48-t{width:auto!important;max-width:none!important;margin-inline:0!important}
+</style>
+<script id="prof48Js">
+/* ===== PROF48 (_w19/prof48b, owner row 190, option A approved 08/12 + "with the recommendation back in the profile") =====
+   The profile (#pfb, PFB) becomes a portal: the profile map hero stays EXACTLY as it is (same component, height, look); under it
+   6 tiles (certificates, skills summary, toolbox, my look, purchases, settings) in the profile's own career-kit tile (.pfb-kitg >
+   .pfb-tile) and one slim full-width course-recommendation row (the profile's own row .pfb-grw > .pfb-gr). Each tile opens its own
+   inner screen: the SAME map cropped to a strip with a map label plate (.pjt-lbl.pjt-grp) as the title, Back under it, then the app's
+   own card for that tile (moved nothing: the other cards are only hidden by class). Settings opens the app's own settings sheet.
+   Continue, games, secrets, postcards and the Navi album leave the profile; the collections live in ONE place: the rewards overlay
+   (#w8gmOv) becomes "My collections" with 6 tabs (postcards, stickers, secrets, books, trophies, daily chest).
+   Also: the desktop rail "Library" count = the map model count (same as the phone map).
+   Pure insertion before </body>; wraps _w8gmRender (chained, original runs first). Kill: ?prof48=0 | window._PROF48=0 before load |
+   localStorage pm_prof48_off=1 | payload flag below (apply --kill). Debug: window._prof48. */
+(function(){
+  var W=window,D=document,DE=D.documentElement;
+  var P=W._prof48={v:'b1',on:/*PROF48ON*/1/*/PROF48ON*/,k:'',n:{tile:0,back:0,rec:0,coll:0,lib:0,err:0}};
+  try{if(/[?&]prof48=0(?:&|#|$)/.test(String(location.search||'')))P.on=0;if(W._PROF48===0||W._PROF48===false)P.on=0;if(localStorage.getItem('pm_prof48_off')==='1')P.on=0}catch(e){}
+  if(!P.on)return;
+  DE.classList.add('prof48');
+  function en(){try{if(typeof _pfbEn==='function')return !!_pfbEn();return !!_enLang()}catch(e){return false}}
+  function L(h,e){return en()?e:h}
+  function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function tx(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():''}
+  function oh(e){return e?e.outerHTML:''}
+  function err(x){P.n.err++;P.last=String(x&&x.message||x).slice(0,160)}
+  function model(){try{return typeof _pmmModel==='function'?_pmmModel():null}catch(e){return null}}
+  function trk(a,l){try{if(typeof trackEvent==='function')trackEvent('profile48',a,l||'')}catch(e){}}
+  function pv(){return D.getElementById('pv')}
+  function root(){return D.getElementById('pfb')}
+  var CHEV='<span class="pfb-chev" aria-hidden="true">\u203a</span>';
+  /* ---------------- tiles ---------------- */
+  var K6=['cert','skills','kit','look','buy','set'];
+  var NAME={cert:['\u05d4\u05ea\u05e2\u05d5\u05d3\u05d5\u05ea \u05e9\u05dc\u05d9','My certificates'],skills:['\u05e1\u05d9\u05db\u05d5\u05dd \u05d4\u05de\u05d9\u05d5\u05de\u05e0\u05d5\u05d9\u05d5\u05ea','Skills summary'],kit:['\u05d0\u05e8\u05d2\u05d6 \u05d4\u05db\u05dc\u05d9\u05dd','My toolbox'],look:['\u05d4\u05e0\u05e8\u05d0\u05d5\u05ea \u05e9\u05dc\u05d9','My look'],buy:['\u05de\u05d4 \u05e9\u05e8\u05db\u05e9\u05ea\u05d9','My purchases'],set:['\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea','Settings'],rec:['\u05d4\u05d4\u05de\u05dc\u05e6\u05d4 \u05e9\u05dc\u05db\u05dd \u05e2\u05dc \u05d4\u05e7\u05d5\u05e8\u05e1','Your course recommendation']};
+  function nm(k){var a=NAME[k];return L(a[0],a[1])}
+  function owned(r){var c=r.querySelector('#s46Prof')||D.getElementById('s46Prof');if(!c)return [];var o=[],seen={};
+    [].forEach.call(c.querySelectorAll('.s46-chip[data-v]'),function(b){var v=b.getAttribute('data-v');if(!v||seen[v])return;seen[v]=1;var im=b.querySelector('img');o.push({v:v,s:b.getAttribute('data-s')||'',img:im?im.getAttribute('src'):'',name:tx(b.querySelector('span'))||b.getAttribute('title')||'',on:b.classList.contains('on')})});
+    [].forEach.call(c.querySelectorAll('.s46-chip.s46-soon'),function(b){var im=b.querySelector('img'),t=b.getAttribute('title')||'';if(seen['~'+t])return;seen['~'+t]=1;o.push({v:'',soon:1,img:im?im.getAttribute('src'):'',name:t})});
+    return o}
+  function art(k,r){
+    try{
+      if(k==='cert'){var th=r.querySelector('.pfb-cert .pfb-th');return th?'<span class="p48-cth">'+oh(th)+'</span>':''}
+      if(k==='skills'){return '<span class="p48-skb">'+[].slice.call(r.querySelectorAll('.pfb-skc .pfb-sk'),0,3).map(function(s){var ic=s.querySelector('.si .pmi')||s.querySelector('.pmi'),b=s.querySelector('.pfb-bar');return '<span class="p48-skr">'+oh(ic)+oh(b)+'</span>'}).join('')+'</span>'}
+      if(k==='kit'){var rg=r.querySelector('.pfb-kit .ck-bt-iv .ck-rg')||r.querySelector('.pfb-kit .ck-rg');return rg?oh(rg):''}
+      if(k==='look'){var av=(r.querySelector('#s46Prof .s46-av')||D.querySelector('#s46Prof .s46-av'));return av?'<span class="p48-nv">'+oh(av)+'</span>':''}
+      if(k==='buy'){var ow=owned(r).filter(function(o){return o.img}).slice(0,3),ei=D.querySelector('#s46Entry .s46-ei');if(!ow.length&&ei)ow=[{img:ei.getAttribute('src')}];return '<span class="p48-own'+(owned(r).length?'':' p48-own0')+'">'+ow.map(function(o){return '<img src="'+E(o.img)+'" alt="" decoding="async">'}).join('')+'</span>'}
+      if(k==='set'){var g=r.querySelector('#pfbHero .pjt-gear svg')||r.querySelector('.pjt-gear svg');return '<span class="p48-gear">'+(g?oh(g):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>')+'</span>'}
+    }catch(e){err(e)}return ''}
+  function sub(k,r){
+    try{
+      if(k==='cert'){var M=model(),f=M?(M.coreD+'/'+M.coreN):((tx(r.querySelector('.pfb-cert')).match(/\d+\/\d+/)||[''])[0]);return L('\u05ea\u05e2\u05d5\u05d3\u05ea \u05de\u05e1\u05dc\u05d5\u05dc: ','Track certificate: ')+'<bdi>'+E(f)+'</bdi>'+L(' \u05e9\u05dc\u05d1\u05d9 \u05dc\u05d9\u05d1\u05d4',' core stages')}
+      if(k==='skills'){var s=tx(r.querySelector('.pfb-skc .pfb-sksum')).replace(/\u00b7.*$/,'').trim();return E(s||L('\u05d4\u05ea\u05d7\u05d5\u05de\u05d9\u05dd \u05e9\u05dc\u05db\u05dd \u05d5\u05de\u05d4 \u05d9\u05d5\u05d3\u05e2\u05d9\u05dd \u05dc\u05e2\u05e9\u05d5\u05ea','Your skill areas and what you can do'))}
+      if(k==='kit'){var kit=r.querySelector('.pfb-kit'),n=kit?kit.querySelectorAll('.ck-bt,.pfb-tile').length:0;return (n?'<bdi>'+n+'</bdi>'+L(' \u05db\u05dc\u05d9\u05dd: ',' tools: '):'')+L('\u05e8\u05d0\u05d9\u05d5\u05df, \u05e1\u05d9\u05e4\u05d5\u05e8\u05d9\u05dd, \u05ea\u05d9\u05e7, \u05d9\u05d5\u05de\u05df, \u05d1\u05d7\u05d9\u05e0\u05d4, \u05d2\u05de\u05e8','interview, stories, casebook, journal, exam, capstone')}
+      if(k==='look')return L('\u05e0\u05d0\u05d1\u05d9, \u05d4\u05de\u05d3, \u05d4\u05e8\u05db\u05d1 \u05d5\u05d4\u05e9\u05d5\u05d1\u05dc \u05e9\u05dc\u05db\u05dd','Navi, your gauge, vehicle and trail');
+      if(k==='buy'){var o=owned(r).length;return o?('<bdi>'+o+'</bdi>'+L(' \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd \u05e9\u05dc\u05db\u05dd',' items of yours')):L('\u05e2\u05d5\u05d3 \u05d0\u05d9\u05df \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd','No items yet')}
+      if(k==='set')return L('\u05e9\u05e4\u05d4, \u05d4\u05e7\u05e8\u05d0\u05d4, \u05ea\u05e6\u05d5\u05d2\u05d4, \u05e6\u05dc\u05d9\u05dc\u05d9\u05dd \u05d5\u05d7\u05e9\u05d1\u05d5\u05df','Language, narration, display, sounds, account');
+    }catch(e){err(e)}return ''}
+  function has(k,r){if(k==='cert')return !!r.querySelector('.pfb-cert');if(k==='skills')return !!r.querySelector('.pfb-skc');if(k==='kit')return !!r.querySelector('.pfb-kit');
+    if(k==='look'||k==='buy')return !!(r.querySelector('#s46Prof')||D.getElementById('s46Prof'));return true}
+  function gridHtml(r){return K6.filter(function(k){return has(k,r)}).map(function(k){
+    return '<button type="button" class="pfb-tile p48-pt" data-p48="'+k+'"'+(k==='set'?' aria-haspopup="dialog"':'')+'><span class="p48-art" aria-hidden="true">'+art(k,r)+'</span><span class="p48-tt"><b>'+E(nm(k))+'</b><small>'+sub(k,r)+'</small></span>'+CHEV+'</button>'}).join('')}
+  /* ---------------- the recommendation row (the profile's own slim row) ---------------- */
+  var REC_IC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M13 8.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>';
+  function recCard(){var p=pv();return p?p.querySelector('.nx04-pc'):null}
+  function recLive(c){return !!(c&&c.querySelector('.nx04-pq'))}
+  function recHtml(){var c=recCard();if(!c)return '';var live=recLive(c);
+    return '<button type="button" class="pfb-gr p48-rg" data-p48="rec"><span class="p48-ri">'+REC_IC+'</span><span>'+(live?('<b>'+E(nm('rec'))+'</b>'+L(': \u05e0\u05e9\u05de\u05e8\u05d4. \u05dc\u05e6\u05e4\u05d9\u05d9\u05d4 \u05d5\u05dc\u05e0\u05d9\u05d4\u05d5\u05dc',': saved. View and manage')):('<b>'+E(L('\u05d4\u05de\u05dc\u05e6\u05d4 \u05e2\u05dc \u05d4\u05e7\u05d5\u05e8\u05e1','Recommend the course'))+'</b>'+L(': \u05de\u05d4 \u05d4\u05e9\u05ea\u05e0\u05d4 \u05d0\u05e6\u05dc\u05db\u05dd? \u05dc\u05d0 \u05d7\u05d5\u05d1\u05d4',': what changed for you? Optional')))+'</span>'+CHEV+'</button>'}
+  /* ---------------- purchases: the s46 "My look" owned items, one grid ---------------- */
+  var SLN={gauge:['\u05d4\u05de\u05d3 \u05d1\u05de\u05e4\u05d4','Map gauge'],veh:['\u05db\u05dc\u05d9 \u05e8\u05db\u05d1','Vehicle'],trail:['\u05e9\u05d5\u05d1\u05dc','Trail'],frame:['\u05de\u05e1\u05d2\u05e8\u05ea','Frame'],celeb:['\u05d7\u05d2\u05d9\u05d2\u05ea \u05e1\u05d9\u05d5\u05dd \u05e9\u05dc\u05d1','Stage celebration']};
+  function buyHtml(r){var o=owned(r),link=(r.querySelector('#s46Prof .s46-link')||D.querySelector('#s46Prof .s46-link'));
+    var h='<div class="p48-bg">';
+    if(o.length)h+=o.map(function(x){return x.soon?'<span class="s46-chip s46-soon p48-bi">'+(x.img?'<img src="'+E(x.img)+'" alt="">':'')+'<span>'+E(x.name)+'</span></span>'
+      :'<button type="button" class="s46-chip p48-bi'+(x.on?' on':'')+'" data-p48b="'+E(x.v)+'" data-p48s="'+E(x.s)+'" aria-pressed="'+(x.on?'true':'false')+'">'+(x.img?'<img src="'+E(x.img)+'" alt="">':'')+(SLN[x.s]?'<small class="p48-bk">'+E(L(SLN[x.s][0],SLN[x.s][1]))+'</small>':'')+'<span>'+E(x.name)+'</span><em class="p48-bs">'+E(x.on?L('\u05d1\u05e9\u05d9\u05de\u05d5\u05e9','In use'):L('\u05dc\u05d0 \u05d1\u05e9\u05d9\u05de\u05d5\u05e9','Not in use'))+'</em></button>'}).join('');
+    else h+='<p class="s46-none">'+E(L('\u05e2\u05d5\u05d3 \u05d0\u05d9\u05df \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd. \u05d6\u05d5\u05db\u05d9\u05dd \u05d1\u05d4\u05dd \u05d1\u05de\u05e9\u05d9\u05de\u05d5\u05ea \u05d5\u05d1\u05d4\u05d9\u05e9\u05d2\u05d9\u05dd.','No items yet. Win them with quests and achievements.'))+'</p>';
+    h+='</div>'+(link?'<button type="button" class="pfb-lnk p48-bl" data-p48l="1">'+E(tx(link))+' '+CHEV+'</button>':'');
+    return h}
+  /* ---------------- build / keep in place (the profile rebuilds #pfb on every render) ---------------- */
+  function ins(r,el,after){if(after&&after.parentNode===r){if(after.nextSibling!==el)r.insertBefore(el,after.nextSibling)}else if(el.parentNode!==r)r.insertBefore(el,r.firstChild)}
+  function mk(id,tag,cls){var e=D.getElementById(id);if(!e){e=D.createElement(tag);e.id=id;if(cls)e.className=cls}return e}
+  function setH(e,h){if(e.getAttribute('data-h')!==h){e.innerHTML=h;e.setAttribute('data-h',h)}}
+  var busy=0;
+  function ensure(){
+    var r=root(),p=pv();if(!r||!p||busy)return;busy=1;
+    try{
+      var hero=D.getElementById('pfbHero');
+      /* Continue leaves the profile (it stays on the map); the map itself is not touched */
+      if(hero)[].forEach.call(hero.querySelectorAll('.pfb-go'),function(g){var c=g.closest('.pjt-go')||g;if(c!==hero)c.classList.add('p48-x')});
+      var grid=mk('p48Grid','div','pfb-kitg p48-grid');setH(grid,gridHtml(r));ins(r,grid,hero);
+      var rec=mk('p48Rec','div','pfb-grw p48-rec'),rh=recHtml();setH(rec,rh);rec.hidden=!rh;ins(r,rec,grid);
+      var top=mk('p48Top','div','p48-top');ins(r,top,rec);
+      var buy=mk('p48Buy','section','pv-card p48-buy');setH(buy,buyHtml(r));if(buy.parentNode!==r)r.appendChild(buy);
+      r.setAttribute('dir',en()?'ltr':'rtl');
+      mode(r);
+    }catch(e){err(e)}
+    busy=0;
+  }
+  function mark(r,ts){
+    [].forEach.call(r.querySelectorAll('.p48-p,.p48-t'),function(e){e.classList.remove('p48-p','p48-t')});
+    ts.forEach(function(t){if(!t||!r.contains(t))return;t.classList.add('p48-t');var a=t.parentNode;while(a&&a!==r){a.classList.add('p48-p');a=a.parentNode}});
+  }
+  var TGT={cert:'.pfb-cert',skills:'.pfb-skc',kit:'.pfb-kit',look:'#s46Prof',buy:'#p48Buy',rec:'.nx04-pc'};
+  var SUB={cert:['\u05ea\u05e2\u05d5\u05d3\u05ea \u05d4\u05de\u05e1\u05dc\u05d5\u05dc \u05e0\u05d1\u05e0\u05d9\u05ea \u05e2\u05dd \u05db\u05dc \u05e9\u05dc\u05d1 \u05dc\u05d9\u05d1\u05d4.','Your track certificate grows with every core stage.'],skills:['',''],kit:['\u05d4\u05db\u05dc\u05d9\u05dd \u05dc\u05e7\u05e8\u05d9\u05d9\u05e8\u05d4. \u05e0\u05e9\u05de\u05e8 \u05e8\u05e7 \u05dc\u05db\u05dd.','Your career tools. Saved for you only.'],
+    look:['\u05de\u05d4 \u05e9\u05d1\u05d5\u05d7\u05e8\u05d9\u05dd \u05db\u05d0\u05df \u05de\u05d5\u05e4\u05d9\u05e2 \u05d1\u05db\u05dc \u05d4\u05de\u05e4\u05d5\u05ea.','What you pick here shows on every map.'],buy:['\u05db\u05dc \u05de\u05d4 \u05e9\u05d9\u05e9 \u05dc\u05db\u05dd. \u05dc\u05d7\u05d9\u05e6\u05d4 \u05e2\u05dc \u05e4\u05e8\u05d9\u05d8 \u05e9\u05de\u05d4 \u05d0\u05d5\u05ea\u05d5 \u05d1\u05e9\u05d9\u05de\u05d5\u05e9.','Everything you own. Tap an item to use it.'],rec:['\u05dc\u05d0 \u05d7\u05d5\u05d1\u05d4. \u05d0\u05e4\u05e9\u05e8 \u05dc\u05e9\u05e0\u05d5\u05ea \u05d0\u05d5 \u05dc\u05de\u05d7\u05d5\u05e7 \u05d1\u05db\u05dc \u05e8\u05d2\u05e2.','Optional. Change or delete it any time.']};
+  function mode(r){
+    var k=P.k,hero=D.getElementById('pfbHero');
+    if(k&&(!TGT[k]||!(r.querySelector(TGT[k])))){if(k!=='rec'||!recCard())k=P.k=''}
+    r.classList.toggle('p48-main',!k);r.classList.toggle('p48-in',!!k);DE.classList.toggle('p48-inner',!!k);
+    if(!k){mark(r,[D.getElementById('pfbVer')]);if(hero){hero.classList.remove('p48-strip');var pl=hero.querySelector('.p48-plate');if(pl)pl.remove();var m0=hero.querySelector('#p45Map')||hero.firstElementChild;if(m0&&m0.style)CV.forEach(function(v){m0.style.removeProperty(v)})}return}
+    var t=r.querySelector(TGT[k]);if(k==='rec'&&t&&!r.contains(t)){var top0=D.getElementById('p48Top');if(top0)top0.parentNode.insertBefore(t,top0.nextSibling)}
+    mark(r,[t]);
+    var top=D.getElementById('p48Top'),sb=SUB[k]?L(SUB[k][0],SUB[k][1]):'';if(k==='skills')sb=tx(r.querySelector('.pfb-skc .pfb-sksum'));
+    setH(top,'<button type="button" class="p48-back" data-p48="back">\u2039 '+E(L('\u05d4\u05e4\u05e8\u05d5\u05e4\u05d9\u05dc','Profile'))+'</button>'+(sb?'<p class="p48-sub">'+E(sb)+'</p>':''));
+    if(hero){hero.classList.add('p48-strip');var pl2=hero.querySelector('.p48-plate');if(!pl2){pl2=D.createElement('span');pl2.className='pjt-lbl pjt-grp p48-plate';hero.appendChild(pl2)}pl2.textContent=nm(k);crop(hero);setTimeout(function(){if(P.k)crop(hero)},450);setTimeout(function(){if(P.k)crop(hero)},1300)}
+  }
+  var CV=['--p48-off','--p48-x','--p48-s','--p48-ox','--p48-oy'];
+  function crop(hero){try{var m=hero.querySelector('#p45Map')||hero.firstElementChild;if(!m)return;var sh=hero.offsetHeight||128;CV.forEach(function(v){m.style.removeProperty(v)});
+      var mr=m.getBoundingClientRect(),here=m.querySelector('.pjt-stp.here')||m.querySelector('.pjt-pin')||m.querySelector('.pjt-trv');var cy=mr.height/2;
+      if(here){var b=here.getBoundingClientRect();cy=b.top-mr.top+b.height/2}
+      /* desktop: the map world is narrower than the strip, so the strip shows the same map zoomed in to the full width (like opt_A_1280) */
+      var wd=m.querySelector('.pjt-world'),dx=0,sc=1,ox=mr.width/2;if(wd){var wb=wd.getBoundingClientRect();if(wb.width>40&&wb.width<mr.width-40){ox=wb.left-mr.left+wb.width/2;dx=Math.round(mr.width/2-ox);sc=Math.min(2.2,mr.width/wb.width)}}
+      var y=sh*0.6-cy;y=Math.min(y,cy*(sc-1));y=Math.max(y,sh-cy-sc*(mr.height-cy));
+      m.style.setProperty('--p48-off',Math.round(y)+'px');m.style.setProperty('--p48-x',dx+'px');
+      if(sc>1){m.style.setProperty('--p48-s',String(Math.round(sc*1000)/1000));m.style.setProperty('--p48-ox',Math.round(ox)+'px');m.style.setProperty('--p48-oy',Math.round(cy)+'px')}}catch(e){err(e)}}
+  function open(k,from){
+    if(k==='set'){try{_pfbOpen('set')}catch(e){err(e)}trk('tile','set');return}
+    if(k==='rec'){var c=recCard();P.n.rec++;if(c&&!recLive(c)){var b=c.querySelector('[data-nx04p="open"]');if(b){trk('rec','write');b.click();return}}}
+    P.k=k;P.n.tile++;trk('tile',k);var r=root();if(r)mode(r);try{W.scrollTo(0,0)}catch(e){}
+    try{var bk=D.querySelector('#p48Top .p48-back');if(bk)bk.focus({preventScroll:true})}catch(e){}
+  }
+  function back(){var k=P.k;P.k='';P.n.back++;var r=root();if(r)mode(r);try{W.scrollTo(0,0)}catch(e){}
+    try{var t=D.querySelector('#p48Grid [data-p48="'+k+'"]')||D.querySelector('#p48Rec [data-p48]');if(t)t.focus({preventScroll:true})}catch(e){}}
+  P.open=open;P.back=back;
+  D.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(t.closest('#w6dkDock,#dskNav,#hd .hd-back'))P.k='';
+    var b=t.closest('#pfb [data-p48]');
+    if(b){e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-p48');if(k==='back')back();else open(k);return}
+    var bi=t.closest('#p48Buy [data-p48b]');
+    if(bi){var v=bi.getAttribute('data-p48b'),s=bi.getAttribute('data-p48s'),o=D.querySelector('#s46Prof .s46-chip[data-v="'+v+'"][data-s="'+s+'"]');if(o){o.click();setTimeout(ensure,60)}return}
+    if(t.closest('#p48Buy [data-p48l]')){var lk=D.querySelector('#s46Prof .s46-link');if(lk)lk.click();return}
+  },true);
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&P.k&&root()&&!D.querySelector('#pfbOv .pfb-sheet:not([hidden]),#nx04Ov,.nx04-ov'))back()});
+  /* ---------------- My collections: the rewards overlay gets 3 more tabs (postcards, stickers, secrets) ---------------- */
+  var CT=[['pc','av/icons-r1/mail-128.webp',['\u05d2\u05dc\u05d5\u05d9\u05d5\u05ea','Postcards']],['stk','',['\u05de\u05d3\u05d1\u05e7\u05d5\u05ea','Stickers']],['sec','',['\u05e1\u05d5\u05d3\u05d5\u05ea','Secrets']]];
+  function collPanel(k){var h='';
+    try{
+      if(k==='pc'){h='<div class="p48-cp"><p>'+E(L('\u05db\u05dc \u05e9\u05dc\u05d1 \u05e9\u05ea\u05e1\u05d9\u05d9\u05de\u05d5 \u05e9\u05d5\u05dc\u05d7 \u05dc\u05db\u05dd \u05d2\u05dc\u05d5\u05d9\u05d4 \u05de\u05d4\u05e2\u05d5\u05dc\u05dd \u05e9\u05dc \u05d4\u05de\u05e4\u05d4. \u05db\u05dc \u05d4\u05d2\u05dc\u05d5\u05d9\u05d5\u05ea \u05e9\u05dc\u05db\u05dd \u05d1\u05d0\u05dc\u05d1\u05d5\u05dd.','Every stage you finish sends you a postcard from your map world. All your postcards are in the album.'))+'</p><button type="button" class="bp p48-cb" data-p48g="pc">'+E(L('\u05dc\u05d0\u05dc\u05d1\u05d5\u05dd \u05d4\u05d2\u05dc\u05d5\u05d9\u05d5\u05ea','Open the album'))+'</button></div>'}
+      else if(k==='stk'){h='<div class="dl-col p48-dl"><div class="dl-col-in">'+(typeof _dlAlbumHtml==='function'?_dlAlbumHtml():'')+(typeof _dlWardHtml==='function'?_dlWardHtml():'')+'</div></div>'}
+      else if(k==='sec'){var n=typeof _pglScN==='function'?_pglScN():[0,0],im='';try{im=_pglScImg(64,'p48-si')}catch(x){}
+        h='<div class="p48-cp">'+im+'<p><b>'+E(L('\u05e1\u05d5\u05d3\u05d5\u05ea \u05d4\u05de\u05d5\u05e6\u05e8: ','Product Secrets: '))+'<bdi>'+n[0]+'/'+n[1]+'</bdi></b>'+E(L(' \u05e0\u05de\u05e6\u05d0\u05d5. \u05dc\u05db\u05dc \u05e1\u05d5\u05d3 \u05e9\u05e2\u05d5\u05d3 \u05de\u05d7\u05db\u05d4 \u05d9\u05e9 \u05e8\u05de\u05d6.',' found. Every secret still waiting has a hint.'))+'</p><button type="button" class="bp p48-cb" data-p48g="sec">'+E(L('\u05dc\u05d0\u05d5\u05e1\u05e3 \u05d4\u05e1\u05d5\u05d3\u05d5\u05ea \u05d5\u05dc\u05e8\u05de\u05d6\u05d9\u05dd','The collection and hints'))+'</button></div>'}
+    }catch(e){err(e)}return h}
+  function collPost(){
+    var ov=D.getElementById('w8gmOv');if(!ov)return;var tabs=ov.querySelector('.w8gm-tabs'),box=ov.querySelector('.w8gm-box');if(!tabs||!box)return;
+    var t0=ov.querySelector('#w8gmTt span');if(t0)t0.textContent=L('\u05d4\u05d0\u05d5\u05e1\u05e4\u05d9\u05dd \u05e9\u05dc\u05d9','My collections');tabs.setAttribute('aria-label',L('\u05d4\u05d0\u05d5\u05e1\u05e4\u05d9\u05dd \u05e9\u05dc\u05d9','My collections'));
+    var al=ov.querySelector('#w8gmTb-album span:not(.w8gm-bd)');if(al)al.textContent=L('\u05e1\u05e4\u05e8\u05d9\u05dd','Books');
+    var base=ov.querySelector('#w8gmTb-album');if(!base)return;var cur=String((W._w8gm&&_w8gm.tab)||''),mine=/^p48/.test(cur)?cur.slice(3):'';
+    var stkImg='';try{var tt=D.createElement('template');tt.innerHTML=typeof _dlAlbumHtml==='function'?_dlAlbumHtml():'';var ii=tt.content.querySelector('img');stkImg=ii?ii.getAttribute('src'):''}catch(e){}
+    var secImg='';try{var t2=D.createElement('template');t2.innerHTML=_pglScImg(24,'');var i2=t2.content.querySelector('img');secImg=i2?i2.getAttribute('src'):''}catch(e){}
+    var first=tabs.firstElementChild;
+    CT.forEach(function(c){var b=base.cloneNode(true);b.id='w8gmTb-p48'+c[0];b.removeAttribute('data-w8gm-a');b.setAttribute('data-p48c',c[0]);b.setAttribute('data-tab','p48'+c[0]);
+      b.querySelectorAll('.w8gm-bd').forEach(function(x){x.remove()});var sp=b.querySelector('span');if(sp)sp.textContent=L(c[2][0],c[2][1]);
+      var src=c[0]==='pc'?c[1]:(c[0]==='stk'?stkImg:secImg),im=b.querySelector('img');if(im&&src)im.setAttribute('src',src);
+      var on=mine===c[0];b.classList.toggle('w8gm-on',on);b.setAttribute('aria-selected',on?'true':'false');b.setAttribute('tabindex',on?'0':'-1');
+      tabs.insertBefore(b,first)});
+    tabs.classList.add('p48-tabs');
+    if(mine){[].forEach.call(tabs.querySelectorAll('[data-w8gm-a="tab"]'),function(b){b.classList.remove('w8gm-on');b.setAttribute('aria-selected','false');b.setAttribute('tabindex','-1')});
+      box.setAttribute('data-tab','p48'+mine);var pn=ov.querySelector('.w8gm-pn');if(pn){pn.innerHTML=collPanel(mine);pn.setAttribute('aria-labelledby','w8gmTb-p48'+mine)}}
+  }
+  function wrapColl(){var f=W._w8gmRender;if(typeof f!=='function'||f._p48)return typeof f==='function';
+    var w=function(){var r=f.apply(this,arguments);try{collPost()}catch(e){err(e)}return r};w._p48=1;W._w8gmRender=w;
+    return true}
+  D.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+    var b=t.closest('#w8gmOv [data-p48c]');
+    if(b){e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-p48c');P.n.coll++;try{_w8gm.tab='p48'+k;_w8gmRender(true);var nb=D.getElementById('w8gmTb-p48'+k);if(nb)nb.focus({preventScroll:true})}catch(x){err(x)}trk('coll',k);return}
+    var g=t.closest('#w8gmOv [data-p48g]');
+    if(g){e.preventDefault();e.stopPropagation();var a=g.getAttribute('data-p48g');try{_w8gmClose()}catch(x){}
+      setTimeout(function(){try{if(a==='pc'){if(W._M42&&typeof _M42.open==='function')_M42.open(null)}else if(a==='sec')_pglScOpen('collections')}catch(x){err(x)}},30);return}
+    var dl=t.closest('#w8gmOv .p48-dl [data-dl-a]');
+    if(dl){try{_dlProfClick(e)}catch(x){err(x)}setTimeout(function(){try{var pn=D.querySelector('#w8gmOv .w8gm-pn');if(pn&&/^p48stk$/.test(String(_w8gm.tab)))pn.innerHTML=collPanel('stk')}catch(x){}},80)}
+  },true);
+  /* ---------------- desktop rail: the Library count = the map model count (the phone map's number) ---------------- */
+  function libFix(){try{var c=D.querySelector('#dskNav [data-dsk-fire="dsk:lib"] .dsk-ct');if(!c)return;var M=model();if(!M||!M.books||!M.books.length)return;var t=M.booksD+'/'+M.books.length;if(c.textContent!==t){c.textContent=t;P.n.lib++}}catch(e){err(e)}}
+  /* ---------------- wiring ---------------- */
+  var tq=0;function tick(){if(tq)return;tq=setTimeout(function(){tq=0;ensure();libFix()},90)}
+  var mo=null;
+  function hook(){
+    wrapColl();
+    var p=pv();if(!p){setTimeout(hook,300);return}
+    if(!mo){mo=new MutationObserver(function(ms){if(p.classList.contains('hid'))return;for(var i=0;i<ms.length;i++){var tg=ms[i].target;if(tg&&tg.closest&&tg.closest('#p48Grid,#p48Rec,#p48Top,#p48Buy,#pfbHero'))continue;tick();return}});
+      mo.observe(p,{childList:true,subtree:true});
+      new MutationObserver(function(){if(p.classList.contains('hid'))P.k='';else tick()}).observe(p,{attributes:true,attributeFilter:['class']})}
+    tick();
+  }
+  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',hook);else hook();
+  var nT=0,iv=setInterval(function(){wrapColl();libFix();if(++nT>40)clearInterval(iv)},500);
+  W.addEventListener('resize',function(){if(P.k){var h=D.getElementById('pfbHero');if(h)crop(h)}});
+  D.addEventListener('visibilitychange',libFix);
+  setInterval(function(){if(DE.classList.contains('dsk-on'))libFix()},2000);
+})();
+</script>
+<!-- /PROF48 -->
 </body>
 </html>
