@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.24g'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.25l'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -74943,5 +74943,149 @@ setInterval(function(){try{var u=mapUp()?1:0;if(u&&!UP&&!ROOM)entry('map',false)
 })();
 </script>
 <!-- /GSEAT -->
+<!-- LIBX -->
+<style id="libxCss">
+/* LIBX: the library room stays opaque while it opens a book (no map under a fading room) */
+html.libx-go #m3Room,html.libx-go #m3Room.m3r-fade{opacity:1!important;transition:none!important}
+html.libx-hold #mv{display:none!important}
+</style>
+<script id="libxJs">
+/* LIBX (1.10.46.24l, owner rows 128 / 212, REG-06; port of BUILD47 B47R127 by _w19/libx): a book opened from the library shows straight from the room (no map step) and leaving it returns to the room, where Navi puts the book back (once); r2: the map under the room is held until the put-back is done. Kill ?libx=0 */
+(function(){'use strict';var W=window,D=document,DE=D.documentElement,ON=/*LIBXON*/1/*/LIBXON*/;
+try{if(/[?&]libx=0(?:&|#|$)/.test(String(location.search||'')))ON=0}catch(e){}
+if(W._LIBX&&W._LIBX.loaded)return;
+if(ON&&W._b47r127&&W._b47r127.loaded&&W._b47r127.on){W._LIBX={v:'libx1',loaded:1,on:false,by:'b47r127'};return}
+if(ON&&!W._b47r127)W._b47r127={v:'libx-stub',loaded:1,on:false,by:'libx'};
+var R=W._LIBX={v:'libx1',loaded:1,on:!!ON,n:{open:0,pre:0,swal:0,back:0,map:0,esc:0,go:0,fixy:0,crumb:0,hold:0,remap:0,skipg:0,orph:0,err:0},lb:null,pre:null,err:''};if(!ON)return;
+function oops(w,e){R.n.err++;R.err=w+': '+String(e&&e.message||e).slice(0,120)}
+function en(){try{return !!_enLang()}catch(e){return false}}
+function L(h,e){return en()?e:h}
+function tr(a,m){try{trackEvent('journeyMap',a,m==null?'':String(m))}catch(e){}}
+function now(){return Date.now()}
+function room(){return D.getElementById('m3Room')}
+function cnt(o){try{return +(o&&o.n&&o.n.open)||0}catch(e){return 0}}
+function gv(){try{return G.v}catch(e){return ''}}
+function gst(){try{return +G.st}catch(e){return NaN}}
+/* the learner is on the book that was opened from the room */
+function inBook(){var lb=R.lb;return !!(lb&&gv()==='s'&&gst()===lb.id)}
+R.inBook=inBook;
+/* ---------- 127: no map step between the room and the book ---------- */
+var GT=0,RS=null,INR=0,MYSS=null,MYMP=null,MAPX=0;
+function go(on){try{clearTimeout(GT);if(on){if(!DE.classList.contains('libx-go')){DE.classList.add('libx-go');R.n.go++}GT=setTimeout(function(){go(0)},4000)}else DE.classList.remove('libx-go')}catch(e){}}
+function opening(el){var b=false;try{b=!!(W._LIBT&&_LIBT.NV&&_LIBT.NV.busy==='open')}catch(e){}return b||el.classList.contains('m3r-fade')||el.classList.contains('m3r-anim')}
+function added(el){
+  RS={el:el,m:cnt(W._MAP3),l:cnt(W._LIBT),sc:null,y:W.pageYOffset||0,ours:!!el.__libxo};
+  try{var mo=new MutationObserver(function(){if(RS&&RS.el===el&&!DE.classList.contains('libx-go')&&opening(el))go(1)});mo.observe(el,{subtree:true,attributes:true,attributeFilter:['class','style','hidden']});el.__libxm=mo}catch(e){oops('mo2',e)}
+}
+function bookOf(el,rs){var id=null;
+  if(cnt(W._LIBT)>rs.l){try{var o=JSON.parse(sessionStorage.getItem('pm_libt_last')||'null');if(o&&now()-o.t<5000)id=+o.id}catch(e){}}
+  if(id==null||isNaN(id)){var sp=el.querySelector('.m3r-sp.sel');if(sp)id=+sp.getAttribute('data-m3b')}
+  return id==null||isNaN(id)?null:id}
+function removed(el){
+  try{if(el.__libxm)el.__libxm.disconnect()}catch(e){}
+  if(HOLD&&HOLD.el===el)unhold('close');
+  var rs=RS;if(!rs||rs.el!==el){remap('close');return}RS=null;
+  /* MAP3 / LIBT count every book they open before they close the room for it */
+  if(cnt(W._MAP3)+cnt(W._LIBT)>rs.m+rs.l){REMAP=0;var id=bookOf(el,rs);if(id!=null){R.lb={id:id,sc:rs.sc,t:now()};R.n.open++;pre(id);setTimeout(lbl,0)}go(0);return}
+  go(0);remap('close');
+  /* a room this layer reopened: closing it puts the map back where the map's own restore had it (MAP3 keeps the scroll of its open time) */
+  if(rs.ours){try{if(Math.abs((W.pageYOffset||0)-rs.y)>2){W.scrollTo(0,rs.y);R.n.fixy++}}catch(e){}}
+}
+function pre(id){
+  wrapSS();if(typeof ss!=='function')return;
+  INR=1;try{ss(id)}catch(e){oops('ss',e)}finally{INR=0}
+  if(gv()==='s'&&gst()===id){var P=R.pre={id:id,t:now()};R.n.pre++;setTimeout(function(){if(R.pre===P)R.pre=null},1500)}
+}
+function cp(o,w){for(var k in o){try{w[k]=o[k]}catch(e){}}return w}
+function wrapSS(){try{if(typeof ss!=='function'||ss===MYSS)return;var o=ss;
+  MYSS=cp(o,function(id){
+    unhold('ss');REMAP=0;
+    /* the app's own ss(id) 40 ms after the room closed: the book is already on screen */
+    var P=R.pre;if(P&&+id===P.id&&gv()==='s'&&gst()===P.id){R.pre=null;R.n.swal++;return}
+    if(!INR){var lb=R.lb;if(lb&&(+id!==lb.id||gv()==='m'))R.lb=null}
+    return o.apply(this,arguments)});ss=MYSS}catch(e){oops('wss',e)}}
+/* ---------- 128: leaving that book returns to the room ---------- */
+function wrapMP(){try{if(typeof mp!=='function'||mp===MYMP)return;var o=mp;
+  MYMP=cp(o,function(){
+    unhold('mp');REMAP=0;
+    var lb=R.lb,ib=inBook(),back=!!(lb&&ib&&!MAPX);if(ib&&MAPX)R.n.map++;R.lb=null;
+    var r=o.apply(this,arguments);
+    if(back&&gv()==='m'){try{if(toRoom(lb))hold(room())}catch(e){oops('room',e)}}
+    return r});mp=MYMP}catch(e){oops('wmp',e)}}
+/* r2: the put-back owns the main thread. The map that mp() just rendered sits under the opaque room; its follow-up work (route caption
+   placement, badges: seconds of forced layout at 1280 under load) starved Navi's put-back to 2-9 s. The map is held (display:none, the
+   document keeps its height so no scroll moves) while the room is open. Released when the room closes (the map renders then) and on
+   mp() / ss(). Only under a room that is opaque (alpha >= 0.95): never a visible change. */
+var HOLD=null;
+function opaque(el){try{var m=/rgba?\(([^)]*)\)/.exec(getComputedStyle(el).backgroundColor||''),a=m?m[1].split(','):null;return !!a&&(a.length<4||+a[3]>=0.95)}catch(e){return false}}
+function hold(el){try{
+  if(HOLD||!el||!opaque(el)||!D.getElementById('mv'))return;
+  var y=W.pageYOffset||0,h=Math.max(DE.scrollHeight||0,D.body.scrollHeight||0);
+  HOLD={el:el,y:y,t:now(),mh:D.body.style.minHeight,T:0};D.body.style.minHeight=h+'px';DE.classList.add('libx-hold');R.n.hold++;
+  var H=HOLD;(function poll(){if(HOLD!==H)return;if(room()!==H.el){unhold('room');remap('room');return}H.T=setTimeout(poll,500)})();
+  guard(now())}catch(e){oops('hold',e);unhold('err')}}
+/* r4: the map stays held while the room is open (the put-back and the room run on a quiet main thread); when the room closes the map is
+   rendered right then (mp(), before the next paint), so nothing on it was measured while hidden. Not when the learner leaves for a book (ss)
+   or when mp() runs anyway */
+var REMAP=0;
+function remap(why){if(!REMAP)return;REMAP=0;if(gv()!=='m')return;R.n.remap++;R.rw=why;try{mp()}catch(e){oops('remap',e)}}
+function unhold(why){var H=HOLD;if(!H)return;HOLD=null;try{clearTimeout(H.T)}catch(e){}
+  REMAP=why==='mp'||why==='ss'?0:1;
+  try{DE.classList.remove('libx-hold');D.body.style.minHeight=H.mh||'';R.hw=why+':'+(now()-H.t);
+    if(Math.abs((W.pageYOffset||0)-H.y)>2)W.scrollTo(0,H.y)}catch(e){oops('unhold',e)}}
+/* the put-back can never starve or leave its cover: still playing 6.5 s after the exit = jump to its end (NAVIBOOK's own Skip); a cover with
+   no play behind it is removed (it would block every tap) */
+function guard(t0){setTimeout(function(){try{var s=W._NVB48&&_NVB48.state&&_NVB48.state();
+    if(s&&s.play&&s.play.dir==='back'&&typeof _NVB48.skip==='function'){R.n.skipg++;_NVB48.skip()}}catch(e){oops('guard',e)}
+  setTimeout(function(){try{var o=D.getElementById('nvbOv'),s=W._NVB48&&_NVB48.state&&_NVB48.state();if(o&&!(s&&s.play)){o.remove();R.n.orph++}}catch(e){oops('orph',e)}},500)},Math.max(0,6500-(now()-t0)))}
+function toRoom(lb){
+  if(!W._MAP3||typeof _MAP3.openRoom!=='function'||room())return false;
+  /* no portal over the map on the way back (MAPLM door): the room is simply there again; restored on the next task */
+  var M=W._MLM&&_MLM.ON,dr=M?M.door:0;if(dr)M.door=0;
+  var ok=false;try{ok=_MAP3.openRoom('libxback')}catch(e){oops('open',e)}
+  if(dr)setTimeout(function(){M.door=dr},0);
+  var el=room();if(!ok||!el)return false;el.__libxo=1;R.n.back++;tr('lib_back',lb.id);
+  /* the room's own history entry (W10NV through the W6 stack), so the next Back closes the room onto the map */
+  setTimeout(function(){try{if(typeof _w6skSync==='function')_w6skSync()}catch(e){}},0);
+  var put=function(){if(room()!==el)return;try{var sc=el.querySelector('.m3r-sc'),sp=el.querySelector('.m3r-sp[data-m3b="'+lb.id+'"]');
+    if(sc){if(lb.sc!=null)sc.scrollTop=lb.sc;else if(sp){var a=sp.getBoundingClientRect(),b=sc.getBoundingClientRect();sc.scrollTop=Math.max(0,sc.scrollTop+a.top-b.top-(sc.clientHeight-a.height)/2)}}
+    if(sp)sp.focus({preventScroll:true})}catch(e){oops('put',e)}};
+  try{requestAnimationFrame(put)}catch(e){setTimeout(put,16)}
+  return true}
+/* the back controls of that book say where Back goes */
+function lbl(){try{if(!inBook())return;var t=L('חזרה לספרייה','Back to the library');
+  var b=D.getElementById('w10nvBack');if(b&&b.classList.contains('w10nv-show')){var s=b.querySelector('.w10nv-bl'),nm=L('ספרייה','Library');if(s&&s.textContent!==nm)s.textContent=nm;if(b.getAttribute('aria-label')!==t){b.setAttribute('aria-label',t);b.title=t}}
+  var q=D.querySelectorAll('#sv .sv-back');for(var i=0;i<q.length;i++){var x=q[i],sp=x.querySelector('span:last-child')||x;if(x._w10nvO==null)x._w10nvO=sp.textContent;if(sp.textContent!==t)sp.textContent=t}
+  var r=D.querySelectorAll('[data-r="back"]');for(var j=0;j<r.length;j++)if(r[j].getAttribute('aria-label')!==t)r[j].setAttribute('aria-label',t);
+  /* desktop (>=1280): the rail crumb is that book's header Back; it says Library and goes there (click below). The rail re-renders inside the same #dskToc: watched once */
+  var tc=D.getElementById('dskToc');if(tc){var c=tc.querySelectorAll('.dsk-crumb[data-dsk-act="map"]'),nl=L('הספרייה','Library');for(var k=0;k<c.length;k++){var y=c[k],ys=y.querySelector('svg+span')||y.querySelector('span');if(ys&&ys.textContent!==nl)ys.textContent=nl;if(y.getAttribute('aria-label')!==t){y.setAttribute('aria-label',t);y.title=t}}
+    if(!tc.__libxm&&W.MutationObserver){tc.__libxm=1;var pend=0;new MutationObserver(function(){if(pend||!inBook())return;pend=1;requestAnimationFrame(function(){pend=0;lbl()})}).observe(tc,{childList:true,subtree:true})}}}catch(e){}}
+function wrapChrome(){try{var o=W._w10nvChrome;if(typeof o!=='function'||o._libx)return;var w=cp(o,function(){var r=o.apply(this,arguments);lbl();return r});w._libx=1;W._w10nvChrome=w}catch(e){}}
+/* exits labelled "map" stay the map */
+function wrapX(n,f){try{var o=W[n];if(typeof o!=='function'||o._libx)return;var w=cp(o,function(){var x=f?!!f.apply(this,arguments):true;if(x)MAPX++;try{return o.apply(this,arguments)}finally{if(x)MAPX--}});w._libx=1;W[n]=w}catch(e){}}
+function wrapAll(){wrapSS();wrapMP();wrapChrome();wrapX('_w10nvHome',function(src){return src!=='back'});wrapX('goHomeSmart');wrapX('_logoClick');wrapX('_cerClose')}
+wrapAll();
+try{D.addEventListener('DOMContentLoaded',wrapAll);W.addEventListener('load',function(){setTimeout(wrapAll,0)})}catch(e){}
+try{new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var r=rs[i],j;
+    for(j=0;j<r.removedNodes.length;j++)if(r.removedNodes[j].id==='m3Room')removed(r.removedNodes[j]);
+    for(j=0;j<r.addedNodes.length;j++)if(r.addedNodes[j].id==='m3Room')added(r.addedNodes[j])}}).observe(D.body,{childList:true})}catch(e){oops('mo',e)}
+try{var r0=room();if(r0)added(r0)}catch(e){}
+/* the shelf scroll of the open room, and the map scroll under a room this layer reopened */
+try{D.addEventListener('scroll',function(e){var t=e.target;if(RS&&t&&t.classList&&t.classList.contains('m3r-sc')&&RS.el.contains(t))RS.sc=t.scrollTop},{capture:true,passive:true})}catch(e){}
+try{W.addEventListener('scroll',function(){if(RS&&RS.ours&&!HOLD)RS.y=W.pageYOffset||0},{passive:true})}catch(e){}
+/* the desktop rail crumb of that book = Back (capture: before the rail's own map route) */
+try{D.addEventListener('click',function(e){try{var t=e.target,c=t&&t.closest?t.closest('#dskToc .dsk-crumb[data-dsk-act="map"]'):null;if(!c||!inBook()||room())return;
+  e.preventDefault();e.stopImmediatePropagation();R.n.crumb++;if(typeof _w10nvBack==='function'&&_w10nvBack('back'))return;mp()}catch(x){oops('crumb',x)}},true)}catch(e){}
+/* Escape on that book = Back (bubble phase: every overlay, the reel and the stack take the key first) */
+try{W.addEventListener('keydown',function(e){try{if((e.key!=='Escape'&&e.key!=='Esc')||e.defaultPrevented||e.isComposing||!inBook()||room()||D.getElementById('stageCerem'))return;
+  var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')))return;
+  e.preventDefault();R.n.esc++;if(typeof _w10nvBack==='function'&&_w10nvBack('esc'))return;mp()}catch(x){oops('esc',x)}})}catch(e){}
+try{var A={lib_back:['חזרה מספר לספרייה','back from a book to the library']};
+  if(typeof FEAT_ACT_NAMES==='object'&&FEAT_ACT_NAMES)Object.keys(A).forEach(function(k){if(!FEAT_ACT_NAMES[k])FEAT_ACT_NAMES[k]=A[k][0]});
+  [(typeof UI_EN==='object'?UI_EN:null),(typeof _W10AD_EN==='object'?_W10AD_EN:null)].forEach(function(o){if(!o)return;Object.keys(A).forEach(function(k){if(o[A[k][0]]==null)o[A[k][0]]=A[k][1]})})}catch(e){}
+R.st=function(){return {lb:R.lb,pre:R.pre,go:DE.classList.contains('libx-go'),open:!!RS,ours:!!(RS&&RS.ours),hold:!!HOLD,hw:R.hw||'',remap:REMAP,rw:R.rw||'',n:R.n}};
+})();
+</script>
+<!-- /LIBX -->
 </body>
 </html>
