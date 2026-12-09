@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.22m'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.23n'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -74730,5 +74730,112 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',soon);else soo
 })();
 </script>
 <!-- /MAPCON -->
+<!-- LISTEN170 (1.10.47 row 170, _w19/listen170, layer r1; kill ?l170=0) -->
+<script id="listen170Js">
+/* ===== LISTEN170 (MASTER_BACKLOG 170 "Listen is broken"): the Listen chip of a Learn tab chapter (and the reel sheet / reader Listen,
+   which taps that same chip) plays the chapter's RECORDED narration (the chapter presentation MP3s, av/<stage>_<ch>_<lang>/<voice>-<i>.mp3,
+   one clip per slide of the canonical chunker) through the shared media element, the same way the reel voice plays. The device voice
+   (speechSynthesis) stays: when the narrator choice is "device", when the chapter has no recording, or when the recording's slide count
+   no longer matches the live text. Device voice guards: a cancelled utterance never advances the chain; an utterance error before any
+   chunk finished, or nothing speaking after 3 s, stops the chain (no burst through every chunk, the chapter is not credited) and hands
+   over to the recording when one exists, else a short message. Pure wrappers (pfNarrate / _narrStop / _narrNext, like the AUD39 and
+   S43 layers do); no base or layer block is edited. No G field, no progressJSON field, no localStorage, no cloud call.
+   Kill: flag below (apply --kill) / ?l170=0 / window._L170=0 / absent = the base byte for byte. */
+(function(){
+'use strict';
+var W=window,ON=/*LISTEN170ON*/1/*/LISTEN170ON*/;
+function qp(k){try{var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(String(location.search||''));return m?m[1]:null}catch(e){return null}}
+try{if(qp('l170')==='0')ON=0;var ov=W._L170;if(ov===0||ov===false)ON=0}catch(e){}
+if(!ON)return;
+if(typeof W.pfNarrate!=='function'||typeof W._narrStop!=='function'||typeof W._narrNext!=='function'||typeof W._narr!=='object'||!W._narr)return;
+if(W.pfNarrate._l170)return;
+var N=W._narr,D={v:'l170r1',n:{mp3:0,tts:0,clip:0,end:0,err:0,fb:0,ttsFail:0,stale:0,wd:0,nokey:0,mism:0,msg:0,rate:0},last:null,mism:null,lastErr:null};
+var CUR=null,TOK=0,MUTE=0,START=-1,TT=null,TID=0,WD=0,BAD={},OWN=null;
+function en(){try{return typeof _enLang==='function'&&_enLang()}catch(e){return false}}
+function lg(){return en()?'en':'he'}
+function rate(){try{return (G.narrRate&&G.narrRate>0)?G.narrRate:1}catch(e){return 1}}
+function vsel(){try{return (G&&G.avVoice)||'avri'}catch(e){return 'avri'}}
+function ios(){try{var u=navigator.userAgent||'';return /iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)>1)}catch(e){return false}}
+function secOf(btn){try{return btn&&btn.closest?btn.closest('#tc .csec[data-idx]'):null}catch(e){return null}}
+/* the chapter presentation's slide count (pfAutoVideo: heading slide + the 180-char sentence packer on _narrText); the recording has one clip per slide */
+function slidesN(sec){try{var c=sec.cloneNode(true),h=c.querySelector('h3');if(h&&h.parentNode)h.parentNode.removeChild(h);
+  [].forEach.call(c.querySelectorAll('.aud39-nr'),function(x){if(x.parentNode)x.parentNode.removeChild(x)});
+  var t=_narrText(c),p=t.replace(/([A-Za-z0-9\u0590-\u05ff])\.([A-Za-z0-9])/g,'$1\u2024$2'),ch=[],re=/[^.!?\n]+[.!?\n]*/g,m,cur='';
+  while((m=re.exec(p))){var s=m[0];if((cur+s).length>180&&cur){ch.push(cur.trim());cur=s}else cur+=s}
+  if(cur.trim())ch.push(cur.trim());
+  ch=ch.map(function(x){return x.replace(/\u2024/g,'.').replace(/\s*\u00b7\s*\./g,'.').replace(/\.(\s*\.)+/g,'.').replace(/([!?])(\s*\.)+$/,'$1').replace(/\s{2,}/g,' ').trim()}).filter(function(x){return /[A-Za-z0-9\u0590-\u05ff]/.test(x)});
+  return ch.length?ch.length+1:0}catch(e){return -1}}
+function recOf(sec,any){try{if(!sec||typeof AV_AUDIO==='undefined'||!AV_AUDIO)return null;if(!any&&vsel()==='device')return null;
+  var ti=+sec.getAttribute('data-idx')+1,key=G.st+'_'+ti+'_'+lg(),e=AV_AUDIO[key];
+  if(!e||!(e.n>0)){D.n.nokey++;return null}
+  if(BAD[key])return null;
+  var n=slidesN(sec);if(n!==e.n){D.n.mism++;D.mism=key+' live '+n+' rec '+e.n;return null}
+  var v=vsel(),vf=v==='hila'?'hila':(v==='klasi'?'klasi':'avri');
+  return {key:key,n:e.n,vf:vf,dir:(typeof _avDir==='function'?_avDir(key):key)}}catch(e){return null}}
+function url(p,i){var u='av/'+p.dir+'/'+p.vf+'-'+i+'.mp3';try{return typeof _media==='function'?_media(u):u}catch(e){return u}}
+function el(u){var a=null;try{if(typeof _w10mbAu==='function')a=_w10mbAu(u)}catch(e){a=null}
+  if(!a){if(!OWN){OWN=new Audio();try{OWN.preload='auto'}catch(e){}}a=OWN;try{a.onended=null;a.onerror=null;a.pause()}catch(e){}try{a.src=u}catch(e){}}
+  try{a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','')}catch(e){}return a}
+function clipOf(k,n,nc){return Math.max(0,Math.min(n-1,Math.floor(Math.max(0,k)*n/(nc||1))))}
+function chunkOf(c){var nc=(N.chunks&&N.chunks.length)||1;return Math.max(0,Math.min(nc-1,Math.floor(c.i*nc/c.n)))}
+function halt(c){if(!c)return;try{if(c.a){c.a.onended=null;c.a.onerror=null;c.a.pause()}}catch(e){}}
+function clearWd(){if(WD){clearTimeout(WD);WD=0}}
+function label(mp3){try{var v=document.querySelector('.aud39-nr .aud39-nr-v');if(!v)return;
+  if(mp3)v.textContent=en()?'Read aloud by the recorded course voice. Speed:':'\u05d4\u05d4\u05e7\u05e8\u05d0\u05d4 \u05d1\u05e7\u05d5\u05dc \u05d4\u05de\u05d5\u05e7\u05dc\u05d8 \u05e9\u05dc \u05d4\u05e7\u05d5\u05e8\u05e1. \u05de\u05d4\u05d9\u05e8\u05d5\u05ea:';
+  else if(ios()&&!v.getAttribute('data-l170')){v.setAttribute('data-l170','1');v.textContent=v.textContent+(en()?' No sound? Check that the phone is not on silent.':' \u05d0\u05d9\u05df \u05e7\u05d5\u05dc? \u05d1\u05d3\u05e7\u05d5 \u05e9\u05d4\u05d8\u05dc\u05e4\u05d5\u05df \u05dc\u05d0 \u05e2\u05dc \u05de\u05e6\u05d1 \u05e9\u05e7\u05d8.')}}catch(e){}}
+function msg(){D.n.msg++;try{showAchievement('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  en()?'Narration did not start':'\u05d4\u05d4\u05e7\u05e8\u05d0\u05d4 \u05dc\u05d0 \u05d4\u05ea\u05d7\u05d9\u05dc\u05d4',
+  en()?'The device voice is not available right now. Check that the phone is not on silent and try again.':'\u05e7\u05d5\u05dc \u05d4\u05de\u05db\u05e9\u05d9\u05e8 \u05dc\u05d0 \u05d6\u05de\u05d9\u05df \u05db\u05e8\u05d2\u05e2. \u05d1\u05d3\u05e7\u05d5 \u05e9\u05d4\u05d8\u05dc\u05e4\u05d5\u05df \u05dc\u05d0 \u05e2\u05dc \u05de\u05e6\u05d1 \u05e9\u05e7\u05d8 \u05d5\u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1.')}catch(e){}}
+/* ---------- the recorded voice ---------- */
+function playClip(){var c=CUR;if(!c)return;var my=c.tok;
+  if(c.i>=c.n){finish();return}
+  try{N.i=chunkOf(c)+1}catch(e){}
+  var a=el(url(c.p,c.i));c.a=a;D.last={key:c.p.key,i:c.i,n:c.n,vf:c.p.vf};
+  try{a.defaultPlaybackRate=rate();a.playbackRate=rate()}catch(e){}
+  a.onended=function(){if(!CUR||CUR.tok!==my)return;D.n.clip++;CUR.i++;CUR.ok=1;setTimeout(function(){if(CUR&&CUR.tok===my)playClip()},Math.round(250/rate()))};
+  a.onerror=function(){if(!CUR||CUR.tok!==my)return;D.n.err++;D.lastErr='media';toTts()};
+  var pr=null;try{pr=a.play()}catch(e){D.n.err++;D.lastErr='throw';toTts();return}
+  if(pr&&pr.catch)pr.catch(function(er){if(!CUR||CUR.tok!==my)return;D.n.err++;D.lastErr=String(er&&er.name||er);toTts()})}
+function finish(){var c=CUR;CUR=null;halt(c);D.n.end++;try{if(N.active){N.i=(N.chunks||[]).length;W._narrNext()}}catch(e){}}
+/* the recording cannot play here: the device voice takes over from the same place (or, when the device voice already failed, the message) */
+function toTts(){var c=CUR;CUR=null;halt(c);if(!c)return;BAD[c.p.key]=1;D.n.fb++;
+  if(c.fromTts||!N.active){try{N.active=false;W._narrStop()}catch(e){}msg();return}
+  try{N.i=chunkOf(c);TT={id:++TID,first:1,ok:0,err:0};label(0);W._narrNext();armWd(TT.id)}catch(e){}}
+function startRec(btn,p,k,fromTts){D.n.mp3++;CUR={tok:++TOK,p:p,n:p.n,i:clipOf(k,p.n,(N.chunks||[]).length),btn:btn,a:null,fromTts:!!fromTts};label(1);playClip()}
+/* ---------- device voice guards ---------- */
+function ttsFail(why){if(TT){if(TT.dead)return;TT.dead=1}D.n.ttsFail++;D.lastErr='tts:'+why;clearWd();
+  var btn=N.btn,k=Math.max(0,(N.i||1)-1),p=recOf(secOf(btn),1);
+  try{speechSynthesis.cancel()}catch(e){}
+  if(p&&N.active){startRec(btn,p,k,1);return}
+  try{N.active=false;W._narrStop()}catch(e){}msg()}
+function armWd(id){clearWd();WD=setTimeout(function(){WD=0;try{if(!TT||TT.id!==id||CUR||!N.active||TT.ok)return;var s=W.speechSynthesis;if(s&&(s.speaking||s.pending))return;D.n.wd++;ttsFail('silent')}catch(e){}},3000)}
+/* ---------- wrappers ---------- */
+var NN0=W._narrNext;
+W._narrNext=function(ev){
+  if(MUTE){START=N.i;return}
+  if(CUR)return;
+  if(ev&&ev.type==='error'){var er=String(ev.error||'');
+    if(er==='interrupted'||er==='canceled'){D.n.stale++;return}
+    if(TT&&TT.dead)return;
+    if(TT){TT.err++;if(!TT.ok){ttsFail('error:'+er);return}}}
+  else if(TT){if(TT.first)TT.first=0;else TT.ok=1}
+  return NN0.apply(this,arguments)};
+var NS0=W._narrStop;
+W._narrStop=function(){var c=CUR;CUR=null;halt(c);clearWd();return NS0.apply(this,arguments)};
+var PN0=W.pfNarrate;
+W.pfNarrate=function(btn){var self=this,args=arguments;
+  try{if(!btn||N.btn===btn)return PN0.apply(self,args)}catch(e){return PN0.apply(self,args)}
+  var p=recOf(secOf(btn),0),r;clearWd();TT={id:++TID,first:1,ok:0,err:0,dead:0};
+  if(!p){D.n.tts++;r=PN0.apply(self,args);try{if(N.active&&N.btn===btn){label(0);armWd(TT.id)}}catch(e){}return r}
+  MUTE=1;START=-1;try{r=PN0.apply(self,args)}finally{MUTE=0}
+  try{if(N.active&&N.btn===btn&&START>=0)startRec(btn,p,START,0)}catch(e){D.n.err++}
+  return r};
+W.pfNarrate._l170=1;W._narrStop._l170=1;W._narrNext._l170=1;
+/* the speed row (AUD39) sets G.narrRate; the playing clip follows at once */
+try{document.addEventListener('click',function(e){try{var b=e.target&&e.target.closest&&e.target.closest('.aud39-nr button[data-r]');if(!b)return;setTimeout(function(){try{if(CUR&&CUR.a){CUR.a.defaultPlaybackRate=rate();CUR.a.playbackRate=rate();D.n.rate++}}catch(x){}},0)}catch(x){}},true)}catch(e){}
+W._l170Dbg=function(){var c=CUR;return {v:D.v,n:D.n,last:D.last,mism:D.mism,lastErr:D.lastErr,cur:c?{key:c.p.key,i:c.i,n:c.n,fromTts:c.fromTts,paused:c.a?c.a.paused:null,t:c.a?Math.round(c.a.currentTime*100)/100:null,rate:c.a?c.a.playbackRate:null,src:c.a?String(c.a.currentSrc||c.a.src||'').replace(/^https?:\/\/[^\/]+/,''):null}:null,tt:TT?{ok:TT.ok,err:TT.err}:null}};
+})();
+</script>
+<!-- /LISTEN170 -->
 </body>
 </html>
