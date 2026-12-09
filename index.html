@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.23n'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.24g'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -74837,5 +74837,111 @@ W._l170Dbg=function(){var c=CUR;return {v:D.v,n:D.n,last:D.last,mism:D.mism,last
 })();
 </script>
 <!-- /LISTEN170 -->
+<!-- GSEAT -->
+<script id="gseatJs">
+/* GSEAT (1.10.46.27g, backlog row 221, REG-01): the long map gauge is VISIBLE when the learner arrives on the map (the library room closes,
+   back from a stage, the Map tab, the first landing).
+   Cause (GAUGE2 09/12, rendered on trunk 22m): three yield rules fade the WHOLE gauge out while something is under its column: MAPLM44 safe
+   (html.mlm-ay: a route station, group sign, plate, the library), GFIX44 (html.gfx-ay: a card, CTA, station number, sign at 3 x 9 points)
+   and MAPCON (html.mapcon-ay: a route caption). Closing the library room returns the map to where the library was tapped (MAP3 closeRoom
+   scrollTo RM.y): the top of the route, where the long 353 px column holds the top camp card (a, b: div.tsh-bar) or a route station
+   (c, navy: station 26). The first landing never yields (GL47 sizes the gauge for the learner's place), so only the arrival view was wrong.
+   Fix: on every map ENTRY, when the settled view puts a yield item under the gauge, the map is seated by the smallest scroll that clears
+   the gauge column (<= 45% of the view, never past the ends, the library / the item the learner looked at stays on screen), and the gauge
+   shows; when no small move clears it (the top of the route: the camp card, or the library itself in the column), the map goes back
+   to the learner's place (the explicit map centre on Navi, the view every first landing gets, which never yields) and is seated there. The yield rules are NOT changed: while the learner scrolls, a station, sign, caption, card or CTA under the gauge still makes it
+   step aside (their purpose: the fixed gauge never hides a course item or a control). When nothing clears it, the map stays where
+   it is (the yield stays). Never after the learner touched, clicked, scrolled with the wheel or pressed a key since the entry.
+   Kill: flag GSEATON 0 (kill build), ?gseat=0, window._GSEAT=0 before load. Handle window._GSEAT. ASCII only, no em / en dash. */
+(function(){'use strict';var W=window,D=document,DE=D.documentElement;
+var ON=/*GSEATON*/1/*/GSEATON*/;try{if(/[?&]gseat=0(&|#|$)/.test(String(location.search||''))||W._GSEAT===0)ON=0}catch(e){}
+var B=W._GSEAT={v:'gseat1',on:!!ON,n:{entry:0,try:0,seat:0,clear:0,none:0,skip:0,centre:0},last:null,err:0,log:[]};
+if(!ON){DE.classList.add('gseat-off');return}
+DE.classList.add('gseat-on');
+function now(){return Date.now()}
+function oops(w,e){B.err++;try{B.log.push(w+': '+String(e&&e.message||e).slice(0,80));if(B.log.length>12)B.log.shift()}catch(x){}}
+/* ---- input guard: the learner's own hand wins ---- */
+var LASTIN=0;
+['touchstart','pointerdown','wheel','keydown'].forEach(function(t){D.addEventListener(t,function(){LASTIN=now()},{capture:true,passive:true})});
+/* ---- what the yield rules look at ---- */
+function rail(){var a=D.querySelector('#pmmMap .pmm-alt');if(!a||!a.getClientRects().length)return null;var r=a.getBoundingClientRect();return r.width>8&&r.height>8?r:null}
+function gaugeEl(){return D.querySelector('#pmmMap .pmm-alt.mlm-ga')}
+function yielding(){return DE.classList.contains('mlm-ay')||DE.classList.contains('gfx-ay')||DE.classList.contains('mapcon-ay')}
+var LIST='#m3Route .m3-st:not(.mlm-ghost),#m3Route .m3-sg,#m3Route .m3-full,#m3Route .m3-libl,#m3Route .m3-lib,#m3Route .mlm-hp,.mab-here,#m3Route .mc-lab .pl';
+/* GFIX44's card() test, read only (same lists, same rule) */
+var BASE={HTML:1,BODY:1},SURF={app:1,mv:1,pmmMap:1,m2W:1,m3Route:1};
+var ITEM='.m3-st,.m3-sg,.m3-full,.m3-libl,.m3-lib,.mlm-hp,.mab-here,.pmm-lab,.m2-lab,.m2-sign,.pmm-sign,.pmm-summit,.pmm-camp,.m42-mbx';
+function card(e){if(!e||BASE[e.tagName])return false;if(e.id&&SURF[e.id])return false;if(!e.closest('#m2W,#m3Route'))return true;if(e.closest(ITEM))return true;
+  var n=e.closest('.pmm-node');if(n){var b=n.querySelector('.m2-num')||n.querySelector('b');return b?b.contains(e):false}return false}
+function gfxBlocked(){var g=gaugeEl();if(!g||!W._gfx||!W._gfx.ON||!W._gfx.ON.yield||!g.getClientRects().length)return false;var r=g.getBoundingClientRect(),H=W.innerHeight;
+  if(!(r.width>8&&r.height>8&&r.bottom>0&&r.top<H))return false;
+  for(var c=0;c<3;c++)for(var i=0;i<9;i++){var x=r.left+r.width*(0.2+0.3*c),yy=r.top+6+(r.height-12)*i/8;if(yy<0||yy>H)continue;
+    var st=D.elementsFromPoint(x,yy);for(var j=0;j<st.length;j++){if(g.contains(st[j]))continue;if(card(st[j]))return true;break}}
+  return false}
+/* ---- the scroller that moves the map (phones: the page; desktop: the map frame when it scrolls) ---- */
+function scroller(){var rt=D.getElementById('m3Route'),f=D.getElementById('pmmFrame');
+  if(f&&rt&&f.contains(rt)&&f.scrollHeight>f.clientHeight+2){var cs=getComputedStyle(f);if(/(auto|scroll)/.test(cs.overflowY)){var q=f.getBoundingClientRect();
+    return {get:function(){return f.scrollTop},set:function(y){f.scrollTop=y},max:f.scrollHeight-f.clientHeight,top:q.top,bot:q.bottom,h:f.clientHeight}}}
+  var se=D.scrollingElement||DE;return {get:function(){return W.pageYOffset},set:function(y){try{W.scrollTo({top:y,left:W.pageXOffset,behavior:'instant'})}catch(e){W.scrollTo(W.pageXOffset,y)}},
+    max:se.scrollHeight-W.innerHeight,top:0,bot:W.innerHeight,h:W.innerHeight}}
+function mapUp(){var mv=D.getElementById('mv');return !!mv&&!mv.classList.contains('hid')&&mv.getClientRects().length>0&&!D.getElementById('m3Room')&&!DE.classList.contains('m3-room-on')&&
+  (typeof G==='undefined'||!G||G.v==='m')&&D.visibilityState!=='hidden'}
+/* the item to keep on screen: the library after the room, else the route item nearest the middle of the view */
+function anchorRect(S,why){var e=null;if(why==='room')e=D.querySelector('#m3Route .m3-lib')||D.querySelector('#pmmMap [data-pmm-tier="lib"]');
+  if(e&&e.getClientRects().length)return e.getBoundingClientRect();var mid=(S.top+S.bot)/2,best=null,bd=1e9;
+  D.querySelectorAll('#m3Route .m3-st:not(.mlm-ghost),#m3Route .m3-lib').forEach(function(x){var q=x.getBoundingClientRect();if(!q.height||q.bottom<S.top||q.top>S.bot)return;var d=Math.abs(q.top+q.height/2-mid);if(d<bd){bd=d;best=q}});return best}
+/* seat: the smallest move that clears the gauge column for every yield rule; geometric pre-pass for the route items (they move with the
+   scroller), then GFIX44's own hit test at the real position (cards / rows / fixed layers do not move with it) */
+function seat(why,noC){B.n.try++;var t0=now();try{
+  if(!mapUp())return 'nomap';var a=rail();if(!a)return 'norail';
+  var S=scroller(),y0=S.get(),L=[].map.call(D.querySelectorAll(LIST),function(e){return e.getBoundingClientRect()}).filter(function(q){return q.width&&q.height});
+  var hitAt=function(d){for(var i=0;i<L.length;i++){var q=L[i];if(Math.min(q.right,a.right+4)-Math.max(q.left,a.left-4)>0&&Math.min(q.bottom-d,a.bottom+4)-Math.max(q.top-d,a.top-4)>0)return true}return false};
+  if(!hitAt(0)&&!gfxBlocked()){B.n.clear++;return 'clear'}
+  var ar=anchorRect(S,why),bt=S.top+56,bb=S.bot-96,keep=ar&&(ar.top+ar.height/2)>=bt&&(ar.top+ar.height/2)<=bb;
+  var LIM=Math.round(S.h*0.45),got=null,n=0;
+  for(var s=8;s<=LIM&&got===null;s+=8)for(var k=0;k<2&&got===null;k++){var d=k?-s:s,y=y0+d;if(y<0||y>S.max)continue;
+    if(keep){var c=ar.top+ar.height/2-d;if(c<bt||c>bb)continue}
+    if(hitAt(d))continue;n++;S.set(y);if(Math.abs(S.get()-y)>1)continue;if(!gfxBlocked())got=d}
+  if(got===null){S.set(y0);
+    /* no small move clears it (the top of the route: the camp card, the library itself in the column): the map goes back to the learner's
+       place, the view the map lands on (MAPAB / PMM explicit centre on Navi), which never yields (GAUGE2 rendered all maps); then seated there */
+    if(!noC&&typeof W._pmmCenter==='function'){B.n.centre=(B.n.centre||0)+1;try{W._pmmCenter(true)}catch(e){oops('centre',e)}
+      if(Math.abs(S.get()-y0)>1){var r2=seat(why+'>c',1);B.last=B.last||{};B.last.centre=1;return r2==='clear'?'centre':'centre+'+r2}}
+    B.n.none++;B.last={why:why,res:'none',n:n,ms:now()-t0};return 'none'}
+  B.n.seat++;B.last={why:why,res:'seat',d:got,n:n,ms:now()-t0};
+  return 'seat'}catch(e){oops('seat',e);return 'err'}}
+/* ---- entries ---- */
+function log(x){try{B.log.push(Math.round(performance.now())+' '+x);if(B.log.length>16)B.log.shift()}catch(e){}}
+var ENT=null;
+/* the yield classes follow the seated view at once (the room's own cover counted for GFIX44 until its next 700 ms check) */
+function refresh(){try{if(W._MLM&&typeof W._MLM.altYield==='function')W._MLM.altYield()}catch(e){oops('mlm',e)}
+  try{if(W._gfx&&typeof W._gfx.check==='function')W._gfx.check()}catch(e){oops('gfx',e)}
+  try{var a=rail(),hit=false;if(a)D.querySelectorAll('#m3Route .mc-lab .pl').forEach(function(e){var q=e.getBoundingClientRect();if(q.width&&Math.min(q.right,a.right+4)-Math.max(q.left,a.left-4)>0&&Math.min(q.bottom,a.bottom+4)-Math.max(q.top,a.top-4)>0)hit=true});
+    if(!hit&&DE.classList.contains('mapcon-ay'))DE.classList.remove('mapcon-ay')}catch(e){}}
+function pass(e,tag){if(LASTIN>e.t){B.n.skip++;log(e.why+' '+tag+' skip (input)');return}var r=seat(e.why);B.lastRes=r;log(e.why+' '+tag+' '+r);
+  if(r==='seat'||r==='clear'||r.indexOf('centre')===0)refresh()}
+function entry(why,now0){var t=now();
+  /* the map coming back right after the room closed is the same arrival */
+  if(why==='map'&&ENT&&ENT.why==='room'&&t-ENT.t<2500)return;
+  B.n.entry++;var e=ENT={why:why,t:t};log('entry '+why);
+  /* the room: in the same frame as the close; other entries: only the settle passes (the map's own landing scroll runs first) */
+  if(why==='room'&&now0)pass(e,'0');
+  /* again once the map has settled (MAP3 re-render, LIBX hold, Navi): only while a yield rule is on */
+  [700,1600].forEach(function(ms){setTimeout(function(){if(ENT===e&&yielding())pass(e,String(ms))},ms)})}
+function roomNow(){return DE.classList.contains('m3-room-on')||!!D.getElementById('m3Room')}
+var ROOM=roomNow();
+/* a room that closes because a book opens from it (MAP3 openBook: _MAP3.n.open++; LIBT / NAVIBOOK: sessionStorage pm_libt_last) is not an
+   arrival on the map: the stage opens next. Every other close is seated in the same frame (MutationObserver microtask, before paint). */
+var OPEN0=0;function opens(){try{return +(W._MAP3&&W._MAP3.n&&W._MAP3.n.open)||0}catch(e){return 0}}
+function libtNow(){try{var x=JSON.parse(sessionStorage.getItem('pm_libt_last')||'null');return !!x&&now()-x.t<1500}catch(e){return false}}
+function roomChk(){var r=roomNow();if(!ROOM&&r)OPEN0=opens();
+  if(ROOM&&!r){if(opens()>OPEN0||libtNow()){B.n.book=(B.n.book||0)+1;log('room closed for a book')}else entry('room',true)}ROOM=r}
+try{var mo=new MutationObserver(roomChk);mo.observe(DE,{attributes:true,attributeFilter:['class']});
+  var bo=function(){if(D.body)mo.observe(D.body,{childList:true});else setTimeout(bo,50)};bo()}catch(e){oops('mo',e)}
+var UP=0;
+setInterval(function(){try{var u=mapUp()?1:0;if(u&&!UP&&!ROOM)entry('map',false);UP=u}catch(e){}},300);
+})();
+</script>
+<!-- /GSEAT -->
 </body>
 </html>
