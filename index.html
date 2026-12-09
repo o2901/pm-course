@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.20g'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.22m'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -74423,6 +74423,83 @@ html.syl48 .tp-revl,html.syl48 #tpOv .tp-nw{display:none!important}
 })();
 </script>
 <!-- /SYL48 -->
+<!-- GL47 -->
+<style id="gl47Css">
+/* GL47: the longer gauge (phones). The box grows; the art is a 3-slice of its own image on .mlm-gb::before (caps unscaled, shaft stretched); channel + marker keep their px insets */
+html.gl47-on .pmm-alt.mlm-ga>.mlm-g.gl47,html.gl47-on #cl45Alt>.mlm-g.gl47{height:var(--gl47h,196px)}
+html.gl47-on .mlm-g.gl47>.mlm-gb{width:var(--gl47w)}
+html.gl47-on .mlm-g.gl47 .mlm-gi{visibility:hidden}
+html.gl47-on .mlm-g.gl47>.mlm-gb::before{content:"";position:absolute;inset:0;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:var(--gl47tp) 0 var(--gl47bp) 0;
+  border-image-source:var(--gl47src);border-image-slice:var(--gl47ct) 0 var(--gl47cb) 0 fill;border-image-width:var(--gl47tp) 0 var(--gl47bp) 0;border-image-repeat:stretch;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));pointer-events:none}
+html.gl47-on .mlm-g.gl47 .mlm-ch{top:var(--gl47t);bottom:var(--gl47b)}
+html.gl47-on .mlm-g.gl47 .mlm-mk{bottom:calc(var(--gl47b) + var(--v,0) * (100% - var(--gl47t) - var(--gl47b)))}
+</style>
+<script id="gl47Js">
+/* GL47 (backlog row 182, owner 08/12 02:2x "you forgot to make the gauge longer"): a LONGER world progress gauge on phones, the SAME art.
+   .mlm-g (40 x 196, MAPLM44 / CL45 K1) grows down its column to the first real obstacle below it at map scroll top (group pill, station hit area,
+   library, Guild landmark + plate, Continue row, dock; tray circles too unless they follow) minus 6 px, never shorter than 196, never above 1.8x.
+   Only the shaft stretches: a 3-slice of the gauge's own image (border-image on .mlm-gb::before, the img's src read at run time, so a bought
+   gauge skin stretches too); the caps keep their pixel height, the emblem, marker and value pill keep their size; the fill channel and the
+   marker keep their pixel insets from the caps (--gl47t / --gl47b from the art's own % insets x the old 186 px box), so the fill fraction
+   and the marker follow the longer shaft. Phones only (map view width < 700). Under ?st2=0 tray46's circles follow the gauge (its own
+   re-seat path: key cleared + one resize). r2 08/12: route items no longer cap the length (owner: "extend the gauge"); ?gl47r1=1 = the r1 rule. Kill: flag GL47ON 0, ?gl47=0 = today's 196 px. Handle window._gl47. ASCII only. */
+(function(){'use strict';var W=window,D=document,DE=D.documentElement;if(W._gl47)return;
+var ON=/*GL47ON*/1/*/GL47ON*/;try{if(/[?&]gl47=0(&|#|$)/.test(String(location.search||''))||W._GL47===0)ON=0}catch(e){}
+var G=W._gl47={v:'gl47.3',r1:/[?&]gl47r1=1(&|#|$)/.test(String(location.search||'')),on:!!ON,h:0,why:'',n:{set:0,tray:0,err:0},err:''};if(!ON)return;
+var OLD=196,GB0=186,MAX=Math.round(OLD*1.8);
+/* the caps (art px of the 660 px tall art: top cap with the window's round end, bottom cap with its round end), read from the art 08/12;
+   an unknown art (a gauge skin) uses 17 % of its height for each cap */
+var CAP={'alt-g1-a':[140,110],'alt-g1-b':[100,120],'alt-g1-c':[90,95],'alt-g1-d':[100,100],'alt-g1-k':[120,120]};
+function vis(e){try{if(!e||!e.isConnected||!e.getClientRects().length)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}catch(x){return false}}
+function phone(){var mv=D.getElementById('mv'),w=mv&&mv.getClientRects().length?mv.getBoundingClientRect().width:W.innerWidth;return !DE.classList.contains('dsk-on')&&!DE.classList.contains('pmm-dsk')&&w<700}
+function gauges(){return [].filter.call(D.querySelectorAll('.pmm-alt.mlm-ga>.mlm-g,#cl45Alt>.mlm-g'),function(g){return g.isConnected})}
+function capOf(src,nh){var m=/(alt-g1-[a-z0-9]+)\.webp/.exec(src||''),c=m&&CAP[m[1]];return c?c:[Math.round(nh*0.17),Math.round(nh*0.17)]}
+/* the column under the gauge: obstacles in its x range, in page coordinates at scroll top (the gauge is fixed: what is under it at the map's start) */
+var OBS='#m3Route .m3-sg,#m3Route .m3-st:not(.mlm-ghost),#m3Route .m3-lib,#m3Route .m3-libl,#m3Route .m3-full,#m3Route .st2-tp,#pmmMap .pmm-node,#pmmMap .m2-lab,#pmmMap .pmm-lab,#pmmMap .m2-sign,#sg .j-ic,#sg .j-num,#sg .m3-kpo,#sg .st2-kpo';
+var FIX='#tshRow,.tsh45-box,#tshBar,.continue-hero,#continue-hero,.pmm-camp,.w8rn-np,#w6dkDock,#bottomNav,.bnav';
+function room(g){var q=g.getBoundingClientRect(),top=q.top,l=q.left-6,r=q.right+6,sy=W.scrollY||0,lim=W.innerHeight,why='screen';
+  var cut=function(y,w){if(y>top+40&&y<lim){lim=y;why=w}};
+  /* r2 (owner 08/12 03:2x "extend the gauge, it helps the feeling of progress"): route items no longer cap it. The gauge is fixed and the
+     route scrolls under it, so every island passes under it at some scroll anyway; only the fixed UI below it (Continue row, dock, bar) does. */
+  if(G.r1)[].forEach.call(D.querySelectorAll(OBS),function(e){if(!vis(e))return;var b=e.getBoundingClientRect();if(b.right<l||b.left>r)return;cut(b.top+sy,(e.className&&String(e.className).split(' ')[0])||e.id)});
+  [].forEach.call(D.querySelectorAll(FIX),function(e){if(!vis(e))return;var b=e.getBoundingClientRect();if(b.right<l||b.left>r)return;cut(b.top,e.id||String(e.className).split(' ')[0])});
+  /* tray circles: obstacles only while they are shown and do not follow (st2 hides them; under st2=0 tray46 re-seats under the gauge) */
+  var k=g.offsetHeight?q.height/g.offsetHeight:1;/* K1 capsule is scaled 1.4 */return {h:Math.max(OLD,Math.min(MAX,Math.floor((lim-6-top)/(k||1)))),why:why,lim:Math.round(lim),k:Math.round(k*100)/100}}
+function dress(g,H){var gb=g.querySelector('.mlm-gb'),gi=g.querySelector('.mlm-gi');if(!gb||!gi)return false;var src=gi.currentSrc||gi.src,nw=gi.naturalWidth,nh=gi.naturalHeight;if(!src||!nw||!nh)return false;
+  var s=GB0/nh,c=capOf(src,nh),st=g.style,w=Math.round(nw*s*10)/10,pt=parseFloat(st.getPropertyValue('--cht'))||12,pb=parseFloat(st.getPropertyValue('--chb'))||12;
+  var set=function(k,v){if(st.getPropertyValue(k)!==v)st.setProperty(k,v)};
+  set('--gl47h',H+'px');set('--gl47w',w+'px');set('--gl47src','url("'+src.replace(/"/g,'%22')+'")');set('--gl47ct',String(c[0]));set('--gl47cb',String(c[1]));
+  set('--gl47tp',Math.round(c[0]*s*10)/10+'px');set('--gl47bp',Math.round(c[1]*s*10)/10+'px');set('--gl47t',Math.round(pt/100*GB0*10)/10+'px');set('--gl47b',Math.round(pb/100*GB0*10)/10+'px');
+  if(!g.classList.contains('gl47'))g.classList.add('gl47');return true}
+function undress(g){if(!g.classList.contains('gl47'))return;g.classList.remove('gl47');['--gl47h','--gl47w','--gl47src','--gl47ct','--gl47cb','--gl47tp','--gl47bp','--gl47t','--gl47b'].forEach(function(k){g.style.removeProperty(k)})}
+var KEY='',HH={};
+function tick(){try{var ph=phone(),l=gauges();
+  if(!ph){l.forEach(undress);DE.classList.remove('gl47-on');G.h=0;return}
+  if(!DE.classList.contains('gl47-on'))DE.classList.add('gl47-on');
+  l.forEach(function(g){var w=g.getAttribute('data-w')||'',k=w+'|'+W.innerWidth+'|'+W.innerHeight+'|'+(DE.classList.contains('st2-trh')?'t':'')+'|'+(D.querySelector('#m3Route .st2-tp')?'p':'');
+    var H=HH[k];if(!H&&(W.scrollY||0)<=4&&!g.classList.contains('gl47')){var r=room(g);H=r.h;G.why=r.why;G.lim=r.lim}
+    if(!H&&!g.classList.contains('gl47')){var r2=room(g);H=r2.h;G.why=r2.why+' (scrolled)';G.lim=r2.lim}
+    if(!H)H=HH[k]||parseFloat(g.style.getPropertyValue('--gl47h'))||OLD;HH[k]=H;
+    if(dress(g,H)){if(G.h!==H){G.h=H;G.n.set++}}});
+  /* gl47.3 (GAUGEFIX 08/12, REG-01): the tray follow runs on EVERY tick, not only when the length changes. Seen 1 in 3 phone loads (maps a and b):
+     tray46 seated its circles while the base had reset html className (gl47-on gone, the gauge 196 for a moment), so the seat stayed under the
+     short gauge; once the gauge was long again the circles sat inside it and the yield rule hid the whole gauge. Cheap: acts only while a circle
+     seat is inside the long gauge, at most 12 re-seats per page. */
+  if(G.h)trayFollow();
+}catch(e){G.n.err++;G.err=String(e&&e.message||e).slice(0,80)}}
+/* tray46 (st2=0): its seat sits under the gauge (compute: gauge bottom + 10) but is computed once per key; clear the key and send one resize */
+var TFW=0;
+function trayFollow(){try{var T=W._tr46;if(!T||!T.on||!T.seat||TFW||G.n.tray>=12||DE.classList.contains('st2-trh')||!DE.classList.contains('gl47-on'))return;var g=gauges()[0];if(!g||!g.classList.contains('gl47'))return;
+  var q=g.getBoundingClientRect(),b=q.bottom;if(!(q.height>OLD+8))return;
+  if(T.seat.y<b+8){T.key='';G.n.tray++;TFW=1;setTimeout(function(){TFW=0;try{SELF=1;W.dispatchEvent(new Event('resize'))}catch(e){}},60)}}catch(e){}}
+var SELF=0;
+G.tick=tick;G.room=function(){var g=gauges()[0];return g?room(g):null};
+setInterval(tick,500);W.addEventListener('resize',function(){if(SELF){SELF=0;return}HH={};setTimeout(tick,120)});
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',tick);else tick();
+})();
+</script>
+<!-- /GL47 -->
 <!-- MAPCON -->
 <style id="mapconCss">
 /* MAPCON (row 210): every rule is scoped under html.mapcon-num / html.mapcon-lab (set by the script only while the item is on; the kill build sets none) */
@@ -74450,15 +74527,13 @@ html.mapcon-lab #m3Route .mc-lab.mc-U .pl,html.mapcon-lab #m3Route .mc-lab.mc-B 
    and its 44 px target, over a soft glow in its region colour, like the D planets (owner approved B preview 08/12: no discs, d-style glow) */
 html.mapcon-num #m3Route .m3-st:not(.mlm-ghost){background:radial-gradient(circle,color-mix(in srgb,var(--zc,#ffd678) 30%,transparent) 0,color-mix(in srgb,var(--zc,#ffd678) 10%,transparent) 48%,transparent 70%)!important;border-color:transparent!important}
 html.mapcon-num #m3Route .m3-st.st-done:not(.mlm-ghost){background:radial-gradient(circle,rgba(255,214,120,.34) 0,rgba(255,214,120,.1) 48%,transparent 70%)!important}
+/* REG-02 (owner 08/12 21:2x, row 215; MAPCON10 1.10.46.22m): every map draws its route stations like the space map D. No waypoint marker of its own:
+   a station in progress = the MARKS45 segmented (dashed) arc, the done parts lit, the next part breathing; done = the whole arc lit and glowing
+   with the star on it, over the soft glow in the region colour (gold when done). The A / B / C waypoint diamond and its dark disc are gone */
 /* lab, compact (phone route, set by the script): same glass caption, title only, smaller type and pad so 15 captions fit beside their stations */
 html.mapcon-lab #m3Route .mc-cpt .mc-lab small{display:none}
 html.mapcon-lab #m3Route .mc-cpt .mc-lab .pl{padding:2px 5px 3px;border-radius:calc(var(--mc-br,8px) * .75)}
 html.mapcon-lab #m3Route .mc-cpt .mc-lab b{overflow-wrap:normal;word-break:normal;font-size:max(10px,calc(var(--mc-bfs,11.5px) * .8));line-height:1.18;font-weight:var(--mc-bfw,600)}
-/* num, route on the painted worlds A / B / C: the art does not mark every station, so the station keeps a waypoint in the map's own sign glyph
-   (the region diamond of its group sign, region colour, light rim); done = gold diamond. D keeps the planet glow only (every planet is the station) */
-html.mapcon-num #m3Route:not(.m3-d) .m3-st:not(.mlm-ghost)::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;transform:rotate(45deg);border-radius:2.5px;background:var(--zc,#ffd678);border:1.5px solid rgba(255,255,255,.88);box-shadow:0 0 0 1.5px rgba(10,12,24,.5),0 0 10px 2px color-mix(in srgb,var(--zc,#ffd678) 65%,transparent);pointer-events:none;z-index:1}
-html.mapcon-num #m3Route:not(.m3-d) .m3-st.st-done:not(.mlm-ghost)::after{background:#ffd678;border:1.5px solid #fff3c4}
-html.mapcon-num #m3Route:not(.m3-d) .m3-st:not(.mlm-ghost){background:radial-gradient(circle,rgba(10,12,24,.42) 0,rgba(10,12,24,.22) 40%,color-mix(in srgb,var(--zc,#ffd678) 22%,transparent) 52%,transparent 72%)!important}
 /* the altimeter steps aside while a caption is under it (set by the script, like MAPLM over route stations) */
 html.mapcon-lab.mapcon-ay #pmmMap .pmm-alt{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 html.mapcon-lab #m3Route .mc-cpt .mc-lab .mc-tl{display:none}
@@ -74655,82 +74730,5 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',soon);else soo
 })();
 </script>
 <!-- /MAPCON -->
-<!-- GL47 -->
-<style id="gl47Css">
-/* GL47: the longer gauge (phones). The box grows; the art is a 3-slice of its own image on .mlm-gb::before (caps unscaled, shaft stretched); channel + marker keep their px insets */
-html.gl47-on .pmm-alt.mlm-ga>.mlm-g.gl47,html.gl47-on #cl45Alt>.mlm-g.gl47{height:var(--gl47h,196px)}
-html.gl47-on .mlm-g.gl47>.mlm-gb{width:var(--gl47w)}
-html.gl47-on .mlm-g.gl47 .mlm-gi{visibility:hidden}
-html.gl47-on .mlm-g.gl47>.mlm-gb::before{content:"";position:absolute;inset:0;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:var(--gl47tp) 0 var(--gl47bp) 0;
-  border-image-source:var(--gl47src);border-image-slice:var(--gl47ct) 0 var(--gl47cb) 0 fill;border-image-width:var(--gl47tp) 0 var(--gl47bp) 0;border-image-repeat:stretch;
-  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));pointer-events:none}
-html.gl47-on .mlm-g.gl47 .mlm-ch{top:var(--gl47t);bottom:var(--gl47b)}
-html.gl47-on .mlm-g.gl47 .mlm-mk{bottom:calc(var(--gl47b) + var(--v,0) * (100% - var(--gl47t) - var(--gl47b)))}
-</style>
-<script id="gl47Js">
-/* GL47 (backlog row 182, owner 08/12 02:2x "you forgot to make the gauge longer"): a LONGER world progress gauge on phones, the SAME art.
-   .mlm-g (40 x 196, MAPLM44 / CL45 K1) grows down its column to the first real obstacle below it at map scroll top (group pill, station hit area,
-   library, Guild landmark + plate, Continue row, dock; tray circles too unless they follow) minus 6 px, never shorter than 196, never above 1.8x.
-   Only the shaft stretches: a 3-slice of the gauge's own image (border-image on .mlm-gb::before, the img's src read at run time, so a bought
-   gauge skin stretches too); the caps keep their pixel height, the emblem, marker and value pill keep their size; the fill channel and the
-   marker keep their pixel insets from the caps (--gl47t / --gl47b from the art's own % insets x the old 186 px box), so the fill fraction
-   and the marker follow the longer shaft. Phones only (map view width < 700). Under ?st2=0 tray46's circles follow the gauge (its own
-   re-seat path: key cleared + one resize). r2 08/12: route items no longer cap the length (owner: "extend the gauge"); ?gl47r1=1 = the r1 rule. Kill: flag GL47ON 0, ?gl47=0 = today's 196 px. Handle window._gl47. ASCII only. */
-(function(){'use strict';var W=window,D=document,DE=D.documentElement;if(W._gl47)return;
-var ON=/*GL47ON*/1/*/GL47ON*/;try{if(/[?&]gl47=0(&|#|$)/.test(String(location.search||''))||W._GL47===0)ON=0}catch(e){}
-var G=W._gl47={v:'gl47.3',r1:/[?&]gl47r1=1(&|#|$)/.test(String(location.search||'')),on:!!ON,h:0,why:'',n:{set:0,tray:0,err:0},err:''};if(!ON)return;
-var OLD=196,GB0=186,MAX=Math.round(OLD*1.8);
-/* the caps (art px of the 660 px tall art: top cap with the window's round end, bottom cap with its round end), read from the art 08/12;
-   an unknown art (a gauge skin) uses 17 % of its height for each cap */
-var CAP={'alt-g1-a':[140,110],'alt-g1-b':[100,120],'alt-g1-c':[90,95],'alt-g1-d':[100,100],'alt-g1-k':[120,120]};
-function vis(e){try{if(!e||!e.isConnected||!e.getClientRects().length)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}catch(x){return false}}
-function phone(){var mv=D.getElementById('mv'),w=mv&&mv.getClientRects().length?mv.getBoundingClientRect().width:W.innerWidth;return !DE.classList.contains('dsk-on')&&!DE.classList.contains('pmm-dsk')&&w<700}
-function gauges(){return [].filter.call(D.querySelectorAll('.pmm-alt.mlm-ga>.mlm-g,#cl45Alt>.mlm-g'),function(g){return g.isConnected})}
-function capOf(src,nh){var m=/(alt-g1-[a-z0-9]+)\.webp/.exec(src||''),c=m&&CAP[m[1]];return c?c:[Math.round(nh*0.17),Math.round(nh*0.17)]}
-/* the column under the gauge: obstacles in its x range, in page coordinates at scroll top (the gauge is fixed: what is under it at the map's start) */
-var OBS='#m3Route .m3-sg,#m3Route .m3-st:not(.mlm-ghost),#m3Route .m3-lib,#m3Route .m3-libl,#m3Route .m3-full,#m3Route .st2-tp,#pmmMap .pmm-node,#pmmMap .m2-lab,#pmmMap .pmm-lab,#pmmMap .m2-sign,#sg .j-ic,#sg .j-num,#sg .m3-kpo,#sg .st2-kpo';
-var FIX='#tshRow,.tsh45-box,#tshBar,.continue-hero,#continue-hero,.pmm-camp,.w8rn-np,#w6dkDock,#bottomNav,.bnav';
-function room(g){var q=g.getBoundingClientRect(),top=q.top,l=q.left-6,r=q.right+6,sy=W.scrollY||0,lim=W.innerHeight,why='screen';
-  var cut=function(y,w){if(y>top+40&&y<lim){lim=y;why=w}};
-  /* r2 (owner 08/12 03:2x "extend the gauge, it helps the feeling of progress"): route items no longer cap it. The gauge is fixed and the
-     route scrolls under it, so every island passes under it at some scroll anyway; only the fixed UI below it (Continue row, dock, bar) does. */
-  if(G.r1)[].forEach.call(D.querySelectorAll(OBS),function(e){if(!vis(e))return;var b=e.getBoundingClientRect();if(b.right<l||b.left>r)return;cut(b.top+sy,(e.className&&String(e.className).split(' ')[0])||e.id)});
-  [].forEach.call(D.querySelectorAll(FIX),function(e){if(!vis(e))return;var b=e.getBoundingClientRect();if(b.right<l||b.left>r)return;cut(b.top,e.id||String(e.className).split(' ')[0])});
-  /* tray circles: obstacles only while they are shown and do not follow (st2 hides them; under st2=0 tray46 re-seats under the gauge) */
-  var k=g.offsetHeight?q.height/g.offsetHeight:1;/* K1 capsule is scaled 1.4 */return {h:Math.max(OLD,Math.min(MAX,Math.floor((lim-6-top)/(k||1)))),why:why,lim:Math.round(lim),k:Math.round(k*100)/100}}
-function dress(g,H){var gb=g.querySelector('.mlm-gb'),gi=g.querySelector('.mlm-gi');if(!gb||!gi)return false;var src=gi.currentSrc||gi.src,nw=gi.naturalWidth,nh=gi.naturalHeight;if(!src||!nw||!nh)return false;
-  var s=GB0/nh,c=capOf(src,nh),st=g.style,w=Math.round(nw*s*10)/10,pt=parseFloat(st.getPropertyValue('--cht'))||12,pb=parseFloat(st.getPropertyValue('--chb'))||12;
-  var set=function(k,v){if(st.getPropertyValue(k)!==v)st.setProperty(k,v)};
-  set('--gl47h',H+'px');set('--gl47w',w+'px');set('--gl47src','url("'+src.replace(/"/g,'%22')+'")');set('--gl47ct',String(c[0]));set('--gl47cb',String(c[1]));
-  set('--gl47tp',Math.round(c[0]*s*10)/10+'px');set('--gl47bp',Math.round(c[1]*s*10)/10+'px');set('--gl47t',Math.round(pt/100*GB0*10)/10+'px');set('--gl47b',Math.round(pb/100*GB0*10)/10+'px');
-  if(!g.classList.contains('gl47'))g.classList.add('gl47');return true}
-function undress(g){if(!g.classList.contains('gl47'))return;g.classList.remove('gl47');['--gl47h','--gl47w','--gl47src','--gl47ct','--gl47cb','--gl47tp','--gl47bp','--gl47t','--gl47b'].forEach(function(k){g.style.removeProperty(k)})}
-var KEY='',HH={};
-function tick(){try{var ph=phone(),l=gauges();
-  if(!ph){l.forEach(undress);DE.classList.remove('gl47-on');G.h=0;return}
-  if(!DE.classList.contains('gl47-on'))DE.classList.add('gl47-on');
-  l.forEach(function(g){var w=g.getAttribute('data-w')||'',k=w+'|'+W.innerWidth+'|'+W.innerHeight+'|'+(DE.classList.contains('st2-trh')?'t':'')+'|'+(D.querySelector('#m3Route .st2-tp')?'p':'');
-    var H=HH[k];if(!H&&(W.scrollY||0)<=4&&!g.classList.contains('gl47')){var r=room(g);H=r.h;G.why=r.why;G.lim=r.lim}
-    if(!H&&!g.classList.contains('gl47')){var r2=room(g);H=r2.h;G.why=r2.why+' (scrolled)';G.lim=r2.lim}
-    if(!H)H=HH[k]||parseFloat(g.style.getPropertyValue('--gl47h'))||OLD;HH[k]=H;
-    if(dress(g,H)){if(G.h!==H){G.h=H;G.n.set++}}});
-  /* gl47.3 (GAUGEFIX 08/12, REG-01): the tray follow runs on EVERY tick, not only when the length changes. Seen 1 in 3 phone loads (maps a and b):
-     tray46 seated its circles while the base had reset html className (gl47-on gone, the gauge 196 for a moment), so the seat stayed under the
-     short gauge; once the gauge was long again the circles sat inside it and the yield rule hid the whole gauge. Cheap: acts only while a circle
-     seat is inside the long gauge, at most 12 re-seats per page. */
-  if(G.h)trayFollow();
-}catch(e){G.n.err++;G.err=String(e&&e.message||e).slice(0,80)}}
-/* tray46 (st2=0): its seat sits under the gauge (compute: gauge bottom + 10) but is computed once per key; clear the key and send one resize */
-var TFW=0;
-function trayFollow(){try{var T=W._tr46;if(!T||!T.on||!T.seat||TFW||G.n.tray>=12||DE.classList.contains('st2-trh')||!DE.classList.contains('gl47-on'))return;var g=gauges()[0];if(!g||!g.classList.contains('gl47'))return;
-  var q=g.getBoundingClientRect(),b=q.bottom;if(!(q.height>OLD+8))return;
-  if(T.seat.y<b+8){T.key='';G.n.tray++;TFW=1;setTimeout(function(){TFW=0;try{SELF=1;W.dispatchEvent(new Event('resize'))}catch(e){}},60)}}catch(e){}}
-var SELF=0;
-G.tick=tick;G.room=function(){var g=gauges()[0];return g?room(g):null};
-setInterval(tick,500);W.addEventListener('resize',function(){if(SELF){SELF=0;return}HH={};setTimeout(tick,120)});
-if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',tick);else tick();
-})();
-</script>
-<!-- /GL47 -->
 </body>
 </html>
