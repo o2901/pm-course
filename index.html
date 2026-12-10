@@ -21289,7 +21289,7 @@ const DB_URL=_isLocalDev?'':(_DB_BASE+'?src='+_envSrc);
 //   • MAJOR (first)  - a huge change / redesign.
 // _checkForNewVersion() re-fetches the deployed file and compares its APP_VERSION to ours via
 // cmpVersion() (segment-wise numeric compare), so clients on an older build get the refresh prompt.
-const APP_VERSION='1.10.46.25l'/*S43W0V 1.10.41.4*/;
+const APP_VERSION='1.10.46.26g'/*S43W0V 1.10.41.4*/;
 // === Staging banner: renders ONLY on a Vercel preview host; never on production or localhost ===
 function _mountStagingBadge(){
   if(!_isStaging||document.getElementById('stagingBadge'))return;
@@ -75087,5 +75087,143 @@ R.st=function(){return {lb:R.lb,pre:R.pre,go:DE.classList.contains('libx-go'),op
 })();
 </script>
 <!-- /LIBX -->
+<!-- GSEAT2 -->
+<script id="gseat2Js">
+/* GSEAT2 (backlog row 223, REG-01; extends GSEAT row 221 as its own layer): after a book or library exit the map returns to the learner's
+   place and the long gauge stays visible.
+   Cause (GAUGE5 10/12, rendered on trunk 1.10.46.25l): leaving a book opened from the library goes back to the room (LIBX); the room was
+   reopened over a map that had just been rendered at the page top (y 0). Closing it puts the map back at y 0 (MAP3 / LIBX restore the
+   scroll of that open time), the route top, where the 353 px gauge column holds the top camp card / stations: the MAPLM44 safe yield
+   (and GFIX44) fade the whole gauge out. The learner's own close tap counts as "the learner moved the map" for the map's landing centre
+   (MAPAB / SJ41), and LIBT keep puts the map back on the library place (route top) for up to 8 s after the landing, so nothing brings
+   the map to a place where the gauge shows (on c / navy GSEAT's seat is put back by that keep); GSEAT's seat ran while LIBX still held the map (nomap) and its
+   centre call did not move it.
+   Fix: on every arrival on the map after a book or library exit (the room closes onto the map, not for a book; or the map comes up
+   after a book that was opened from the library) this layer watches the settled map for 4 s (and at least 20 checks of the shown map, 120 ms apart, when the device is busy; 15 s at most). When a yield rule hides the gauge, the map
+   is seated by the smallest scroll that clears all three yield rules (tested with the rules' own checks: MAPLM44 altYield, GFIX44 check,
+   MAPCON caption test; <= 45% of the view, the item the learner looked at stays on screen). When none does, or the map sits at its very
+   top (y 0) after a book, the map goes back to the learner's place (Navi in the middle of the visible map band, the view every first
+   landing gets) and is seated there. Never after the learner touched, clicked, scrolled or pressed a key since the arrival, nor after a scroll (wheel, touch drag, scroll key) made after the exit tap and in the 15 s before the arrival (a busy phone runs the arrival late). The yield rules
+   are not changed (while the learner scrolls, a station or card under the gauge still makes it step aside).
+   Kill: flag GSEAT2ON 0 (kill build), ?gseat2=0, window._GSEAT2=0 before load. Handle window._GSEAT2. ASCII only, no em / en dash. */
+(function(){'use strict';var W=window,D=document,DE=D.documentElement;
+var ON=/*GSEAT2ON*/1/*/GSEAT2ON*/;try{if(/[?&]gseat2=0(&|#|$)/.test(String(location.search||''))||W._GSEAT2===0)ON=0}catch(e){}
+var B=W._GSEAT2={v:'gseat2v6',on:!!ON,n:{arr:0,tick:0,ok:0,seat:0,centre:0,none:0,skip:0,book:0,top:0},last:null,err:0,log:[]};
+if(!ON){DE.classList.add('gseat2-off');return}
+DE.classList.add('gseat2-on');
+function now(){return Date.now()}
+function oops(w,e){B.err++;try{B.log.push(w+': '+String(e&&e.message||e).slice(0,80));if(B.log.length>20)B.log.shift()}catch(x){}}
+function log(x){try{B.log.push(Math.round(performance.now())+' '+x);if(B.log.length>20)B.log.shift()}catch(e){}}
+/* ---- the learner's own hand wins ---- */
+var LASTIN=0,LASTSC=0,FWD=0,SKEY=/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| |Spacebar)$/;
+['touchstart','pointerdown','wheel','keydown'].forEach(function(t){D.addEventListener(t,function(){if(!FWD)LASTIN=now()},{capture:true,passive:true})});
+/* a scroll the learner starts while the map is still coming back (room closing, Back) counts too: wheel, a touch drag, a scroll key */
+['wheel','touchmove','keydown'].forEach(function(t){D.addEventListener(t,function(ev){if(FWD)return;if(t==='keydown'&&!SKEY.test(String(ev.key||'')))return;LASTSC=now()},{capture:true,passive:true})});
+/* only a scroll AFTER the learner's exit action (the close / Back tap, Escape, the browser Back) counts: browsing the shelf before it does not */
+var EXIT=0;D.addEventListener('click',function(){if(!FWD)EXIT=now()},{capture:true,passive:true});D.addEventListener('keydown',function(ev){if(!FWD&&String(ev.key||'')==='Escape')EXIT=now()},{capture:true,passive:true});
+W.addEventListener('popstate',function(){EXIT=now()});
+var SCWIN=15000;function scrolled(t){return LASTSC>EXIT&&LASTSC>t-SCWIN}
+/* GSEAT (row 221) guards on its own input clock from its entry on; a learner scroll just before that entry is handed to it (a no-op wheel,
+   deltaY 0, marked) so its late seat does not move the map after the learner's hand either */
+var GE=-1;function fwdGseat(){try{var g=W._GSEAT,n=g&&g.n?+g.n.entry||0:0;if(GE<0){GE=n;return}if(n!==GE){GE=n;if(scrolled(now())){var t0=now();setTimeout(function(){fwdNow(t0)},16);log('gseat entry after a learner scroll: input handed on')}}}catch(e){oops('fwd',e)}}
+/* strictly after GSEAT's entry clock (its guard is input time > entry time) */
+function fwdNow(t0){if(now()<=t0){setTimeout(function(){fwdNow(t0)},8);return}FWD=1;
+  try{var ev;try{ev=new WheelEvent('wheel',{deltaY:0,bubbles:true,cancelable:false})}catch(x){ev=D.createEvent('Event');ev.initEvent('wheel',true,false)}ev._gseat2=1;D.dispatchEvent(ev)}finally{FWD=0}
+  B.n.fwd=(B.n.fwd||0)+1}
+/* ---- the yield rules, read through their own checks ---- */
+function yielding(){return DE.classList.contains('mlm-ay')||DE.classList.contains('gfx-ay')||DE.classList.contains('mapcon-ay')}
+function rail(){var a=D.querySelector('#pmmMap .pmm-alt');if(!a||!a.getClientRects().length)return null;var r=a.getBoundingClientRect();return r.width>8&&r.height>8?r:null}
+function capHit(){var a=rail(),hit=false;if(!a)return false;D.querySelectorAll('#m3Route .mc-lab .pl').forEach(function(e){var q=e.getBoundingClientRect();
+  if(q.width&&Math.min(q.right,a.right+4)-Math.max(q.left,a.left-4)>0&&Math.min(q.bottom,a.bottom+4)-Math.max(q.top,a.top-4)>0)hit=true});return hit}
+/* re-run every rule at the current view (synchronous: no paint in between); true = the gauge shows */
+function rules(){try{if(W._MLM&&typeof W._MLM.altYield==='function')W._MLM.altYield()}catch(e){oops('mlm',e)}
+  try{if(W._gfx&&typeof W._gfx.check==='function')W._gfx.check()}catch(e){oops('gfx',e)}
+  try{if(DE.classList.contains('mapcon-ay')&&!capHit())DE.classList.remove('mapcon-ay')}catch(e){}
+  return !yielding()}
+/* ---- the scroller that moves the map (phones: the page; desktop: the map frame when it scrolls) ---- */
+function scroller(){var rt=D.getElementById('m3Route'),f=D.getElementById('pmmFrame');
+  if(f&&rt&&f.contains(rt)&&f.scrollHeight>f.clientHeight+2){var cs=getComputedStyle(f);if(/(auto|scroll)/.test(cs.overflowY)){var q=f.getBoundingClientRect();
+    return {fr:1,get:function(){return f.scrollTop},set:function(y){f.scrollTop=y},max:f.scrollHeight-f.clientHeight,top:Math.max(0,q.top),bot:Math.min(W.innerHeight,q.bottom),h:f.clientHeight}}}
+  var se=D.scrollingElement||DE;return {fr:0,get:function(){return W.pageYOffset},set:function(y){try{W.scrollTo({top:y,left:W.pageXOffset,behavior:'instant'})}catch(e){W.scrollTo(W.pageXOffset,y)}},
+    max:se.scrollHeight-W.innerHeight,top:0,bot:W.innerHeight,h:W.innerHeight}}
+function mapUp(){var mv=D.getElementById('mv');return !!mv&&!mv.classList.contains('hid')&&mv.getClientRects().length>0&&!D.getElementById('m3Room')&&!DE.classList.contains('m3-room-on')&&
+  !DE.classList.contains('libx-hold')&&(typeof G==='undefined'||!G||G.v==='m')&&D.visibilityState!=='hidden'&&!!D.getElementById('m3Route')}
+/* the visible map band: phone = under the app bar, above the camp card / dock; desktop = the part of the frame on screen */
+function band(S){if(S.fr)return {t:S.top,b:S.bot};var V=null;try{V=_pmmVars()}catch(e){}var cp=D.querySelector('#pmmMap .pmm-camp'),
+  ct=cp&&cp.getClientRects().length?cp.getBoundingClientRect().top:W.innerHeight-(V?V.dock:70)-190;return {t:V?V.hd:56,b:Math.min(W.innerHeight-(V?V.dock:70),ct)-12}}
+/* the learner's place on the map: the route Navi (MAPAB), else the current stop */
+function navi(){var a=['#m3Route .mab-navi','#pmmMap .m2-navi.cur:not(.mab-away)','#pmmMap .pmm-node.cur'];
+  for(var i=0;i<a.length;i++){var e=D.querySelector(a[i]);if(e&&e.getClientRects().length){var q=e.getBoundingClientRect();if(q.width||q.height)return e}}return null}
+function midOf(e){var q=e.getBoundingClientRect();return q.top+q.height/2}
+/* seat: the smallest move from here that the rules accept, keeping the anchor (Navi or the item in view) inside the band */
+function seat(S,anc){var y0=S.get(),bd=band(S),LIM=Math.round(S.h*0.45),c0=anc?midOf(anc):null;
+  for(var s=8;s<=LIM;s+=8)for(var k=0;k<2;k++){var d=k?-s:s,y=y0+d;if(y<0||y>S.max)continue;
+    if(c0!==null){var c=c0-d;if(c<bd.t+24||c>bd.b-24)continue}
+    S.set(y);if(Math.abs(S.get()-y)>1)continue;if(rules())return d}
+  S.set(y0);rules();return null}
+/* the item the learner looked at: the library after a library visit, else the route item nearest the middle of the view */
+function inView(S,why){var e=null;if(why==='room'){e=D.querySelector('#m3Route .m3-lib');if(e&&e.getClientRects().length){var q=e.getBoundingClientRect();if(q.bottom>S.top&&q.top<S.bot)return e}}
+  var mid=(S.top+S.bot)/2,best=null,bd=1e9;D.querySelectorAll('#m3Route .m3-st:not(.mlm-ghost),#m3Route .m3-lib').forEach(function(x){var q=x.getBoundingClientRect();
+    if(!q.height||q.bottom<S.top||q.top>S.bot)return;var d=Math.abs(q.top+q.height/2-mid);if(d<bd){bd=d;best=x}});return best}
+/* back to the learner's place: Navi in the middle of the band (the first landing view); else the map's own explicit centre (PMM core) */
+function centre(S){var y0=S.get(),e=navi();
+  if(e){var bd=band(S),y=Math.max(0,Math.min(S.max,Math.round(y0+midOf(e)-(bd.t+(bd.b-bd.t)*0.5))));if(Math.abs(y-y0)>=2){S.set(y);if(Math.abs(S.get()-y0)>1)return true}}
+  if(typeof W._pmmCenter==='function'){try{W._pmmCenter(true)}catch(x){oops('centre',x)}if(Math.abs(S.get()-y0)>1)return true}
+  return false}
+/* LIBT keep (coordinator 28/11) puts the map back on the place caught when the book opened (by its map node, up to 8 s after the landing).
+   At the route top that place is the library itself inside the gauge column, so it would undo the seat: once this layer has placed the map,
+   that keep ends the way the keep ends itself (LIBT kpEnd, same fields), as it does when the learner touches the map */
+function keepOff(){try{var L=W._LIBT,K=L&&L.KP;if(!K||!K.arm)return;K.tm.forEach(clearTimeout);K.tm=[];if(K.iv){clearInterval(K.iv);K.iv=0}
+  if(K.mo){try{K.mo.disconnect()}catch(e){}K.mo=null}if(K.hold){K.hold=0;try{if(W._SJ41&&K.land)W._SJ41.mov=1}catch(e){}}K.arm=null;if(L.n)L.n.kend='gseat2';B.n.keep=(B.n.keep||0)+1}catch(e){oops('keep',e)}}
+/* one pass on the settled map */
+function fix(A){var S=scroller(),y0=S.get();B.n.tick++;
+  var top=A.book&&!S.fr&&y0<=2&&S.max>S.h;
+  if(!top&&rules())return 'ok';
+  if(!top){var a=inView(S,A.why),d=seat(S,a);if(d!==null){keepOff();B.n.seat++;return 'seat '+d}}
+  if(top)B.n.top++;
+  if(centre(S)){keepOff();B.n.centre++;if(rules())return 'centre';var d2=seat(S,navi());if(d2!==null){B.n.seat++;return 'centre+seat '+d2}return 'centre (yield stays)'}
+  if(top&&rules())return 'ok (top, no Navi)';
+  B.n.none++;return 'none'}
+/* v6 (GAUGE8 10/12): after a book exit the main thread is busy for seconds (back to back tasks, then the route caption placement:
+   5 to 8 s at 375); timers starve there, so a timer-only watch first looked at the map after that block, at the moment the learner
+   sees it. The watch now also acts in its own observer callback, in the same task as the change and before paint: at the arrival when
+   the map is up, when the LIBX hold lifts (the map was re-rendered in that task) and when a yield class comes on; animation frame and
+   timer ticks (>= 100 ms apart) do the rest. LIBT keep puts the map back on the library place (inside the gauge column) after the map
+   has been seated: on a book arrival it ends once this layer or GSEAT (row 221) has moved the map or the map yields. */
+var ARR=null,INFIX=0;
+function gmoves(){try{var g=W._GSEAT,n=g&&g.n;return n?(+n.seat||0)+(+n.centre||0):0}catch(e){return 0}}
+function tick(A,src){if(ARR!==A||A.done||INFIX)return;var t=now(),dt=t-A.t;if(src!=='mo'&&src!=='arr'&&t-(A.last||0)<100)return;A.last=t;
+  if((dt>4000&&A.up>=20)||dt>15000){A.done=1;return}
+  if(LASTIN>A.t||scrolled(A.t)){B.n.skip++;A.done=1;log(A.why+' skip (input)');return}
+  if(!mapUp())return;A.up=(A.up||0)+1;INFIX=1;
+  try{if(A.bk){var gm=gmoves();if(gm!==A.g0){A.g0=gm;keepOff();log(A.why+' gseat moved: keep off')}}
+    var r=fix(A);if(r!=='ok'){A.acts++;log(A.why+' '+Math.round(dt)+' '+src+' '+r);B.last={why:A.why,res:r,ms:Math.round(dt),src:src}}else if(!A.okAt)A.okAt=dt;
+    if(A.bk&&r!=='ok')keepOff();
+    /* a book arrival at the very top is handled once; then only a yield that comes back (late re-render) is seated, at most 4 times */
+    if(A.book&&r!=='ok')A.book=false;if(A.acts>=4)A.done=1}catch(e){oops('fix',e)}finally{INFIX=0;A.h=DE.classList.contains('libx-hold');A.y=yielding()}}
+function arrive(why,book){var t=now();B.n.arr++;var A=ARR={why:why,book:!!book,bk:!!book,t:t,acts:0,done:0,g0:gmoves(),h:DE.classList.contains('libx-hold'),y:yielding()};
+  log('arrive '+why+(book?' (book)':''));
+  var step=function(){if(ARR!==A||A.done)return;tick(A,'t');setTimeout(step,120)},fr=function(){if(ARR!==A||A.done)return;tick(A,'f');try{requestAnimationFrame(fr)}catch(e){}};
+  tick(A,'arr');setTimeout(step,60);try{requestAnimationFrame(fr)}catch(e){}}
+/* the observer side of the watch: the hold lifts, or a yield comes on (not this layer's own rule runs) */
+function watchChk(){var A=ARR;if(!A||A.done||INFIX)return;var h=DE.classList.contains('libx-hold'),y=yielding(),go=(A.h&&!h)||(y&&!A.y);A.h=h;A.y=y;if(go){B.n.mo=(B.n.mo||0)+1;tick(A,'mo')}}
+/* ---- arrivals ---- */
+function roomNow(){return DE.classList.contains('m3-room-on')||!!D.getElementById('m3Room')}
+var ROOM=roomNow(),OPEN0=0,INBOOK=0,UP=0;
+function opens(){var n=0;try{n+=+(W._MAP3&&W._MAP3.n&&W._MAP3.n.open)||0}catch(e){}try{n+=+(W._LIBT&&W._LIBT.n&&W._LIBT.n.open)||0}catch(e){}return n}
+function libtNow(){try{var x=JSON.parse(sessionStorage.getItem('pm_libt_last')||'null');return !!x&&now()-x.t<1500}catch(e){return false}}
+/* this block runs after LIBX: its observer sees the room go AFTER LIBX put the map back (unhold, re-render, scroll restore) */
+function roomChk(){var r=roomNow();if(!ROOM&&r)OPEN0=opens();
+  if(ROOM&&!r){if(opens()>OPEN0||libtNow()){INBOOK=1;B.n.book++;log('room closed for a book')}else{var bk=INBOOK;INBOOK=0;arrive('room',bk)}}
+  ROOM=r;watchChk()}
+try{var mo=new MutationObserver(roomChk);mo.observe(DE,{attributes:true,attributeFilter:['class']});
+  var bo=function(){if(D.body)mo.observe(D.body,{childList:true});else setTimeout(bo,50)};bo()}catch(e){oops('mo',e)}
+/* the map comes up after a library book without the room (LIBX off, or the book's Back went to the map) */
+setInterval(function(){fwdGseat();try{var mv=D.getElementById('mv'),u=!!mv&&!mv.classList.contains('hid')&&(typeof G==='undefined'||!G||G.v==='m')?1:0;
+  if(u&&!UP&&INBOOK&&!roomNow()){INBOOK=0;arrive('map',1)}
+  UP=u}catch(e){}},150);
+})();
+</script>
+<!-- /GSEAT2 -->
 </body>
 </html>
